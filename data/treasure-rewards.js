@@ -6,13 +6,14 @@
 // ao abrir qualquer baú, sem precisar de código.
 //
 // Fonte: wiki do IGN, "All Free Treasure Chest Rewards List - Odds and
-// Schedule" (checado em 23/nov/2026). Textos em PT são tradução nossa, NÃO
+// Schedule" (checado em 01/dez/2026). Textos em PT são tradução nossa, NÃO
 // o texto oficial do cliente brasileiro.
 //
-// TREASURE_SCHEDULE cobre a temporada inteira (já anunciada: 5 semanas, até
-// 05/dez/2026) — datas não mudam, por isso ficam fixas aqui. As recompensas
-// de cada semana só existem quando a Epic/o IGN revela, por isso TREASURE_WEEKS
-// só tem as semanas já confirmadas (1 a 4); semanas novas chegam sozinhas via
+// TREASURE_SCHEDULE cobre a temporada inteira (5 semanas, até 05/dez/2026,
+// a última) — datas não mudam, por isso ficam fixas aqui. As recompensas de
+// cada semana só existem quando a Epic/o IGN revela; agora que a Semana 5
+// (a última) já foi confirmada, TREASURE_WEEKS tem a temporada completa.
+// Semanas novas de uma temporada futura chegariam sozinhas via
 // data/treasure-rewards-auto.js (scripts/update-sprites.mjs) e devem ser
 // movidas pra cá ao traduzir.
 const TREASURE_SCHEDULE = [
@@ -254,40 +255,52 @@ const TREASURE_WEEKS = [
       },
     ],
   },
-  // Semana 5: nomes "datamined" do fortnite.gg (checado em 15/nov/2026) —
-  // a Epic ainda NÃO confirmou oficialmente (nem o IGN, nem o jogo mostram
-  // essa semana ainda). Pode mudar até lá; sem ícone porque o fortnite.gg
-  // também ainda não tem a arte dela.
+  // Semana 5 (última da temporada, termina 05/dez/2026): confirmada
+  // oficialmente pelo IGN em 01/dez/2026 (checklist real) — nomes completos
+  // no padrão do IGN, como nas semanas 1/2/4. Sem ícone ainda: fortnite.gg
+  // (fonte dos ícones das semanas 1-3) está inacessível (403/Cloudflare) no
+  // momento.
   {
     week: 5,
-    unconfirmed: true,
     rewards: [
       {
         id: "w5-outfit",
         odds: "1 em 1.562.500",
-        name: { pt: "Traje Capitão X Ouro Maciço", en: "Solid Gold Captain X" },
+        name: {
+          pt: "Traje Capitão X Ouro Maciço",
+          en: "Solid Gold Captain X Outfit",
+        },
       },
       {
         id: "w5-vehicle",
         odds: "1 em 7.813",
-        name: { pt: "G-Wagon Dourado v2", en: "Gold G-Wagon v2" },
+        name: {
+          pt: "Veículo Mercedes-AMG G 63 \"G-Wagon\" Dourado",
+          en: "Gold Mercedes-AMG G 63 'G-Wagon' Vehicle",
+        },
       },
       {
         id: "w5-back-bling",
         odds: "1 em 568",
-        name: { pt: "Aderência nas Costas Carne Assada", en: "Roasted Meat" },
+        name: {
+          pt: "Aderência nas Costas Carne Assada Ouro Maciço",
+          en: "Solid Gold Roasted Meat Back Bling",
+        },
       },
       {
         id: "w5-jam-track",
         odds: "1 em 391",
-        name: { pt: "Faixa Jam Eu Sigo os Rios", en: "I Follow Rivers" },
+        name: {
+          pt: 'Faixa Jam "Eu Sigo os Rios (Remix de The Magician)"',
+          en: '"I Follow Rivers (The Magician Remix)" Jam Track',
+        },
       },
       {
         id: "w5-loading-screen",
         odds: "1 em 272",
         name: {
           pt: "Tela de Carregamento Jones e os Chapéus de Palha",
-          en: "Jones and the Straw Hats",
+          en: "Jones and the Straw Hats Loading Screen",
         },
       },
     ],
