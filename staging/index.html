@@ -101,7 +101,6 @@
     <div class="view-tabs" id="view-tabs" role="tablist">
       <button class="view-tab active" type="button" data-view="sprites" role="tab"></button>
       <button class="view-tab" type="button" data-view="friends" role="tab"></button>
-      <button class="view-tab" type="button" data-view="treasure" role="tab"></button>
     </div>
 
     <div id="view-sprites">
@@ -110,6 +109,12 @@
          este <p> (e a chave seasonNotice, em pt/en) quando a lista dos novos
          Elementais da Infinite for adicionada em data/. -->
     <p class="codes-intro" id="season-notice"></p>
+
+    <!-- Elementais da Temporada 5 (Treasure Hunters): escondidos na virada
+         pra Fortnite Infinite (05/dez/2026) — só o aviso acima fica visível
+         até a Epic revelar os novos. REMOVER o atributo hidden (e não
+         esconder de novo) quando a lista nova chegar em data/. -->
+    <div id="sprites-old-content" hidden>
     <!-- Menu de navegação rápida: um ícone por Elemental; clicar rola até o
          card. Fica grudado abaixo do cabeçalho enquanto a página rola.
          Recolhido é uma linha rolável; o botão expande em várias linhas. -->
@@ -181,6 +186,7 @@
 
     <p id="empty-state" class="empty-state" hidden></p>
     </div>
+    </div>
 
     <!-- Aba "Comparar": link/código de sempre (sem conta) e a
          seção de amigos via conta (cloud-sync.js, opcional). -->
@@ -232,21 +238,6 @@
         <p class="compare-list-empty" id="friend-list-empty" hidden></p>
       </div>
       <p class="share-field-label" id="friends-signed-out-hint" hidden></p>
-    </div>
-
-    <!-- Aba da Caça ao Tesouro: recompensas grátis de Baú do Tesouro,
-         achadas ao acaso ao abrir qualquer baú. "Encontrei" é marcado à mão
-         (a Epic não dá como saber isso sozinho, diferente do Domínio
-         antigo). O conteúdo (recompensas fixas + uma seção por semana) é
-         montado inteiro por JS em renderTreasure(). -->
-    <div id="view-treasure" hidden>
-      <p class="codes-intro" id="treasure-intro"></p>
-      <div class="progress-row">
-        <div class="progress-bar" id="treasure-progress-bar"></div>
-        <span class="progress-label" id="treasure-progress-label"></span>
-      </div>
-      <div id="treasure-body"></div>
-      <p class="codes-source" id="treasure-source"></p>
     </div>
   </main>
 
@@ -479,8 +470,6 @@
 
   <script src="data/cheat-codes.js"></script>
   <script src="data/cheat-codes-auto.js"></script>
-  <script src="data/treasure-rewards.js"></script>
-  <script src="data/treasure-rewards-auto.js"></script>
   <script src="data/elementals.js"></script>
   <script src="data/elementals-auto.js"></script>
   <script src="icons.js"></script>
