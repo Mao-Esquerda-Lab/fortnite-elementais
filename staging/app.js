@@ -207,6 +207,8 @@ const TRANSLATIONS = {
     undoButton: "Desfazer",
     undoToggle: (name) => `Alterado: ${name}`,
     undoClear: (total) => `${total} marcação(ões) apagada(s)`,
+    seasonNotice:
+      "🛸 Chegamos na Fortnite Infinite! A Epic confirmou que os Elementais (Sprites) continuam, mas ainda não revelou nenhum novo — assim que sair, a lista aqui é atualizada.",
     installTitle: "📱 Instale como aplicativo",
     installButton: "Instalar aplicativo",
     installGeneric:
@@ -414,6 +416,8 @@ const TRANSLATIONS = {
     undoButton: "Undo",
     undoToggle: (name) => `Changed: ${name}`,
     undoClear: (total) => `${total} mark(s) erased`,
+    seasonNotice:
+      "🛸 Fortnite Infinite is here! Epic confirmed Elementals (Sprites) are staying, but hasn't revealed any new ones yet — the list here updates as soon as they do.",
     installTitle: "📱 Install as an app",
     installButton: "Install app",
     installGeneric:
@@ -905,6 +909,7 @@ function applyLanguage() {
   document.getElementById("app-subtitle").textContent = s.subtitle;
   document.getElementById("app-footer").innerHTML = s.footer;
   emptyState.textContent = s.empty;
+  document.getElementById("season-notice").textContent = s.seasonNotice;
   searchBtn.title = s.searchOpen;
   searchBtn.setAttribute("aria-label", s.searchOpen);
   searchInput.placeholder = s.searchPlaceholder;
