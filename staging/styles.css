@@ -141,37 +141,38 @@
 
 /* Infinito (Temporada Fortnite Infinite, a partir de 05/dez/2026): a Epic
    trocou o sistema de Capítulos numerados por essa nova era, logo com ∞ no
-   lugar do número. Revelação: ilha nova atrás de uma grande muralha, com um
-   loop flutuando no céu e um feixe de luz além da muralha (teaser "Light
-   The Way"), folhagem/árvores de folha vermelha e flores "Blue Bells" — e
-   o evento de abertura é um OVNI caindo na ilha. Papel de parede com o
-   loop/∞, a muralha/serra recortada e um OVNI com feixe de luz; o próprio
-   OVNI pousa sobre o ícone do app no cabeçalho. */
+   lugar do número. Arte-base da revelação: uma nebulosa roxo-azulada no
+   espaço profundo, estrelas, um cometa, e um laço de infinito brilhante
+   formado por duas fitas de luz entrelaçadas (ciano e magenta) com um
+   núcleo branco incandescente onde elas se cruzam. */
 :root[data-theme="infinite"] {
   color-scheme: dark;
-  --bg: #0a1420;
-  --surface: #0f1f2e;
-  --surface-hover: #15293b;
-  --text: #e8f7f2;
-  --muted: #8fb3ad;
-  --border: #1f3a42;
-  --accent: #36e0c4;
+  --bg: #0b0620;
+  --surface: #150f33;
+  --surface-hover: #1e1746;
+  --text: #f0ecff;
+  --muted: #a79cd6;
+  --border: #2b2155;
+  --accent: #4dd8f7;
 }
 
 :root[data-theme="infinite"] body {
   background-color: var(--bg);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22 viewBox=%220 0 200 200%22%3E%3Cg fill=%22none%22 stroke=%22%232fb8a6%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%220.09%22%3E%3Cg transform=%22translate(8 6)%22%3E%3Cpath d=%22M8 20c0-10 8-10 10-2s10 10 10 2-8-10-10-2-10 10-10-2%22/%3E%3C/g%3E%3Cg transform=%22translate(118 10)%22%3E%3Cellipse cx=%2220%22 cy=%2210%22 rx=%2214%22 ry=%225%22/%3E%3Cpath d=%22M10 10 L30 10 L36 32 L4 32Z%22/%3E%3Ccircle cx=%2220%22 cy=%2210%22 r=%222%22/%3E%3C/g%3E%3Cg transform=%22translate(10 150)%22%3E%3Cpath d=%22M0 40 L20 12 L35 28 L55 4 L75 24 L95 8 L115 26 L140 6 L160 24 L180 14 L180 40Z%22/%3E%3C/g%3E%3Cg transform=%22translate(130 130)%22%3E%3Cpath d=%22M6 24c0-7 6-7 7-1.5s7 7.5 7 1.5-6-7-7-1.5-7 7.5-7-1.5%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"), linear-gradient(180deg, #132a35 0%, #0a1420 55%, #140d12 100%);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22 viewBox=%220 0 200 200%22%3E%3Cg fill=%22%23ffffff%22%3E%3Ccircle cx=%2216%22 cy=%2220%22 r=%221.1%22 opacity=%220.55%22/%3E%3Ccircle cx=%2252%22 cy=%2258%22 r=%220.9%22 opacity=%220.4%22/%3E%3Ccircle cx=%2294%22 cy=%2226%22 r=%221.3%22 opacity=%220.5%22/%3E%3Ccircle cx=%22150%22 cy=%2246%22 r=%220.8%22 opacity=%220.45%22/%3E%3Ccircle cx=%22180%22 cy=%2290%22 r=%221.1%22 opacity=%220.4%22/%3E%3Ccircle cx=%2224%22 cy=%22112%22 r=%220.9%22 opacity=%220.4%22/%3E%3Ccircle cx=%2266%22 cy=%22150%22 r=%221.2%22 opacity=%220.5%22/%3E%3Ccircle cx=%22112%22 cy=%22128%22 r=%220.8%22 opacity=%220.35%22/%3E%3Ccircle cx=%22160%22 cy=%22168%22 r=%221%22 opacity=%220.45%22/%3E%3Ccircle cx=%22188%22 cy=%22186%22 r=%220.9%22 opacity=%220.4%22/%3E%3C/g%3E%3Cpath d=%22M136 10 L156 30%22 stroke=%22%236fe4ff%22 stroke-width=%222%22 stroke-linecap=%22round%22 opacity=%220.4%22/%3E%3Ccircle cx=%22158%22 cy=%2232%22 r=%221.6%22 fill=%22%236fe4ff%22 opacity=%220.55%22/%3E%3Cg fill=%22none%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M18 158c0-9 9-9 13-1s9 9 13 1-9-9-13-1-13 9-13-1%22 stroke=%22%234dd8f7%22 opacity=%220.2%22/%3E%3Cpath d=%22M21 161c0-9 9-9 13-1s9 9 13 1-9-9-13-1-13 9-13-1%22 stroke=%22%23ef4fc9%22 opacity=%220.16%22/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse 60% 50% at 25% 15%, #3b2070 0%, rgba(59, 32, 112, 0) 60%),
+    radial-gradient(ellipse 70% 60% at 85% 85%, #1c2d6e 0%, rgba(28, 45, 110, 0) 55%),
+    linear-gradient(180deg, #160f36 0%, #0b0620 55%, #0d0818 100%);
   background-attachment: fixed;
 }
 
 :root[data-theme="infinite"] .app-header {
-  background: linear-gradient(180deg, #16303c, var(--bg));
+  background: linear-gradient(180deg, #2a1658, var(--bg));
   border-bottom: 3px solid var(--accent);
-  box-shadow: 0 2px 0 #ff6b4a;
+  box-shadow: 0 2px 0 #ef4fc9;
 }
 
-/* OVNI (evento de abertura da temporada) pousando em cima do ícone do app,
-   com o feixe de luz do teaser "Light The Way". */
+/* O laço de infinito brilhante (ciano + magenta, núcleo branco) flutuando
+   sobre o ícone do app, como na arte-base da revelação. */
 :root[data-theme="infinite"] .header-icon {
   position: relative;
   overflow: visible;
@@ -185,12 +186,12 @@
   content: "";
   position: absolute;
   left: 50%;
-  top: 0.1rem;
-  width: 3.2rem;
-  height: 2rem;
+  top: 0.3rem;
+  width: 3.6rem;
+  height: 1.8rem;
   transform: translateX(-50%);
-  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 40%22%3E%3Cg%3E%3Cpolygon points=%2224,22 40,22 50,40 14,40%22 fill=%22%2336e0c4%22 opacity=%220.35%22/%3E%3Cellipse cx=%2232%22 cy=%2220%22 rx=%2222%22 ry=%227%22 fill=%22%2336e0c4%22 stroke=%22%2314746a%22 stroke-width=%222%22/%3E%3Cpath d=%22M18 17 C18 6 46 6 46 17 C40 21 24 21 18 17Z%22 fill=%22%239df3e6%22 stroke=%22%2314746a%22 stroke-width=%222%22/%3E%3Ccircle cx=%2226%22 cy=%2214%22 r=%222.2%22 fill=%22%230a1420%22/%3E%3Ccircle cx=%2232%22 cy=%2212%22 r=%222.2%22 fill=%22%230a1420%22/%3E%3Ccircle cx=%2238%22 cy=%2214%22 r=%222.2%22 fill=%22%230a1420%22/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
-  filter: drop-shadow(0 2px 3px rgba(54, 224, 196, 0.5));
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 40%22%3E%3Cg fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 20c0-10 11-10 16-1s11 11 16 1-11-11-16-1-16 10-16-1%22 stroke=%22%23ef4fc9%22 stroke-width=%224%22 opacity=%220.85%22/%3E%3Cpath d=%22M10 20c0-10 11-10 16-1s11 11 16 1-11-11-16-1-16 10-16-1%22 stroke=%22%234dd8f7%22 stroke-width=%223%22 opacity=%220.95%22/%3E%3C/g%3E%3Ccircle cx=%2232%22 cy=%2220%22 r=%226%22 fill=%22%23ffffff%22 opacity=%220.4%22/%3E%3Ccircle cx=%2232%22 cy=%2220%22 r=%223%22 fill=%22%23ffffff%22/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0 4px rgba(77, 216, 247, 0.8)) drop-shadow(0 0 6px rgba(239, 79, 201, 0.5));
   pointer-events: none;
 }
 
