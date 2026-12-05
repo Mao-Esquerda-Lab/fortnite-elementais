@@ -2,8 +2,6 @@ const STORAGE_KEY = "fortnite-sprites-collection-v1";
 const LANG_KEY = "fortnite-elementals-lang";
 const SORT_KEY = "fortnite-elementals-sort";
 const CODES_KEY = "fortnite-lobby-codes-v1";
-// Recompensas da Caça ao Tesouro marcadas como "já encontrei".
-const TREASURE_FOUND_KEY = "fortnite-treasure-found-v1";
 // Códigos que o usuário digitou à mão, antes de o IGN publicá-los.
 const CUSTOM_CODES_KEY = "fortnite-lobby-custom-codes-v1";
 
@@ -105,6 +103,7 @@ const TRANSLATIONS = {
       mythic: "Mítico",
       jungle: "Selva",
       pirate: "Pirata",
+      infinite: "Infinito",
     },
     avatarChange: "Trocar imagem",
     avatarClose: "Fechar",
@@ -159,21 +158,6 @@ const TRANSLATIONS = {
     accountPolicySpecial: "um caractere especial",
     viewSprites: "Elementais",
     viewCompareTab: "Comparar",
-    viewTreasure: "Caça ao Tesouro",
-    treasureIntro:
-      'Toda sexta ("Dia do Capitão") o pool de recompensas grátis dos Baús do Tesouro muda. É tudo achado ao acaso ao abrir qualquer baú — não precisa de código. Marque abaixo o que você já encontrou (só fica salvo neste navegador).',
-    treasureSeasonTitle: "Fixas a temporada toda",
-    treasureWeekLabel: (week) => `Semana ${week}`,
-    treasureWeekLive: "Ao vivo",
-    treasureWeekEnded: "Encerrada",
-    treasureWeekUpcoming: "Ainda não começou",
-    treasureWeekUnrevealed: "A Epic ainda não revelou as recompensas desta semana.",
-    treasureThFound: "Encontrei",
-    treasureThReward: "Recompensa",
-    treasureThOdds: "Chance",
-    treasureProgress: (found, total) => `${found} / ${total} encontrados`,
-    treasureSource:
-      'Lista do <a href="https://www.ign.com/wikis/fortnite/All_Free_Treasure_Chest_Rewards_List_-_Odds_and_Schedule" target="_blank" rel="noopener noreferrer">wiki do IGN</a> — a Epic revela a tabela de cada semana aos poucos, geralmente perto do início dela. Os textos das recompensas são tradução nossa, não o texto oficial do jogo.',
     tabAll: "Todos",
     tabOwned: "Tenho",
     tabNotOwned: "Não tenho",
@@ -206,6 +190,8 @@ const TRANSLATIONS = {
     undoButton: "Desfazer",
     undoToggle: (name) => `Alterado: ${name}`,
     undoClear: (total) => `${total} marcação(ões) apagada(s)`,
+    seasonNotice:
+      "🛸 Chegamos na Fortnite Infinite! A Epic confirmou que os Elementais (Sprites) continuam, mas ainda não revelou nenhum novo — assim que sair, a lista aqui é atualizada.",
     installTitle: "📱 Instale como aplicativo",
     installButton: "Instalar aplicativo",
     installGeneric:
@@ -313,6 +299,7 @@ const TRANSLATIONS = {
       mythic: "Mythic",
       jungle: "Jungle",
       pirate: "Pirate",
+      infinite: "Infinite",
     },
     avatarChange: "Change picture",
     avatarClose: "Close",
@@ -366,21 +353,6 @@ const TRANSLATIONS = {
     accountPolicySpecial: "a special character",
     viewSprites: "Sprites",
     viewCompareTab: "Compare",
-    viewTreasure: "Treasure Hunt",
-    treasureIntro:
-      "Every Friday (\"Captain's Day\") the pool of free Treasure Chest rewards changes. They're all found at random from opening any chest — no code needed. Check off what you've already found below (only saved in this browser).",
-    treasureSeasonTitle: "Fixed for the whole season",
-    treasureWeekLabel: (week) => `Week ${week}`,
-    treasureWeekLive: "Live",
-    treasureWeekEnded: "Ended",
-    treasureWeekUpcoming: "Not started yet",
-    treasureWeekUnrevealed: "Epic hasn't revealed this week's rewards yet.",
-    treasureThFound: "Found",
-    treasureThReward: "Reward",
-    treasureThOdds: "Odds",
-    treasureProgress: (found, total) => `${found} / ${total} found`,
-    treasureSource:
-      'List from the <a href="https://www.ign.com/wikis/fortnite/All_Free_Treasure_Chest_Rewards_List_-_Odds_and_Schedule" target="_blank" rel="noopener noreferrer">IGN wiki</a> — Epic reveals each week\'s table gradually, usually close to when it starts. Reward wording is our own translation, not the game\'s official text.',
     tabAll: "All",
     tabOwned: "Owned",
     tabNotOwned: "Not owned",
@@ -412,6 +384,8 @@ const TRANSLATIONS = {
     undoButton: "Undo",
     undoToggle: (name) => `Changed: ${name}`,
     undoClear: (total) => `${total} mark(s) erased`,
+    seasonNotice:
+      "🛸 Fortnite Infinite is here! Epic confirmed Elementals (Sprites) are staying, but hasn't revealed any new ones yet — the list here updates as soon as they do.",
     installTitle: "📱 Install as an app",
     installButton: "Install app",
     installGeneric:
@@ -553,20 +527,6 @@ function loadLang() {
 
 let collection = loadCollection();
 let redeemedCodes = loadCodes();
-
-// Mesmo formato dos códigos (id -> true), então reaproveita sanitizeCodes.
-function loadTreasureFound() {
-  try {
-    return sanitizeCodes(JSON.parse(storage.get(TREASURE_FOUND_KEY)) || {});
-  } catch {
-    return {};
-  }
-}
-function saveTreasureFound() {
-  storage.set(TREASURE_FOUND_KEY, JSON.stringify(treasureFound));
-  notifyDataChanged("treasureFound");
-}
-let treasureFound = loadTreasureFound();
 let customCodes = loadCustomCodes();
 // Quando o IGN publica um código que o usuário já tinha digitado, a cópia
 // manual sai da lista ao carregar (a oficial vem traduzida). Gravar de volta
@@ -903,6 +863,7 @@ function applyLanguage() {
   document.getElementById("app-subtitle").textContent = s.subtitle;
   document.getElementById("app-footer").innerHTML = s.footer;
   emptyState.textContent = s.empty;
+  document.getElementById("season-notice").textContent = s.seasonNotice;
   searchBtn.title = s.searchOpen;
   searchBtn.setAttribute("aria-label", s.searchOpen);
   searchInput.placeholder = s.searchPlaceholder;
@@ -960,7 +921,6 @@ function applyLanguage() {
   const viewTabLabels = {
     sprites: s.viewSprites,
     friends: s.viewCompareTab,
-    treasure: s.viewTreasure,
   };
   [...viewTabs.children].forEach((tab) => {
     tab.textContent = viewTabLabels[tab.dataset.view];
@@ -1863,139 +1823,19 @@ document.getElementById("export-btn").addEventListener("click", () => {
   exportSummary();
 });
 
-// ---- Aba da Caça ao Tesouro ----
 const viewTabs = document.getElementById("view-tabs");
 const viewSprites = document.getElementById("view-sprites");
 const viewFriends = document.getElementById("view-friends");
-const viewTreasure = document.getElementById("view-treasure");
 const friendsTabBtn = document.querySelector('#view-tabs [data-view="friends"]');
-const treasureBody = document.getElementById("treasure-body");
-const treasureProgressBar = document.getElementById("treasure-progress-bar");
-const treasureProgressLabel = document.getElementById("treasure-progress-label");
-
-// A tabela é montada com innerHTML e passou a mostrar texto digitado por
-// gente: o do próprio usuário e, via backup, o de quem mandou o backup.
-const escapeHtml = (text) =>
-  String(text).replace(
-    /[&<>"']/g,
-    (ch) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]
-  );
-
-const fmtTreasureDate = (iso) =>
-  new Date(iso).toLocaleDateString(lang === "pt" ? "pt-BR" : "en-US", {
-    day: "2-digit",
-    month: "2-digit",
-  });
-
-function treasureWeekStatus(s, schedule) {
-  const now = new Date();
-  if (now < new Date(schedule.startsAt)) return s.treasureWeekUpcoming;
-  if (now > new Date(schedule.endsAt)) return s.treasureWeekEnded;
-  return s.treasureWeekLive;
-}
-
-function treasureRewardRow(reward) {
-  const found = !!treasureFound[reward.id];
-  const icon = reward.image
-    ? `<img class="treasure-icon" src="${reward.image}" alt="" width="36" height="36"
-            loading="lazy" onerror="this.style.visibility='hidden'" />`
-    : "";
-  return `
-    <tr class="treasure-row${found ? " found" : ""}">
-      <td class="code-check-cell">
-        <input type="checkbox" class="code-check" ${found ? "checked" : ""}
-               data-action="treasure-found" data-id="${reward.id}" />
-      </td>
-      <td class="treasure-icon-cell">${icon}</td>
-      <td><span class="code-reward">${escapeHtml(reward.name[lang])}</span></td>
-      <td>${escapeHtml(reward.odds)}</td>
-    </tr>`;
-}
-
-function treasureTable(s, rewards) {
-  return `
-    <table class="codes-table">
-      <thead>
-        <tr>
-          <th>${s.treasureThFound}</th>
-          <th></th>
-          <th>${s.treasureThReward}</th>
-          <th>${s.treasureThOdds}</th>
-        </tr>
-      </thead>
-      <tbody>${rewards.map(treasureRewardRow).join("")}</tbody>
-    </table>`;
-}
-
-// Todas as recompensas conhecidas (fixas + cada semana já revelada) viram um
-// "Encontrei" marcado à mão — a Epic não dá como saber programaticamente o
-// que você já achou, diferente do Domínio (que a contagem de Sprites já
-// resolvia sozinha).
-function renderTreasure() {
-  const s = t();
-  const knownWeeks = TREASURE_WEEKS;
-  const allRewards = [
-    ...TREASURE_SEASON_REWARDS,
-    ...knownWeeks.flatMap((w) => w.rewards),
-  ];
-  const foundCount = allRewards.filter((r) => treasureFound[r.id]).length;
-
-  const seasonSection = `
-    <h4 class="treasure-section-title">${s.treasureSeasonTitle}</h4>
-    ${treasureTable(s, TREASURE_SEASON_REWARDS)}`;
-
-  // <details> em vez de <div>: cada semana recolhe sozinha (nativo do
-  // navegador, sem precisar de JS pra abrir/fechar). Só a semana ao vivo
-  // começa aberta — as outras já renderizam fechadas pra não precisar
-  // rolar a página toda pra achar a semana atual.
-  const weekSections = TREASURE_SCHEDULE.map((schedule) => {
-    const week = knownWeeks.find((w) => w.week === schedule.week);
-    const dates = `${fmtTreasureDate(schedule.startsAt)}–${fmtTreasureDate(schedule.endsAt)}`;
-    const status = treasureWeekStatus(s, schedule);
-    const body = week
-      ? treasureTable(s, week.rewards)
-      : `<p class="codes-intro">${s.treasureWeekUnrevealed}</p>`;
-    return `
-      <details class="treasure-week"${status === s.treasureWeekLive ? " open" : ""}>
-        <summary class="treasure-section-title">
-          <span class="treasure-arrow" aria-hidden="true">▸</span>
-          ${s.treasureWeekLabel(schedule.week)}
-          <span class="treasure-week-status">${status}</span>
-          <span class="treasure-week-dates">${dates}</span>
-        </summary>
-        ${body}
-      </details>`;
-  }).join("");
-
-  treasureBody.innerHTML = seasonSection + weekSections;
-
-  const total = allRewards.length;
-  const width = total === 0 ? 0 : (foundCount / total) * 100;
-  treasureProgressBar.innerHTML = `<div class="progress-seg" style="width:${width}%; background:var(--accent)"></div>`;
-  treasureProgressLabel.textContent = s.treasureProgress(foundCount, total);
-}
-
-treasureBody.addEventListener("change", (e) => {
-  const input = e.target.closest('[data-action="treasure-found"]');
-  if (!input) return;
-  treasureFound = { ...treasureFound };
-  if (input.checked) treasureFound[input.dataset.id] = true;
-  else delete treasureFound[input.dataset.id];
-  saveTreasureFound();
-  renderTreasure();
-});
 
 function applyView() {
   viewSprites.hidden = activeView !== "sprites";
   viewFriends.hidden = activeView !== "friends";
-  viewTreasure.hidden = activeView !== "treasure";
   [...viewTabs.children].forEach((tab) =>
     tab.classList.toggle("active", tab.dataset.view === activeView)
   );
   // O menu de navegação rápida é grudento e só faz sentido com a grade.
   spriteNav.hidden = activeView !== "sprites";
-  if (activeView === "treasure") renderTreasure();
   if (activeView === "friends") refreshShareLink();
 }
 
@@ -2061,7 +1901,6 @@ function backupSnapshot() {
     collection: currentCollectionOnly(collection),
     codes: redeemedCodes,
     customCodes,
-    treasureFound,
   };
 }
 
@@ -2125,7 +1964,6 @@ function decodeBackup(text) {
     collection: collectionPart,
     codes: sanitizeCodes(payload.codes),
     customCodes: sanitizeCustomCodes(payload.customCodes),
-    treasureFound: sanitizeCodes(payload.treasureFound),
   };
 }
 
@@ -2135,8 +1973,7 @@ function decodeBackup(text) {
 function countBackupMarks(backup) {
   return (
     countMarks(backup.collection) +
-    Object.keys(backup.codes || {}).length +
-    Object.keys(backup.treasureFound || {}).length
+    Object.keys(backup.codes || {}).length
   );
 }
 
@@ -2546,14 +2383,9 @@ function applyBackup(merge) {
         ),
       ]
     : [...pendingBackup.customCodes];
-  // Recompensas da Caça ao Tesouro são só booleanos, igual aos códigos.
-  treasureFound = merge
-    ? { ...treasureFound, ...pendingBackup.treasureFound }
-    : { ...pendingBackup.treasureFound };
   saveCollection(collection);
   saveCodes();
   saveCustomCodes();
-  saveTreasureFound();
   pendingBackup = null;
   backupConfirm.hidden = true;
   backupPasteInput.value = "";
@@ -2759,8 +2591,11 @@ document.getElementById("sort-select").addEventListener("change", (e) => {
 // seletor. Ao mudar a lista, atualize também o script inline do index.html.
 const THEME_KEY = "fortnite-sprites-theme";
 // Tema de quem nunca escolheu um (quem escolheu "Automático" continua nele).
-// Ao mudar, atualize também o script inline do index.html.
-const DEFAULT_THEME = "pirate";
+// Ao mudar, atualize também o script inline do index.html. Trocado de
+// "pirate" pra "infinite" em 05/dez/2026, virada da Temporada 5 (Treasure
+// Hunters) pra "Fortnite Infinite" — mantém "pirate" na lista pra quem
+// prefere o visual antigo.
+const DEFAULT_THEME = "infinite";
 const THEMES = [
   { id: "auto", bg: "linear-gradient(135deg, #0f1115 50%, #f4f5f7 50%)", accent: "#7dd3fc" },
   { id: "dark", bg: "#0f1115", accent: "#7dd3fc" },
@@ -2770,6 +2605,7 @@ const THEMES = [
   { id: "mythic", bg: "#1a0e13", accent: "#f47a95" },
   { id: "jungle", bg: "#0d1612", accent: "#5fd49a" },
   { id: "pirate", bg: "#161a24", accent: "#f4c542" },
+  { id: "infinite", bg: "#0a1420", accent: "#36e0c4" },
 ];
 const themePicker = document.getElementById("theme-picker");
 const themeColorMeta = document.getElementById("theme-color-meta");
