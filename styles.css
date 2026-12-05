@@ -139,6 +139,62 @@
   pointer-events: none;
 }
 
+/* Infinito (Temporada Fortnite Infinite, a partir de 05/dez/2026): a Epic
+   trocou o sistema de Capítulos numerados por essa nova era, logo com ∞ no
+   lugar do número. Arte-base da revelação: uma nebulosa roxo-azulada no
+   espaço profundo, estrelas, um cometa, e um laço de infinito brilhante
+   formado por duas fitas de luz entrelaçadas (ciano e magenta) com um
+   núcleo branco incandescente onde elas se cruzam. */
+:root[data-theme="infinite"] {
+  color-scheme: dark;
+  --bg: #0b0620;
+  --surface: #150f33;
+  --surface-hover: #1e1746;
+  --text: #f0ecff;
+  --muted: #a79cd6;
+  --border: #2b2155;
+  --accent: #4dd8f7;
+}
+
+:root[data-theme="infinite"] body {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22 viewBox=%220 0 200 200%22%3E%3Cg fill=%22%23ffffff%22%3E%3Ccircle cx=%2216%22 cy=%2220%22 r=%221.1%22 opacity=%220.55%22/%3E%3Ccircle cx=%2252%22 cy=%2258%22 r=%220.9%22 opacity=%220.4%22/%3E%3Ccircle cx=%2294%22 cy=%2226%22 r=%221.3%22 opacity=%220.5%22/%3E%3Ccircle cx=%22150%22 cy=%2246%22 r=%220.8%22 opacity=%220.45%22/%3E%3Ccircle cx=%22180%22 cy=%2290%22 r=%221.1%22 opacity=%220.4%22/%3E%3Ccircle cx=%2224%22 cy=%22112%22 r=%220.9%22 opacity=%220.4%22/%3E%3Ccircle cx=%2266%22 cy=%22150%22 r=%221.2%22 opacity=%220.5%22/%3E%3Ccircle cx=%22112%22 cy=%22128%22 r=%220.8%22 opacity=%220.35%22/%3E%3Ccircle cx=%22160%22 cy=%22168%22 r=%221%22 opacity=%220.45%22/%3E%3Ccircle cx=%22188%22 cy=%22186%22 r=%220.9%22 opacity=%220.4%22/%3E%3C/g%3E%3Cpath d=%22M136 10 L156 30%22 stroke=%22%236fe4ff%22 stroke-width=%222%22 stroke-linecap=%22round%22 opacity=%220.4%22/%3E%3Ccircle cx=%22158%22 cy=%2232%22 r=%221.6%22 fill=%22%236fe4ff%22 opacity=%220.55%22/%3E%3Cg fill=%22none%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M18 158c0-9 9-9 13-1s9 9 13 1-9-9-13-1-13 9-13-1%22 stroke=%22%234dd8f7%22 opacity=%220.2%22/%3E%3Cpath d=%22M21 161c0-9 9-9 13-1s9 9 13 1-9-9-13-1-13 9-13-1%22 stroke=%22%23ef4fc9%22 opacity=%220.16%22/%3E%3C/g%3E%3C/svg%3E"),
+    radial-gradient(ellipse 60% 50% at 25% 15%, #3b2070 0%, rgba(59, 32, 112, 0) 60%),
+    radial-gradient(ellipse 70% 60% at 85% 85%, #1c2d6e 0%, rgba(28, 45, 110, 0) 55%),
+    linear-gradient(180deg, #160f36 0%, #0b0620 55%, #0d0818 100%);
+  background-attachment: fixed;
+}
+
+:root[data-theme="infinite"] .app-header {
+  background: linear-gradient(180deg, #2a1658, var(--bg));
+  border-bottom: 3px solid var(--accent);
+  box-shadow: 0 2px 0 #ef4fc9;
+}
+
+/* O laço de infinito brilhante (ciano + magenta, núcleo branco) flutuando
+   sobre o ícone do app, como na arte-base da revelação. */
+:root[data-theme="infinite"] .header-icon {
+  position: relative;
+  overflow: visible;
+}
+
+:root[data-theme="infinite"] .app-header-row {
+  position: relative;
+}
+
+:root[data-theme="infinite"] .app-header-row::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0.3rem;
+  width: 3.6rem;
+  height: 1.8rem;
+  transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 40%22%3E%3Cg fill=%22none%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M8 20c0-10 11-10 16-1s11 11 16 1-11-11-16-1-16 10-16-1%22 stroke=%22%23ef4fc9%22 stroke-width=%224%22 opacity=%220.85%22/%3E%3Cpath d=%22M10 20c0-10 11-10 16-1s11 11 16 1-11-11-16-1-16 10-16-1%22 stroke=%22%234dd8f7%22 stroke-width=%223%22 opacity=%220.95%22/%3E%3C/g%3E%3Ccircle cx=%2232%22 cy=%2220%22 r=%226%22 fill=%22%23ffffff%22 opacity=%220.4%22/%3E%3Ccircle cx=%2232%22 cy=%2220%22 r=%223%22 fill=%22%23ffffff%22/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 0 4px rgba(77, 216, 247, 0.8)) drop-shadow(0 0 6px rgba(239, 79, 201, 0.5));
+  pointer-events: none;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -876,77 +932,6 @@ textarea {
 .code-row.done .code-text,
 .code-row.done .code-reward {
   opacity: 0.5;
-}
-
-/* Caça ao Tesouro: encontrado fica discreto, igual aos códigos resgatados —
-   o que falta achar é o que deve saltar aos olhos. */
-.treasure-row.found .code-reward {
-  opacity: 0.5;
-}
-
-.treasure-icon-cell {
-  width: 1%;
-  white-space: nowrap;
-}
-
-.treasure-icon {
-  width: 36px;
-  height: 36px;
-  object-fit: contain;
-  display: block;
-  border-radius: 6px;
-}
-
-.treasure-section-title {
-  margin: 1.25rem 0 0.5rem;
-  font-size: 0.95rem;
-  display: flex;
-  align-items: baseline;
-  gap: 0.5rem;
-  flex-wrap: wrap;
-}
-
-/* Contorno pra deixar claro que cada semana é uma caixa clicável (abre/
-   fecha), não só um título solto. */
-.treasure-week {
-  margin-top: 0.75rem;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 0.4rem 0.75rem 0.75rem;
-}
-
-/* <summary> dentro de <details>: cursor de clique, sem o espaço extra que o
-   navegador dá por padrão antes do marcador nativo (trocado pela seta
-   própria abaixo, que gira ao abrir — mais visível que o marcador nativo). */
-summary.treasure-section-title {
-  cursor: pointer;
-  margin-left: -0.3rem;
-  list-style: none;
-}
-summary.treasure-section-title::-webkit-details-marker {
-  display: none;
-}
-
-.treasure-arrow {
-  display: inline-block;
-  transition: transform 0.15s ease;
-  color: var(--accent);
-}
-.treasure-week[open] > summary .treasure-arrow {
-  transform: rotate(90deg);
-}
-
-.treasure-week-status {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--accent);
-  text-transform: uppercase;
-}
-
-.treasure-week-dates {
-  font-size: 0.8rem;
-  color: var(--muted);
-  font-weight: 400;
 }
 
 .code-cell {
