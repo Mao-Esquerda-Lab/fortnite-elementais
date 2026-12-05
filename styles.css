@@ -139,6 +139,61 @@
   pointer-events: none;
 }
 
+/* Infinito (Temporada Fortnite Infinite, a partir de 05/dez/2026): a Epic
+   trocou o sistema de Capítulos numerados por essa nova era, logo com ∞ no
+   lugar do número. Revelação: ilha nova atrás de uma grande muralha, com um
+   loop flutuando no céu e um feixe de luz além da muralha (teaser "Light
+   The Way"), folhagem/árvores de folha vermelha e flores "Blue Bells" — e
+   o evento de abertura é um OVNI caindo na ilha. Papel de parede com o
+   loop/∞, a muralha/serra recortada e um OVNI com feixe de luz; o próprio
+   OVNI pousa sobre o ícone do app no cabeçalho. */
+:root[data-theme="infinite"] {
+  color-scheme: dark;
+  --bg: #0a1420;
+  --surface: #0f1f2e;
+  --surface-hover: #15293b;
+  --text: #e8f7f2;
+  --muted: #8fb3ad;
+  --border: #1f3a42;
+  --accent: #36e0c4;
+}
+
+:root[data-theme="infinite"] body {
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22 viewBox=%220 0 200 200%22%3E%3Cg fill=%22none%22 stroke=%22%232fb8a6%22 stroke-width=%222%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22 opacity=%220.09%22%3E%3Cg transform=%22translate(8 6)%22%3E%3Cpath d=%22M8 20c0-10 8-10 10-2s10 10 10 2-8-10-10-2-10 10-10-2%22/%3E%3C/g%3E%3Cg transform=%22translate(118 10)%22%3E%3Cellipse cx=%2220%22 cy=%2210%22 rx=%2214%22 ry=%225%22/%3E%3Cpath d=%22M10 10 L30 10 L36 32 L4 32Z%22/%3E%3Ccircle cx=%2220%22 cy=%2210%22 r=%222%22/%3E%3C/g%3E%3Cg transform=%22translate(10 150)%22%3E%3Cpath d=%22M0 40 L20 12 L35 28 L55 4 L75 24 L95 8 L115 26 L140 6 L160 24 L180 14 L180 40Z%22/%3E%3C/g%3E%3Cg transform=%22translate(130 130)%22%3E%3Cpath d=%22M6 24c0-7 6-7 7-1.5s7 7.5 7 1.5-6-7-7-1.5-7 7.5-7-1.5%22/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"), linear-gradient(180deg, #132a35 0%, #0a1420 55%, #140d12 100%);
+  background-attachment: fixed;
+}
+
+:root[data-theme="infinite"] .app-header {
+  background: linear-gradient(180deg, #16303c, var(--bg));
+  border-bottom: 3px solid var(--accent);
+  box-shadow: 0 2px 0 #ff6b4a;
+}
+
+/* OVNI (evento de abertura da temporada) pousando em cima do ícone do app,
+   com o feixe de luz do teaser "Light The Way". */
+:root[data-theme="infinite"] .header-icon {
+  position: relative;
+  overflow: visible;
+}
+
+:root[data-theme="infinite"] .app-header-row {
+  position: relative;
+}
+
+:root[data-theme="infinite"] .app-header-row::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 0.1rem;
+  width: 3.2rem;
+  height: 2rem;
+  transform: translateX(-50%);
+  background: url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 64 40%22%3E%3Cg%3E%3Cpolygon points=%2224,22 40,22 50,40 14,40%22 fill=%22%2336e0c4%22 opacity=%220.35%22/%3E%3Cellipse cx=%2232%22 cy=%2220%22 rx=%2222%22 ry=%227%22 fill=%22%2336e0c4%22 stroke=%22%2314746a%22 stroke-width=%222%22/%3E%3Cpath d=%22M18 17 C18 6 46 6 46 17 C40 21 24 21 18 17Z%22 fill=%22%239df3e6%22 stroke=%22%2314746a%22 stroke-width=%222%22/%3E%3Ccircle cx=%2226%22 cy=%2214%22 r=%222.2%22 fill=%22%230a1420%22/%3E%3Ccircle cx=%2232%22 cy=%2212%22 r=%222.2%22 fill=%22%230a1420%22/%3E%3Ccircle cx=%2238%22 cy=%2214%22 r=%222.2%22 fill=%22%230a1420%22/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 2px 3px rgba(54, 224, 196, 0.5));
+  pointer-events: none;
+}
+
 * {
   box-sizing: border-box;
 }

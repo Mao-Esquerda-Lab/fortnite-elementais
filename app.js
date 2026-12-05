@@ -105,6 +105,7 @@ const TRANSLATIONS = {
       mythic: "Mítico",
       jungle: "Selva",
       pirate: "Pirata",
+      infinite: "Infinito",
     },
     avatarChange: "Trocar imagem",
     avatarClose: "Fechar",
@@ -313,6 +314,7 @@ const TRANSLATIONS = {
       mythic: "Mythic",
       jungle: "Jungle",
       pirate: "Pirate",
+      infinite: "Infinite",
     },
     avatarChange: "Change picture",
     avatarClose: "Close",
@@ -2759,8 +2761,11 @@ document.getElementById("sort-select").addEventListener("change", (e) => {
 // seletor. Ao mudar a lista, atualize também o script inline do index.html.
 const THEME_KEY = "fortnite-sprites-theme";
 // Tema de quem nunca escolheu um (quem escolheu "Automático" continua nele).
-// Ao mudar, atualize também o script inline do index.html.
-const DEFAULT_THEME = "pirate";
+// Ao mudar, atualize também o script inline do index.html. Trocado de
+// "pirate" pra "infinite" em 05/dez/2026, virada da Temporada 5 (Treasure
+// Hunters) pra "Fortnite Infinite" — mantém "pirate" na lista pra quem
+// prefere o visual antigo.
+const DEFAULT_THEME = "infinite";
 const THEMES = [
   { id: "auto", bg: "linear-gradient(135deg, #0f1115 50%, #f4f5f7 50%)", accent: "#7dd3fc" },
   { id: "dark", bg: "#0f1115", accent: "#7dd3fc" },
@@ -2770,6 +2775,7 @@ const THEMES = [
   { id: "mythic", bg: "#1a0e13", accent: "#f47a95" },
   { id: "jungle", bg: "#0d1612", accent: "#5fd49a" },
   { id: "pirate", bg: "#161a24", accent: "#f4c542" },
+  { id: "infinite", bg: "#0a1420", accent: "#36e0c4" },
 ];
 const themePicker = document.getElementById("theme-picker");
 const themeColorMeta = document.getElementById("theme-color-meta");
