@@ -1,40 +1,46 @@
 // Dados dos Elementais ("Sprites") do Fortnite Battle Royale.
-// ESCOPO: apenas a Temporada 5 "Treasure Hunters" (Chapter 7, a partir de
-// 01/nov/2026) — os Sprites da Temporada 4 "Override" e anteriores foram
-// removidos a pedido do usuário (histórico no git); só ficam os desta.
-// Fonte: cobertura da comunidade (spritecatch.com etc.) no dia do
-// lançamento — a Epic não publicou raridades oficiais e o IGN/wiki ainda
-// não listam esses Sprites. Raridade, custos e textos em PT são
-// PROVISÓRIOS e devem ser conferidos no cliente pt-BR.
+// ESCOPO: Fortnite Infinite, a Temporada 1 do Chapter 8 (lançada em
+// 05/dez/2026) — os Sprites da Temporada 5 "Treasure Hunters" (Chapter 7) e
+// anteriores foram removidos a pedido do usuário (histórico no git); só
+// ficam os desta.
+// Fonte PRINCIPAL: as próprias notas de atualização da Epic (v44.00,
+// communities.epicgames.com) — nomes, habilidades e os dois tipos de
+// variante novos (Infinite/Unvaulted) são oficiais. A Epic NÃO publica
+// raridade nem custo de Pó por Sprite; raridade vem cruzando GameRant,
+// AccountShark e AntiHype (os três batem exatamente), e é por isso sem
+// garantia. Textos em PT são tradução nossa, PROVISÓRIOS, devem ser
+// conferidos no cliente pt-BR.
 // Esta é a lista CURADA (nomes em PT, habilidades, exceções de variantes).
 // Os nomes e textos em PT devem ser os DO JOGO (pt-BR), não traduções
-// livres: "Killswitch" é "Disruptor" e "Cheat Master" é "Trapaceiro" no
-// cliente brasileiro. Sites de fã (spritelocker, IGN) traduzem por conta
-// própria e divergem — servem para raridade/arte, não para o texto em PT.
+// livres — sites de fã traduzem por conta própria e divergem.
 // Sprites novos chegam sozinhos via data/elementals-auto.js (workflow
 // update-sprites.yml) e devem ser movidos para cá ao serem traduzidos.
 //
 // As imagens vêm da Fortnite Wiki via Special:FilePath (redireciona para o
 // arquivo atual da wiki). Os arquivos seguem o padrão
-// "{Nome} - Item - Fortnite.png" (ex.: "Water Sprite - Item - Fortnite.png",
-// "Gold Water Sprite - Item - Fortnite.png"). Se uma imagem falhar, o app
-// usa o ícone SVG local como fallback.
+// "{Nome} - Item - Fortnite.png". Se uma imagem falhar, o app usa o ícone
+// SVG local como fallback.
 // Quando esse padrão não bate com o nome real do arquivo na wiki (Sprite
 // muito novo, nome de exibição diferente do nome do arquivo etc.), dá pra
-// definir `image` direto na entrada do Elemental com um link completo —
-// ela nunca é sobrescrita pela URL adivinhada (ver ELEMENTALS.forEach no
-// fim do arquivo).
+// definir `image`/`variantImages` direto na entrada do Elemental com um
+// link completo ou caminho local — nunca é sobrescrito pela URL adivinhada
+// (ver ELEMENTALS.forEach no fim do arquivo).
 const WIKI_ITEM = (fileBase) =>
   `https://fortnite.fandom.com/wiki/Special:FilePath/${encodeURIComponent(
     `${fileBase} - Item - Fortnite.png`
   )}`;
 
-// O IGN e a Fortnite Wiki não tinham os arquivos dos Sprites da Temporada 5
-// no lançamento. A arte (256x256) veio do spritecatch.com e fica no próprio
-// repositório, em img/sprites/{id}-{base|fortune|cursed}.png — assim não
+// O IGN e a Fortnite Wiki não tinham a arte dos 10 Sprites novos da Infinite
+// no lançamento (05/dez/2026). A arte (480x480) veio do GameRant e fica no
+// próprio repositório, em img/sprites/{id}-{base|infinite}.png — assim não
 // depende de site de terceiros, funciona offline e não trava a imagem de
-// resumo por CORS. Quando o IGN/wiki publicarem a arte oficial, dá pra
-// trocar `image`/`variantImages` por links completos.
+// resumo por CORS. Os 7 Sprites que retornam (Water, Ghost, Peeky Peely,
+// Air, Seven, Aura, Zero Point) já existiam antes do Chapter 7 e têm página
+// própria na Fortnite Wiki há anos — ficam com a arte local só da base
+// (também do GameRant) e usam o fallback automático (WIKI_ITEM) pra
+// variante Unvaulted, que ainda não tem arte própria publicada em lugar
+// nenhum. Quando o IGN/wiki publicarem a arte oficial, dá pra trocar
+// `image`/`variantImages` por links completos.
 const IGN_ITEM = (fileBase) =>
   `https://oyster.ignimgs.com/mediawiki/apis.ign.com/fortnite/${fileBase}.png`;
 const IGN_ART = {};
@@ -44,42 +50,45 @@ const ignArt = (elementalId, variantId) => {
   return art && art[variantId] ? IGN_ITEM(art[variantId]) : null;
 };
 
-// Todas as variantes herdam a raridade do Sprite base. A Temporada 5 usa
-// Valioso (Fortune) + Amaldiçoado (Cursed) (`onlyVariants`). O Dourado
-// voltou em 12/nov/2026 e foi confirmado colecionável de verdade pelo
-// usuário em 22/nov/2026 nos Sprites que o tinham anunciado.
-//
-// Custo de invocação por raridade (tabela do hotfix de 24/jul/2026,
-// ESTIMATIVA — nenhuma fonte cita o valor exato desta temporada): Raro
-// 100/2700; Épico 2700/4000; Lendário 4500/6750; Mítico 6750/10000.
-const SPRITE_VARIANTS = [
-  {
-    id: "gold",
-    name: { pt: "Dourado", en: "Gold" },
-    effect: {
-      pt: "3x XP bônus em eliminações",
-      en: "3x bonus XP on eliminations",
-    },
-  },
-];
+// A Temporada 5 (Treasure Hunters) tinha um "Dourado" universal, aplicado a
+// quase todos os Sprites (ver git history). A Infinite não tem equivalente:
+// cada Sprite tem no máximo UMA variante extra, diferente por grupo (ver
+// EXTRA_VARIANTS). Por isso este array fica vazio agora — toda entrada usa
+// `onlyVariants` explícito.
+const SPRITE_VARIANTS = [];
 
-// Variantes exclusivas da Temporada 5. Nomes em PT são tradução nossa
-// provisória — corrigir ao conferir no cliente pt-BR.
+// Variantes da Temporada Fortnite Infinite. Nomes em PT são tradução nossa
+// provisória — corrigir ao conferir no cliente pt-BR. Fonte das descrições:
+// notas oficiais da Epic (v44.00) para "infinite"/"unvaulted"; GameRant +
+// AccountShark (não oficiais, mas batem entre si) para "out-of-time".
 const EXTRA_VARIANTS = {
-  fortune: {
-    id: "fortune",
-    name: { pt: "Valioso", en: "Fortune" },
+  infinite: {
+    id: "infinite",
+    name: { pt: "Infinito", en: "Infinite" },
     effect: {
-      pt: "Revela os baús por perto.",
-      en: "Reveals nearby Chests.",
+      pt: "Ganha Pó de Elemental a cada poucos segundos enquanto está em um POI Infinito.",
+      en: "Gains Sprite Dust every few seconds while in an Infinite POI.",
     },
   },
-  cursed: {
-    id: "cursed",
-    name: { pt: "Amaldiçoado", en: "Cursed" },
+  unvaulted: {
+    id: "unvaulted",
+    name: { pt: "Desencofrado", en: "Unvaulted" },
     effect: {
-      pt: "Aumenta a chance de achar variantes raras de Sprites, mas a água causa dano enquanto está equipada.",
-      en: "Improves your odds of finding rare Sprite variants, but water damages you while equipped.",
+      // "10% mais rápido" é do GameRant (não oficial) — a Epic só diz "um
+      // pouco mais rápido" ("slightly faster"), sem número.
+      pt: "Ganha XP de Elemental um pouco mais rápido (GameRant cita 10%) enquanto este Sprite está equipado.",
+      en: "Gain Sprite XP slightly faster (GameRant cites 10%) while this Sprite is equipped.",
+    },
+  },
+  // Variante extra só do Nox, NÃO confirmada pela Epic (ver `lockedVariants`
+  // abaixo) — citada por GameRant e AccountShark, liberada num evento ao
+  // vivo ("Out of Time") em vez de pelos meios normais dos outros Sprites.
+  "out-of-time": {
+    id: "out-of-time",
+    name: { pt: "Fora do Tempo", en: "Out of Time" },
+    effect: {
+      pt: "Reduz o tempo de recarga de habilidades e itens e ganha Pó de Elemental a cada poucos segundos em um POI Infinito.",
+      en: "All cooldown and recharge times are reduced, and it gains Sprite Dust every few seconds while in an Infinite POI.",
     },
   },
 };
@@ -111,115 +120,286 @@ const makeVariants = (elemental) => {
   }));
 };
 
-// Os 11 Sprites de lançamento (01/nov/2026) + os lançados depois na mesma
-// temporada (ex.: Lil' Uzi Vert Jr., em 08/nov). Sprites novos chegam via
-// data/elementals-auto.js ou entram aqui com `upcoming: true` até serem
-// lançados.
+// Custo de invocação por raridade (tabela do hotfix de 24/jul/2026,
+// ESTIMATIVA — nenhuma fonte cita o valor exato desta temporada). Raro
+// 100/2700; Épico 2700/4000; Lendário 4500/6750; Mítico 6750/10000. Os 7
+// Sprites que retornam não têm raridade confirmada em lugar nenhum (nem a
+// Epic, nem os sites cruzados) — ficam com "Unknown" e sem custo, igual a
+// qualquer outro Sprite "Unknown" no app.
 const COSTS = {
   Rare: { dust: 100, variantCost: 2700 },
   Epic: { dust: 2700, variantCost: 4000 },
   Legendary: { dust: 4500, variantCost: 6750 },
   Mythic: { dust: 6750, variantCost: 10000 },
 };
-// Dourado (`gold`, ver SPRITE_VARIANTS) anunciado pra estes 11 Sprites em
-// 15/nov/2026, mas só confirmado colecionável de verdade pelo usuário em
-// 22/nov/2026 — por isso entra direto no `onlyVariants`, sem cadeado.
-const S5 = ["fortune", "cursed", "gold"];
-const ELEMENTALS = [
-  ["halfpeel-d", "Halfpeel'd", "Rare", S5,
-    "Marca eliminações no mapa; o alcance de detecção aumenta a cada nível.",
-    "Marks eliminations on the map, with a detection range that grows each level.", "Descascadinho"],
-  ["re-pete", "Re-Pete", "Rare", S5,
-    "Recarrega mais rápido, com chance de recuperar munição.",
-    "Reloads faster, with a chance to get ammo back.", "Repetácio"],
-  ["barry-o-fish", "Barry O'Fish", "Rare", S5,
-    "Gasta menos estamina ao correr na água; ganha efeito de Tapa no nível máximo.",
-    "Uses less stamina sprinting in water; gains a Slap effect at max level.", "Barrilson"],
-  ["wayfinder", "Wayfinder", "Epic", S5,
-    "Mostra Sprites por perto e adiciona saque extra aos Baús Enterrados.",
-    "Shows nearby Sprites; adds extra loot to Buried Chests.", "Localizador"],
-  ["kelper", "Kelper", "Epic", S5,
-    "Cura você aos poucos na água, com mais cura a cada nível.",
-    "Heals you over time in water, with bigger heals each level.", "Apatilda"],
-  ["exmarks", "Exmarks", "Legendary", S5,
-    "Mostra Mapas do Tesouro e Cartazes de Procurado por perto; gera um Mapa do Tesouro no nível máximo.",
-    "Shows nearby Treasure Maps and Wanted Posters; spawns a Treasure Map at max level.", "Xisconde"],
-  ["chester", "Chester", "Legendary", S5,
-    "Baús podem gerar saque extra; cancela o dano de queda.",
-    "Chests may spawn extra loot; cancels fall damage.", "Baunardo"],
-  ["lil-squibbly", "Lil' Squibbly", "Legendary", S5,
-    "Pule em buracos de pesca para ganhar peixes e saque bônus.",
-    "Jump into fishing holes for fish and bonus loot.", "Polvitozinho"],
-  ["lil-flacko", "Lil' Flacko", "Legendary", S5,
-    "Ao pousar, cria uma pequena onda de choque que empurra os oponentes.",
-    "Landing creates a small shockwave that knocks opponents back.", "Flacko Jr."],
-  ["plundarrgh", "Plundarrgh", "Mythic", S5,
-    "Abrir baús aumenta a velocidade da picareta e de movimento.",
-    "Opening Chests boosts Pickaxe and movement speed.", "Moedonho"],
-  ["sweet-dreams", "Sweet Dreams", "Mythic", [],
-    "Concede um item aleatório a cada nível; saque Mítico no nível máximo.",
-    "Grants a random item each level-up, with Mythic loot at max level."],
-  // Lendário (confirmado pelo usuário e pelo fortnite.gg/Sprite Vault). Sem
-  // variantes (confirmado pelo usuário). Custo base 1.750 de pó, do Sprite
-  // Vault. Nome em PT confirmado pelo usuário.
-  ["transponder-snail", "Transponder Snail", "Legendary", [],
-    "Concede recursos extras ao coletar itens; companheiros de equipe com este Sprite equipado também recebem um pouco. O bônus aumenta a cada nível.",
-    "Grants extra resources on pickup, with teammates who also have this Sprite equipped receiving some extra resources as well. The bonus grows each level.",
-    "Caracol Telepático", { dust: 1750 }],
-  // Lançado em 08/nov/2026 (confirmado pelo usuário) — saiu do "Em breve".
-  // Tem variantes Fortune/Cursed (confirmado pelo usuário em 08/nov) — a
-  // arte das duas veio direto do IGN (150x150, menor que os 256x256 do
-  // spritecatch.com do resto da leva, mas é a oficial). O IGN ainda não
-  // lista o Sprite base com o <b>Nome Sprite</b>/checkbox de sempre nesta
-  // página, só nos metadados internos de checklist — por isso o scraper
-  // diário ainda não o detecta sozinho; não é um bug.
-  // Nome em PT ainda não conferido. Custo (1.750/2.100) é estimativa do
-  // Sprite Vault.
-  ["lil-uzi-vert-jr", "Lil' Uzi Vert Jr.", "Legendary", S5,
-    "Gera um efeito de Chug Splash ao restaurar escudos; a recarga diminui a cada nível.",
-    "Generates a Chug Splash effect when restoring shields; cooldown decreases each level.",
-    undefined, { dust: 1750, variantCost: 2100 }],
-].map(([id, en, rarity, variants, pt, abEn, namePt, extra]) => ({
+
+const makeElemental = ({
   id,
-  name: { pt: namePt || en, en },
+  en,
+  pt,
+  rarity,
+  ability,
+  onlyVariants,
+  lockedVariants,
+  variantImages,
+}) => ({
+  id,
+  name: { pt: pt || en, en },
   wikiName: `${en} Sprite`,
   rarity,
-  ...(variants.length ? { onlyVariants: variants } : { noVariants: true }),
-  ability: { pt, en: abEn },
-  ...COSTS[rarity],
-  ...extra,
+  ...(onlyVariants && onlyVariants.length
+    ? { onlyVariants }
+    : { noVariants: true }),
+  ...(lockedVariants ? { lockedVariants } : {}),
+  ability,
+  ...(COSTS[rarity] || {}),
   image: `img/sprites/${id}-base.png`,
-  // Inclui "gold" sempre, mesmo pra quem já o tem em `variants` (dedup via
-  // Object.fromEntries) ou nem tem essa variante (sweet-dreams,
-  // transponder-snail): inofensivo, nunca é lido nesses casos.
-  variantImages: Object.fromEntries(
-    [...variants, "gold"].map((v) => [v, `img/sprites/${id}-${v}.png`])
-  ),
-}));
+  variantImages: variantImages || {},
+});
 
-// Número do Sprite na tela de Sprites do jogo (a Temporada 5 passou a
-// numerá-los). Preencha por id; quem não tiver número vai para o fim, na
-// ordem em que está na lista. O app mostra o número no cartão e usa a
-// ordem numérica como padrão.
-// Confirmado pelo usuário em 15/nov/2026 (fortnite.gg, lista de Sprites da
-// temporada): os 4 que ficam em data/elementals-auto.js (Sir Oscar the
-// Second, Mini Miku, Squiplash, Zee) recebem o número direto na própria
-// entrada lá, já que SPRITE_NUMBERS só é aplicado aqui.
-const SPRITE_NUMBERS = {
-  "plundarrgh": 1,
-  "sweet-dreams": 3,
-  "chester": 4,
-  "lil-uzi-vert-jr": 5,
-  "re-pete": 8,
-  "halfpeel-d": 10,
-  "wayfinder": 11,
-  "lil-squibbly": 12,
-  "exmarks": 13,
-  "transponder-snail": 14,
-  "lil-flacko": 15,
-  "barry-o-fish": 16,
-  "kelper": 17,
-};
+// Os 10 Sprites novos de lançamento (05/dez/2026). Raridade: GameRant,
+// AccountShark e AntiHype (os três, de forma independente) concordam
+// exatamente nestes 4 grupos — a Epic não publica raridade em lugar
+// nenhum. Habilidade: texto oficial da Epic (v44.00), traduzido por nós.
+// Todos têm variante "Infinite" (arte local, do GameRant).
+const NEW_SPRITES = [
+  makeElemental({
+    id: "fin",
+    en: "Fin",
+    rarity: "Mythic",
+    ability: {
+      pt: "Enquanto você é um Infinite no nível máximo, pode equipar dois itens de raridade Infinita. Eliminar outros Infinites leva este Sprite ao nível máximo e o extrai automaticamente.",
+      en: "While you're an Infinite at max level, you can equip two Infinite-rarity items. Eliminating other Infinites levels this Sprite to max and auto-extracts it.",
+    },
+    onlyVariants: ["infinite"],
+    variantImages: {
+      infinite: "img/sprites/fin-infinite.png",
+    },
+  }),
+  makeElemental({
+    id: "nox",
+    en: "Nox",
+    rarity: "Legendary",
+    ability: {
+      pt: "Reduz o tempo de recarga de habilidades e itens, cada vez mais a cada nível.",
+      en: "All cooldown and recharge times are reduced, more with each level.",
+    },
+    onlyVariants: ["infinite"],
+    // "Out of Time" (ver EXTRA_VARIANTS) citada por GameRant/AccountShark,
+    // mas NÃO confirmada pela Epic e liberada por um evento ao vivo, não
+    // pelos meios normais — fica travada até confirmação melhor.
+    lockedVariants: ["out-of-time"],
+    variantImages: {
+      infinite: "img/sprites/nox-infinite.png",
+      "out-of-time": "img/sprites/nox-out-of-time.png",
+    },
+  }),
+  makeElemental({
+    id: "dirk",
+    en: "Dirk",
+    rarity: "Legendary",
+    ability: {
+      pt: "Fique agachado por alguns segundos para ficar camuflado por um tempo que aumenta a cada nível.",
+      en: "Crouch for a few seconds to become cloaked for a duration that grows each level.",
+    },
+    onlyVariants: ["infinite"],
+    variantImages: {
+      infinite: "img/sprites/dirk-infinite.png",
+    },
+  }),
+  makeElemental({
+    id: "cammo",
+    en: "Cammo",
+    rarity: "Legendary",
+    ability: {
+      pt: "Ganha munição a cada nível; no nível máximo, toda eliminação rende munição.",
+      en: "Gain ammo with each level up; at max level, every elimination grants ammo.",
+    },
+    onlyVariants: ["infinite"],
+    variantImages: {
+      infinite: "img/sprites/cammo-infinite.png",
+    },
+  }),
+  makeElemental({
+    id: "maddival",
+    en: "Maddival",
+    rarity: "Epic",
+    ability: {
+      pt: "Gera uma Shield Bubble Jr. quando seu Escudo quebra, com duração que aumenta a cada nível.",
+      en: "Spawns a Shield Bubble Jr. when your Shield breaks, with a duration that grows each level.",
+    },
+    onlyVariants: ["infinite"],
+    variantImages: {
+      infinite: "img/sprites/maddival-infinite.png",
+    },
+  }),
+  makeElemental({
+    id: "burdie",
+    en: "Burdie",
+    rarity: "Epic",
+    ability: {
+      pt: "Companheiros de equipe por perto recebem parte de qualquer consumível de cura que você usar, cada vez mais a cada nível.",
+      en: "Nearby squadmates get a portion of any healing consumable you use, growing each level.",
+    },
+    onlyVariants: ["infinite"],
+    variantImages: {
+      infinite: "img/sprites/burdie-infinite.png",
+    },
+  }),
+  makeElemental({
+    id: "durrry",
+    en: "Durrry",
+    rarity: "Epic",
+    ability: {
+      pt: "Você pode achar comida ao saquear contêineres, e a comida cura mais, com chance maior a cada nível.",
+      en: "You can find food when looting containers, and food heals you more, with better odds each level.",
+    },
+    onlyVariants: ["infinite"],
+    variantImages: {
+      infinite: "img/sprites/durrry-infinite.png",
+    },
+  }),
+  makeElemental({
+    id: "stitchup",
+    en: "Stitchup",
+    rarity: "Rare",
+    ability: {
+      pt: "Itens de cura curam mais, com um bônus que aumenta a cada nível.",
+      en: "All healing items heal more, with a bonus that grows each level.",
+    },
+    onlyVariants: ["infinite"],
+    variantImages: {
+      infinite: "img/sprites/stitchup-infinite.png",
+    },
+  }),
+  makeElemental({
+    id: "fixem",
+    en: "Fixem",
+    rarity: "Rare",
+    ability: {
+      pt: "Veículos que você dirige ganham vida extra e gastam combustível mais devagar, cada vez mais a cada nível.",
+      en: "Vehicles you ride have extra Health and use fuel more slowly, improving each level.",
+    },
+    onlyVariants: ["infinite"],
+    variantImages: {
+      infinite: "img/sprites/fixem-infinite.png",
+    },
+  }),
+  makeElemental({
+    id: "specks",
+    en: "Specks",
+    rarity: "Rare",
+    ability: {
+      pt: "Os outros Sprites no seu inventário ganham uma porcentagem do XP de Elemental que você ganha, cada vez mais a cada nível.",
+      en: "Other Sprites in your inventory gain a percentage of the Sprite XP you earn, growing each level.",
+    },
+    onlyVariants: ["infinite"],
+    variantImages: {
+      infinite: "img/sprites/specks-infinite.png",
+    },
+  }),
+];
+
+// Os 7 Sprites que retornam de temporadas bem anteriores ao Chapter 7 (por
+// isso tinham sido removidos do app em 20/ago/2026 — ver EXCLUDED_SPRITES em
+// scripts/update-sprites.mjs, já atualizado pra tirá-los de lá). Voltam em
+// duas levas confirmadas pela Epic: Water/Ghost/Peeky Peely em 05/dez (junto
+// com o lançamento da temporada) e Air/Seven/Aura/Zero Point em 12/dez.
+// Nenhuma fonte (Epic ou fã) dá raridade pra eles — ficam "Unknown" e sem
+// custo, igual a qualquer outro Sprite "Unknown" do app. Têm a variante
+// "Unvaulted", que ainda não tem arte própria publicada em lugar nenhum —
+// em vez de adivinhar um nome de arquivo na wiki pra um termo de variante
+// novo (quase certo de não existir ainda, já que "Unvaulted" só foi citado
+// nas notas da Epic de 05/dez/2026), reaproveita a própria arte base como
+// placeholder: pior caso é mostrar a mesma arte duas vezes, não uma imagem
+// quebrada. Trocar quando a arte de verdade sair.
+const RETURNING_SPRITES = [
+  makeElemental({
+    id: "water",
+    en: "Water",
+    rarity: "Unknown",
+    ability: {
+      pt: "Recarrega o Escudo enquanto está na água, para você e seu Esquadrão por perto, curando mais a cada nível.",
+      en: "Replenishes Shield while in water, for you and your nearby Squad, healing more each level.",
+    },
+    onlyVariants: ["unvaulted"],
+    variantImages: { unvaulted: "img/sprites/water-base.png" },
+  }),
+  makeElemental({
+    id: "ghost",
+    en: "Ghost",
+    rarity: "Unknown",
+    ability: {
+      pt: "Concede camuflagem por um tempo depois de recarregar uma arma, com duração maior a cada nível.",
+      en: "Grants cloak for a duration after reloading a weapon, with duration growing each level.",
+    },
+    onlyVariants: ["unvaulted"],
+    variantImages: { unvaulted: "img/sprites/ghost-base.png" },
+  }),
+  makeElemental({
+    id: "peeky-peely",
+    en: "Peeky Peely",
+    rarity: "Unknown",
+    ability: {
+      pt: "Marca variantes raras de Sprites por perto e quem estiver com elas — mas também revela a sua posição.",
+      en: "Marks nearby rare Sprite variants and whoever's carrying them — but it reveals your location too.",
+    },
+    onlyVariants: ["unvaulted"],
+    variantImages: { unvaulted: "img/sprites/peeky-peely-base.png" },
+  }),
+  makeElemental({
+    id: "air",
+    en: "Air",
+    rarity: "Unknown",
+    ability: {
+      pt: "Corre mais rápido e pula mais alto enquanto está correndo, sem dano de queda.",
+      en: "Move faster and jump higher while sprinting, with no fall damage.",
+    },
+    onlyVariants: ["unvaulted"],
+    variantImages: { unvaulted: "img/sprites/air-base.png" },
+  }),
+  makeElemental({
+    id: "seven",
+    en: "Seven",
+    rarity: "Unknown",
+    ability: {
+      pt: "Mostra as pegadas dos inimigos para todo o seu Esquadrão.",
+      en: "Makes enemy footsteps visible to your whole Squad.",
+    },
+    onlyVariants: ["unvaulted"],
+    variantImages: { unvaulted: "img/sprites/seven-base.png" },
+  }),
+  makeElemental({
+    id: "aura",
+    en: "Aura",
+    rarity: "Unknown",
+    ability: {
+      pt: "Ganha uma carga de Shock Rock ao causar dano suficiente em inimigos.",
+      en: "Gain a Shock Rock charge after dealing enough damage to enemies.",
+    },
+    onlyVariants: ["unvaulted"],
+    variantImages: { unvaulted: "img/sprites/aura-base.png" },
+  }),
+  makeElemental({
+    id: "zero-point",
+    en: "Zero Point",
+    rarity: "Unknown",
+    ability: {
+      pt: "Gera uma Shield Bubble Jr. quando você usa um item de cura em si mesmo.",
+      en: "Spawns a Shield Bubble Jr. when you use a healing item on yourself.",
+    },
+    onlyVariants: ["unvaulted"],
+    variantImages: { unvaulted: "img/sprites/zero-point-base.png" },
+  }),
+];
+
+const ELEMENTALS = [...NEW_SPRITES, ...RETURNING_SPRITES];
+
+// Número do Sprite na tela de Sprites do jogo. Nenhuma fonte (Epic ou fã)
+// publicou números pra esta temporada ainda — fica vazio por enquanto; a
+// ordem padrão cai para a ordem desta lista (novos primeiro, na ordem da
+// revelação da Epic, depois os que retornam, na ordem das duas levas).
+const SPRITE_NUMBERS = {};
 ELEMENTALS.forEach((e) => {
   e.image = e.image || ignArt(e.id, "base") || WIKI_ITEM(e.wikiName);
   e.variants = e.noVariants ? [] : makeVariants(e);
