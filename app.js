@@ -622,7 +622,6 @@ const VARIANT_CODES = {
   "loot-hacker": "l",
   "trick-or-treat": "t",
   infinite: "i",
-  unvaulted: "v",
   "out-of-time": "o",
 };
 const VARIANT_CODES_REV = Object.fromEntries(
