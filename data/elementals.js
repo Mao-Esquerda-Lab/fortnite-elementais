@@ -118,9 +118,9 @@ const EXTRA_VARIANTS = {
       en: "Gains Sprite Dust every few seconds while in an Infinite POI.",
     },
   },
-  // Variante extra só do Nox, NÃO confirmada pela Epic (ver `lockedVariants`
-  // abaixo) — citada por GameRant e AccountShark, liberada num evento ao
-  // vivo ("Out of Time") em vez de pelos meios normais dos outros Sprites.
+  // Variante extra só do Nox, liberada num evento ao vivo ("Out of Time")
+  // em vez de pelos meios normais dos outros Sprites — confirmada
+  // colecionável de verdade pelo usuário em 06/dez/2026.
   "out-of-time": {
     id: "out-of-time",
     name: { pt: "Fora do Tempo", en: "Out of Time" },
@@ -238,11 +238,9 @@ const NEW_SPRITES = [
       pt: "Reduz o tempo de recarga de habilidades e itens, cada vez mais a cada nível.",
       en: "All cooldown and recharge times are reduced, more with each level.",
     },
-    onlyVariants: ["infinite"],
-    // "Out of Time" (ver EXTRA_VARIANTS) citada por GameRant/AccountShark,
-    // mas NÃO confirmada pela Epic e liberada por um evento ao vivo, não
-    // pelos meios normais — fica travada até confirmação melhor.
-    lockedVariants: ["out-of-time"],
+    // "Out of Time" confirmada colecionável de verdade pelo usuário em
+    // 06/dez/2026 (saiu de lockedVariants) — ver EXTRA_VARIANTS.
+    onlyVariants: ["infinite", "out-of-time"],
     variantImages: {
       infinite: "img/sprites/nox-infinite.png",
       "out-of-time": "img/sprites/nox-out-of-time.png",
