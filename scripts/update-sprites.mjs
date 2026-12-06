@@ -187,10 +187,11 @@ const VARIANT_PREFIXES = [
   // (fail-closed) — por isso nenhum Sprite novo de verdade entrava havia
   // dias, mesmo com Blinky/Crash Bandicoot já lançados no jogo.
   "Bounty Hunter",
-  // Variantes da Fortnite Infinite (Chapter 8 Season 1, desde 06/dez/2026):
-  // "Infinite Fin Sprite" e "Unvaulted Water Sprite" não são Sprites novos.
+  // Variante da Fortnite Infinite (Chapter 8 Season 1, desde 06/dez/2026):
+  // "Infinite Fin Sprite" não é um Sprite novo. "Unvaulted" NÃO entra aqui:
+  // não é prefixo de variante, é só o nome do evento de volta dos Sprites
+  // antigos (ver comentário em data/elementals.js).
   "Infinite",
-  "Unvaulted",
   // Variante extra só do Nox, não confirmada pela Epic (ver `lockedVariants`
   // em data/elementals.js) — "Out of Time Nox Sprite".
   "Out of Time",
