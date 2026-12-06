@@ -40,13 +40,15 @@ const RAW_URL = `https://fortnite.fandom.com/wiki/${PAGE}?action=raw`;
 
 // Fonte principal: o wiki do IGN da temporada atual. Ao virar a temporada,
 // troque esta URL pela página nova (o título traz o capítulo/temporada).
-// Trocada em 04/nov/2026 (virada pra Temporada 5 "Treasure Hunters" em
-// 01/nov): a URL antiga da Temporada 4 agora redireciona pra uma página
-// arquivada ("Sprites List (Chapter 7 Season 4)") sem os nomes dos Sprites
-// no corpo do texto, por isso o scraper ficou citando 0 Sprites por 4 dias
-// (fail-closed, nada escrito). A página nova não traz "and Mastery Rewards"
-// no título — o IGN não parece ter uma tabela de Mastery Rewards pra esta
-// temporada ainda.
+//
+// AINDA NÃO ATUALIZADA pra Fortnite Infinite (Chapter 8 Season 1, desde
+// 06/dez/2026): não consegui confirmar a URL nova do IGN pra esta
+// temporada (acesso a ign.com bloqueado nesta sessão — ver conversa). Essa
+// URL antiga (Treasure Hunters) quase certamente já redireciona pra uma
+// página arquivada, igual aconteceu na virada 4→5 — o scraper deve
+// começar a falhar fail-closed (nada escrito, só log de erro) até alguém
+// trocar por uma URL válida. É seguro: só pausa a automação, não corrompe
+// dado nenhum.
 const IGN_URL =
   "https://www.ign.com/wikis/fortnite/" +
   "Sprites_Checklist_and_Guide_(Treasure_Hunters)_-_All_Variants";
@@ -73,6 +75,27 @@ const MIN_CHAPTER = 7;
 const EXCLUDED_SPRITES = [
   "Dash Sprite",
   "Superman Sprite",
+  // Sprites da Temporada 5 (Treasure Hunters), removidos a pedido do
+  // usuário em 06/dez/2026 (virada para a Fortnite Infinite, Chapter 8
+  // Season 1). Igual às exclusões abaixo: a wiki continua listando-os como
+  // catálogo histórico, então sem isto o scraper os "readicionaria".
+  "Halfpeel'd Sprite",
+  "Re-Pete Sprite",
+  "Barry O'Fish Sprite",
+  "Wayfinder Sprite",
+  "Kelper Sprite",
+  "Exmarks Sprite",
+  "Chester Sprite",
+  "Lil' Squibbly Sprite",
+  "Lil' Flacko Sprite",
+  "Plundarrgh Sprite",
+  "Sweet Dreams Sprite",
+  "Transponder Snail Sprite",
+  "Lil' Uzi Vert Jr. Sprite",
+  "Sir Oscar the Second Sprite",
+  "Mini Miku Sprite",
+  "Squiplash Sprite",
+  "Zee Sprite",
   // Sprites da Temporada 4 (Override), removidos a pedido do usuário em
   // 01/nov/2026 (virada para a Temporada 5, Treasure Hunters).
   "8-Bit Sprite",
@@ -106,24 +129,21 @@ const EXCLUDED_SPRITES = [
   // pedido do usuário em 20/ago/2026 — o app cobre só a temporada atual.
   // A wiki continua listando-os (é um catálogo histórico), então sem essa
   // exclusão o scraper tentaria "readicioná-los" como se fossem novos.
-  "Water Sprite",
+  // Water/Ghost/Peeky Peely/Air/Seven/Aura/Zero Point SAÍRAM desta lista em
+  // 06/dez/2026: voltaram de verdade na Fortnite Infinite (confirmado pela
+  // Epic) e foram adicionados de volta em data/elementals.js com a
+  // variante Unvaulted.
   "Earth Sprite",
   "Fire Sprite",
   "Fishy Sprite",
-  "Air Sprite",
   "Duck Sprite",
-  "Ghost Sprite",
   "Demon Sprite",
   "King Sprite",
-  "Aura Sprite",
   "Striker Sprite",
   "Dream Sprite",
   "Punk Sprite",
   "Boss Sprite",
-  "Peeky Peely Sprite",
   "Lootin' Llama Sprite",
-  "Seven Sprite",
-  "Zero Point Sprite",
   "Burnt Peanut",
   "Grim Sprite",
   "Batman Sprite",
@@ -167,6 +187,13 @@ const VARIANT_PREFIXES = [
   // (fail-closed) — por isso nenhum Sprite novo de verdade entrava havia
   // dias, mesmo com Blinky/Crash Bandicoot já lançados no jogo.
   "Bounty Hunter",
+  // Variantes da Fortnite Infinite (Chapter 8 Season 1, desde 06/dez/2026):
+  // "Infinite Fin Sprite" e "Unvaulted Water Sprite" não são Sprites novos.
+  "Infinite",
+  "Unvaulted",
+  // Variante extra só do Nox, não confirmada pela Epic (ver `lockedVariants`
+  // em data/elementals.js) — "Out of Time Nox Sprite".
+  "Out of Time",
 ];
 
 const RARITIES = ["Mythic", "Legendary", "Epic", "Rare"];
