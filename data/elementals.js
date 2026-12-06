@@ -6,12 +6,15 @@
 // Fonte PRINCIPAL: as próprias notas de atualização da Epic (v44.00,
 // communities.epicgames.com) — nomes e habilidades são oficiais. "Unvaulted"
 // NÃO é variante colecionável: é só o nome que a Epic dá ao evento de volta
-// desses Sprites antigos (confirmado pelo usuário em 06/dez/2026) — por
-// isso os 7 Sprites que retornam não têm variante nenhuma (`noVariants`).
-// A Epic NÃO publica raridade nem custo de Pó por Sprite; raridade vem
-// cruzando GameRant, AccountShark e AntiHype (os três batem exatamente), e
-// é por isso sem garantia. Textos em PT são tradução nossa, PROVISÓRIOS, devem ser
-// conferidos no cliente pt-BR.
+// dos 7 Sprites antigos (confirmado pelo usuário em 06/dez/2026) — eles
+// voltam com o conjunto de variantes clássico que já tinham antes de serem
+// removidos do app (Dourado/Gelatinoso/Galáctico/Gema/Metalizado, ver
+// RETURNING_SPRITES e git history de antes de 20/ago/2026), não um conjunto
+// novo. A Epic NÃO publica raridade nem custo de Pó por Sprite para os 10
+// Sprites novos; raridade deles vem cruzando GameRant, AccountShark e
+// AntiHype (os três batem exatamente), e é por isso sem garantia. Textos em
+// PT são tradução nossa, PROVISÓRIOS, devem ser conferidos no cliente
+// pt-BR.
 // Esta é a lista CURADA (nomes em PT, habilidades, exceções de variantes).
 // Os nomes e textos em PT devem ser os DO JOGO (pt-BR), não traduções
 // livres — sites de fã traduzem por conta própria e divergem.
@@ -37,10 +40,11 @@ const WIKI_ITEM = (fileBase) =>
 // próprio repositório, em img/sprites/{id}-{base|infinite}.png — assim não
 // depende de site de terceiros, funciona offline e não trava a imagem de
 // resumo por CORS. Os 7 Sprites que retornam (Water, Ghost, Peeky Peely,
-// Air, Seven, Aura, Zero Point) já existiam antes do Chapter 7 — ficam só
-// com a arte local da base (também do GameRant), sem variante (ver
-// RETURNING_SPRITES). Quando o IGN/wiki publicarem a arte oficial, dá pra
-// trocar `image` por um link completo.
+// Air, Seven, Aura, Zero Point) já existiam antes do Chapter 7 — ficam com a
+// arte local só da base (também do GameRant); as variantes deles (clássicas,
+// ver RETURNING_SPRITES) usam o fallback automático da wiki (WIKI_ITEM),
+// igual usavam antes de serem removidas do app. Quando o IGN/wiki publicarem
+// a arte oficial da base, dá pra trocar `image` por um link completo.
 const IGN_ITEM = (fileBase) =>
   `https://oyster.ignimgs.com/mediawiki/apis.ign.com/fortnite/${fileBase}.png`;
 const IGN_ART = {};
@@ -50,20 +54,61 @@ const ignArt = (elementalId, variantId) => {
   return art && art[variantId] ? IGN_ITEM(art[variantId]) : null;
 };
 
-// A Temporada 5 (Treasure Hunters) tinha um "Dourado" universal, aplicado a
-// quase todos os Sprites (ver git history). A Infinite não tem equivalente:
-// cada Sprite tem no máximo UMA variante extra, diferente por grupo (ver
-// EXTRA_VARIANTS). Por isso este array fica vazio agora — toda entrada usa
-// `onlyVariants` explícito.
-const SPRITE_VARIANTS = [];
+// Variantes CLÁSSICAS (de antes do Chapter 7), restauradas porque os 7
+// Sprites que retornam na Infinite voltam com elas, igual tinham quando
+// foram removidos do app em 20/ago/2026 (ver git history: commit anterior a
+// 62b1a0d). Não se aplicam aos 10 Sprites novos (esses só têm "infinite",
+// via `onlyVariants`, que ignora este array — ver `makeVariants`).
+const SPRITE_VARIANTS = [
+  {
+    id: "gold",
+    name: { pt: "Dourado", en: "Gold" },
+    effect: {
+      pt: "3x XP bônus em eliminações",
+      en: "3x bonus XP on eliminations",
+    },
+  },
+  {
+    id: "gummy",
+    name: { pt: "Gelatinoso", en: "Gummy" },
+    effect: {
+      pt: "+20% de Pó de Elemental ao extrair",
+      en: "20% more Sprite Dust on extraction",
+    },
+  },
+  {
+    id: "galaxy",
+    name: { pt: "Galáctico", en: "Galaxy" },
+    effect: {
+      pt: "+30% de munição ao saquear",
+      en: "30% more ammo when looting",
+    },
+  },
+  {
+    id: "gem",
+    name: { pt: "Gema", en: "Gem" },
+    effect: { pt: "-30% de dano de queda", en: "30% less fall damage" },
+  },
+  {
+    id: "holofoil",
+    name: { pt: "Metalizado", en: "Holofoil" },
+    effect: {
+      pt: "30% de chance do esquadrão achar Sprites raros em contêineres",
+      en: "30% chance for your squad to find rare Sprites from containers",
+    },
+  },
+];
 
-// Variantes da Temporada Fortnite Infinite. Nome em PT é tradução nossa
-// provisória — corrigir ao conferir no cliente pt-BR. Fonte da descrição:
-// notas oficiais da Epic (v44.00) para "infinite"; GameRant + AccountShark
-// (não oficiais, mas batem entre si) para "out-of-time". "Unvaulted" NÃO
-// entra aqui: é só o nome do evento de volta dos 7 Sprites antigos, não uma
-// variante colecionável (confirmado pelo usuário em 06/dez/2026) — ver
-// RETURNING_SPRITES.
+// "infinite"/"out-of-time": variantes novas da Temporada Fortnite Infinite.
+// Nome em PT é tradução nossa provisória — corrigir ao conferir no cliente
+// pt-BR. Fonte da descrição: notas oficiais da Epic (v44.00) para
+// "infinite"; GameRant + AccountShark (não oficiais, mas batem entre si)
+// para "out-of-time". "cube"/"quack": variantes clássicas extras de alguns
+// dos 7 Sprites que retornam (ver RETURNING_SPRITES e SPRITE_VARIANTS
+// acima) — efeito ainda não revelado, igual já era antes do Chapter 7.
+// "Unvaulted" NÃO entra aqui: é só o nome do evento de volta dos 7 Sprites
+// antigos, não uma variante colecionável (confirmado pelo usuário em
+// 06/dez/2026).
 const EXTRA_VARIANTS = {
   infinite: {
     id: "infinite",
@@ -83,6 +128,16 @@ const EXTRA_VARIANTS = {
       pt: "Reduz o tempo de recarga de habilidades e itens e ganha Pó de Elemental a cada poucos segundos em um POI Infinito.",
       en: "All cooldown and recharge times are reduced, and it gains Sprite Dust every few seconds while in an Infinite POI.",
     },
+  },
+  cube: {
+    id: "cube",
+    name: { pt: "Cúbico", en: "Cube" },
+    effect: { pt: "Efeito ainda não revelado", en: "Effect not yet revealed" },
+  },
+  quack: {
+    id: "quack",
+    name: { pt: "Pato", en: "Quack" },
+    effect: { pt: "Efeito ainda não revelado", en: "Effect not yet revealed" },
   },
 };
 
@@ -115,10 +170,9 @@ const makeVariants = (elemental) => {
 
 // Custo de invocação por raridade (tabela do hotfix de 24/jul/2026,
 // ESTIMATIVA — nenhuma fonte cita o valor exato desta temporada). Raro
-// 100/2700; Épico 2700/4000; Lendário 4500/6750; Mítico 6750/10000. Os 7
-// Sprites que retornam não têm raridade confirmada em lugar nenhum (nem a
-// Epic, nem os sites cruzados) — ficam com "Unknown" e sem custo, igual a
-// qualquer outro Sprite "Unknown" no app.
+// 100/2700; Épico 2700/4000; Lendário 4500/6750; Mítico 6750/10000. Vale
+// tanto para os 10 Sprites novos quanto para os 7 que retornam, que mantêm
+// a raridade de antes de serem removidos do app (ver RETURNING_SPRITES).
 const COSTS = {
   Rare: { dust: 100, variantCost: 2700 },
   Epic: { dust: 2700, variantCost: 4000 },
@@ -126,6 +180,10 @@ const COSTS = {
   Mythic: { dust: 6750, variantCost: 10000 },
 };
 
+// `onlyVariants`: só estas variantes (substitui SPRITE_VARIANTS inteiro).
+// `extraVariants`: usa o conjunto clássico (SPRITE_VARIANTS) + estas extras
+// — pode ser `[]` pra "só o conjunto clássico, sem extra nenhuma". Sem
+// nenhum dos dois, o Sprite não tem variante (`noVariants`).
 const makeElemental = ({
   id,
   en,
@@ -133,6 +191,7 @@ const makeElemental = ({
   rarity,
   ability,
   onlyVariants,
+  extraVariants,
   lockedVariants,
   variantImages,
 }) => ({
@@ -142,6 +201,8 @@ const makeElemental = ({
   rarity,
   ...(onlyVariants && onlyVariants.length
     ? { onlyVariants }
+    : extraVariants !== undefined
+    ? { extraVariants }
     : { noVariants: true }),
   ...(lockedVariants ? { lockedVariants } : {}),
   ability,
@@ -298,74 +359,79 @@ const NEW_SPRITES = [
 // scripts/update-sprites.mjs, já atualizado pra tirá-los de lá). Voltam em
 // duas levas confirmadas pela Epic: Water/Ghost/Peeky Peely em 05/dez (junto
 // com o lançamento da temporada) e Air/Seven/Aura/Zero Point em 12/dez.
-// Nenhuma fonte (Epic ou fã) dá raridade pra eles — ficam "Unknown" e sem
-// custo, igual a qualquer outro Sprite "Unknown" do app. Sem variante
-// (`noVariants`, automático quando não passa `onlyVariants`): "Unvaulted" é
-// só o nome que a Epic dá a esse evento de volta, não uma variante
-// colecionável de verdade (confirmado pelo usuário em 06/dez/2026).
+// Raridade e variantes são as que já tinham antes de serem removidos (ver
+// git history, commit anterior a 62b1a0d) — confirmado pelo usuário em
+// 06/dez/2026 que eles voltam com essas variantes, não com uma nova.
 const RETURNING_SPRITES = [
   makeElemental({
     id: "water",
     en: "Water",
-    rarity: "Unknown",
+    rarity: "Rare",
     ability: {
       pt: "Recarrega o Escudo enquanto está na água, para você e seu Esquadrão por perto, curando mais a cada nível.",
       en: "Replenishes Shield while in water, for you and your nearby Squad, healing more each level.",
     },
+    extraVariants: ["quack"],
   }),
   makeElemental({
     id: "ghost",
     en: "Ghost",
-    rarity: "Unknown",
+    rarity: "Epic",
     ability: {
       pt: "Concede camuflagem por um tempo depois de recarregar uma arma, com duração maior a cada nível.",
       en: "Grants cloak for a duration after reloading a weapon, with duration growing each level.",
     },
+    extraVariants: [],
   }),
   makeElemental({
     id: "peeky-peely",
     en: "Peeky Peely",
-    rarity: "Unknown",
+    rarity: "Legendary",
     ability: {
       pt: "Marca variantes raras de Sprites por perto e quem estiver com elas — mas também revela a sua posição.",
       en: "Marks nearby rare Sprite variants and whoever's carrying them — but it reveals your location too.",
     },
+    extraVariants: [],
   }),
   makeElemental({
     id: "air",
     en: "Air",
-    rarity: "Unknown",
+    rarity: "Rare",
     ability: {
       pt: "Corre mais rápido e pula mais alto enquanto está correndo, sem dano de queda.",
       en: "Move faster and jump higher while sprinting, with no fall damage.",
     },
+    extraVariants: [],
   }),
   makeElemental({
     id: "seven",
     en: "Seven",
-    rarity: "Unknown",
+    rarity: "Legendary",
     ability: {
       pt: "Mostra as pegadas dos inimigos para todo o seu Esquadrão.",
       en: "Makes enemy footsteps visible to your whole Squad.",
     },
+    extraVariants: [],
   }),
   makeElemental({
     id: "aura",
     en: "Aura",
-    rarity: "Unknown",
+    rarity: "Epic",
     ability: {
       pt: "Ganha uma carga de Shock Rock ao causar dano suficiente em inimigos.",
       en: "Gain a Shock Rock charge after dealing enough damage to enemies.",
     },
+    extraVariants: [],
   }),
   makeElemental({
     id: "zero-point",
     en: "Zero Point",
-    rarity: "Unknown",
+    rarity: "Mythic",
     ability: {
       pt: "Gera uma Shield Bubble Jr. quando você usa um item de cura em si mesmo.",
       en: "Spawns a Shield Bubble Jr. when you use a healing item on yourself.",
     },
+    extraVariants: ["cube", "quack"],
   }),
 ];
 
