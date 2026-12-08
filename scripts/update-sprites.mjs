@@ -40,18 +40,15 @@ const RAW_URL = `https://fortnite.fandom.com/wiki/${PAGE}?action=raw`;
 
 // Fonte principal: o wiki do IGN da temporada atual. Ao virar a temporada,
 // troque esta URL pela página nova (o título traz o capítulo/temporada).
-//
-// AINDA NÃO ATUALIZADA pra Fortnite Infinite (Chapter 8 Season 1, desde
-// 06/dez/2026): não consegui confirmar a URL nova do IGN pra esta
-// temporada (acesso a ign.com bloqueado nesta sessão — ver conversa). Essa
-// URL antiga (Treasure Hunters) quase certamente já redireciona pra uma
-// página arquivada, igual aconteceu na virada 4→5 — o scraper deve
-// começar a falhar fail-closed (nada escrito, só log de erro) até alguém
-// trocar por uma URL válida. É seguro: só pausa a automação, não corrompe
-// dado nenhum.
+// Trocada em 08/dez/2026 pra Fortnite Infinite (Chapter 8 Season 1, desde
+// 06/dez/2026): a URL antiga (Treasure Hunters) parou de listar os Sprites
+// da temporada atual e o scraper ficou falhando fail-closed por 2 dias
+// (nada escrito, só log de erro — seguro, não corrompeu dado nenhum). URL
+// nova passada pelo usuário (acesso a ign.com bloqueado nesta sessão, não
+// deu pra confirmar sozinho antes de trocar).
 const IGN_URL =
   "https://www.ign.com/wikis/fortnite/" +
-  "Sprites_Checklist_and_Guide_(Treasure_Hunters)_-_All_Variants";
+  "Sprites_Checklist_and_Guide_(Infinite)_-_All_Variants_and_Mastery_Rewards_List";
 
 // Segunda página do IGN: os códigos do Painel de Admin. Ao virar a
 // temporada, confira se ela continua sendo a lista da temporada corrente.
