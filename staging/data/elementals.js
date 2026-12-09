@@ -849,6 +849,19 @@ const SEASON_41_SPRITES = [
       en: "Increases your chance of finding rare items in chests.",
     },
     onlyVariants: ["gold", "gummy", "galaxy", "gem", "cube", "quack"],
+    // Ícones confirmados em fortnite.gg/sprites?season=41 (09/dez/2026) —
+    // o palpite de nome de arquivo da Fandom (WIKI_ITEM) estava errado pra
+    // esse grupo inteiro de Sprites e ficava escondido pelo fallback de
+    // imagem quebrada do app (ver comentário em GG_ITEM, mais acima).
+    image: GG_ITEM("T_Icon_BR_Creature_Sprite_Earth_Ch7S3_UI_L"),
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_Creature_Sprite_Earth_Gold_ui_L"),
+      gummy: GG_ITEM("T_Icon_BR_Creature_Sprite_Earth_Candy_ui_L"),
+      galaxy: GG_ITEM("T_Icon_BR_Creature_Sprite_Earth_Galaxy_ui_L"),
+      gem: GG_ITEM("T_Icon_BR_Creature_Sprite_Earth_Gem_ui_L"),
+      cube: GG_ITEM("T_Icon_BR_Creature_Sprite_Earth_Cube_ui_L"),
+      quack: GG_ITEM("T_Icon_BR_Creature_Sprite_Earth_Quack_ui_L"),
+    },
   }),
   makeElemental({
     id: "fire",
@@ -861,6 +874,15 @@ const SEASON_41_SPRITES = [
       en: "Creates a burst of extra damage after hitting the same enemy repeatedly.",
     },
     onlyVariants: ["gold", "gummy", "galaxy", "holofoil", "cube", "quack"],
+    image: GG_ITEM("T_Icon_BR_Creature_Sprite_Fire_Unvault_Ch7S3_ui_L"),
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_Creature_Sprite_Fire_Gold_ui_L"),
+      gummy: GG_ITEM("T_Icon_BR_Creature_Sprite_Fire_Candy_ui_L"),
+      galaxy: GG_ITEM("T_Icon_BR_Creature_Sprite_Fire_Galaxy_ui_L"),
+      holofoil: GG_ITEM("T_Icon_BR_Creature_Sprite_Fire_Holofoil_ui_L"),
+      cube: GG_ITEM("T_Icon_BR_Creature_Sprite_Fire_Cube_ui_L"),
+      quack: GG_ITEM("T_Icon_BR_Creature_Sprite_Fire_Quack_ui_L"),
+    },
   }),
   makeElemental({
     id: "duck",
@@ -873,6 +895,13 @@ const SEASON_41_SPRITES = [
       en: "Emoting or Jamming replenishes shields.",
     },
     onlyVariants: ["gold", "gummy", "galaxy", "gem"],
+    image: GG_ITEM("T_Icon_BR_Duck_Default_L"),
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_Duck_Gold_L"),
+      gummy: GG_ITEM("T_Icon_BR_Duck_Candy_L"),
+      galaxy: GG_ITEM("T_Icon_BR_Duck_Galaxy_L"),
+      gem: GG_ITEM("T_Icon_BR_Duck_Gem_L"),
+    },
   }),
   makeElemental({
     id: "demon",
@@ -885,6 +914,13 @@ const SEASON_41_SPRITES = [
       en: "Siphons some health and shields when you eliminate an opponent.",
     },
     onlyVariants: ["gold", "gummy", "galaxy", "gem"],
+    image: GG_ITEM("T_Icon_BR_RedDemon_Default_L"),
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_RedDemon_Gold_L"),
+      gummy: GG_ITEM("T_Icon_BR_RedDemon_Candy_L"),
+      galaxy: GG_ITEM("T_Icon_BR_RedDemon_Galaxy_L"),
+      gem: GG_ITEM("T_Icon_BR_RedDemon_Gem_L"),
+    },
   }),
   makeElemental({
     id: "king",
@@ -897,6 +933,13 @@ const SEASON_41_SPRITES = [
       en: "Your pickaxe deals more damage.",
     },
     onlyVariants: ["gold", "gummy", "galaxy", "holofoil"],
+    image: GG_ITEM("T_Icon_BR_Creature_Sprite_King_ui_L"),
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_Creature_Sprite_King_Gold_ui_L"),
+      gummy: GG_ITEM("T_Icon_BR_Creature_Sprite_King_Candy_ui_L"),
+      galaxy: GG_ITEM("T_Icon_BR_Creature_Sprite_King_Galaxy_ui_L"),
+      holofoil: GG_ITEM("T_Icon_BR_Creature_Sprite_King_Holofoil_ui_L"),
+    },
   }),
   makeElemental({
     id: "dream",
@@ -909,6 +952,13 @@ const SEASON_41_SPRITES = [
       en: "Drops random loot at every level up, culminating in legendary items at max level.",
     },
     onlyVariants: ["gold", "gummy", "galaxy", "cube"],
+    image: GG_ITEM("T_Icon_BR_Creature_Sprite_Sleepy_ui_L"),
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_Creature_Sprite_Sleepy_Gold_ui_L"),
+      gummy: GG_ITEM("T_Icon_BR_Creature_Sprite_Sleepy_Candy_ui_L"),
+      galaxy: GG_ITEM("T_Icon_BR_Creature_Sprite_Sleepy_Galaxy_ui_L"),
+      cube: GG_ITEM("T_Icon_BR_Creature_Sprite_Sleepy_Cube_ui_L"),
+    },
   }),
   makeElemental({
     id: "punk",
@@ -920,6 +970,13 @@ const SEASON_41_SPRITES = [
       en: "Chance for infinite ammo or auto-reload.",
     },
     onlyVariants: ["gold", "gummy", "galaxy", "cube"],
+    image: GG_ITEM("T_Icon_BR_Creature_Sprite_Punk_ui_L"),
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_Creature_Sprite_Punk_Gold_ui_L"),
+      gummy: GG_ITEM("T_Icon_BR_Creature_Sprite_Punk_Candy_ui_L"),
+      galaxy: GG_ITEM("T_Icon_BR_Creature_Sprite_Punk_Galaxy_ui_L"),
+      cube: GG_ITEM("T_Icon_BR_Creature_Sprite_Punk_Cube_ui_L"),
+    },
   }),
   makeElemental({
     id: "burnt-peanut",
@@ -947,6 +1004,13 @@ const SEASON_41_SPRITES = [
       en: "Greatly increases swim speed and grants a speed boost when you take damage.",
     },
     onlyVariants: ["gold", "gummy", "galaxy", "cube"],
+    image: GG_ITEM("T_Icon_BR_Creature_Sprite_Fishy_ui_L"),
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_Creature_Sprite_Fishy_Gold_ui_L"),
+      gummy: GG_ITEM("T_Icon_BR_Creature_Sprite_Fishy_Candy_ui_L"),
+      galaxy: GG_ITEM("T_Icon_BR_Creature_Sprite_Fishy_Galaxy_ui_L"),
+      cube: GG_ITEM("T_Icon_BR_Creature_Sprite_Fishy_Cube_L"),
+    },
   }),
   makeElemental({
     id: "striker",
@@ -959,6 +1023,13 @@ const SEASON_41_SPRITES = [
       en: "Gain Overdrive when you Mantle or Hurdle.",
     },
     onlyVariants: ["gold", "gummy", "galaxy", "holofoil"],
+    image: GG_ITEM("T_Icon_BR_Creature_Sprite_Soccer_ui_L"),
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_Creature_Sprite_Soccer_Gold_L"),
+      gummy: GG_ITEM("T_Icon_BR_Creature_Sprite_Soccer_Candy_L"),
+      galaxy: GG_ITEM("T_Icon_BR_Creature_Sprite_Soccer_Galaxy_L"),
+      holofoil: GG_ITEM("T_Icon_BR_Creature_Sprite_Soccer_Holofoil_L"),
+    },
   }),
   makeElemental({
     id: "boss",
@@ -971,6 +1042,13 @@ const SEASON_41_SPRITES = [
       en: "Increases your maximum HP and Shield.",
     },
     onlyVariants: ["gold", "gummy", "galaxy", "cube"],
+    image: GG_ITEM("T_Icon_BR_Creature_Sprite_Boss_ui_L"),
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_Creature_Sprite_Boss_Gold_ui_L"),
+      gummy: GG_ITEM("T_Icon_BR_Creature_Sprite_Boss_Candy_ui_L"),
+      galaxy: GG_ITEM("T_Icon_BR_Creature_Sprite_Boss_Galaxy_ui_L"),
+      cube: GG_ITEM("T_Icon_BR_Creature_Sprite_Boss_Cube_ui_L"),
+    },
   }),
   makeElemental({
     id: "grim-reaper",
@@ -983,6 +1061,15 @@ const SEASON_41_SPRITES = [
       en: "Marks any enemy who attacks you on your HUD for a duration.",
     },
     onlyVariants: ["gold", "gummy", "galaxy", "gem", "holofoil", "cube"],
+    image: GG_ITEM("T_Icon_BR_GrimReaper_Default_L"),
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_GrimReaper_Gold_L"),
+      gummy: GG_ITEM("T_Icon_BR_GrimReaper_Candy_L"),
+      galaxy: GG_ITEM("T_Icon_BR_GrimReaper_Galaxy_L"),
+      gem: GG_ITEM("T_Icon_BR_GrimReaper_Gem_L"),
+      holofoil: GG_ITEM("T_Icon_BR_GrimReaper_Holofoil_L"),
+      cube: GG_ITEM("T_Icon_BR_GrimReaper_Cube_L"),
+    },
   }),
   makeElemental({
     id: "batman",
@@ -994,6 +1081,14 @@ const SEASON_41_SPRITES = [
       en: "Lets you launch into the air and deploy the Bat Cape, working as an extra glider during the match.",
     },
     onlyVariants: ["gold", "gummy", "galaxy", "holofoil", "cube"],
+    image: GG_ITEM("T_Icon_BR_FossilMeal_Default_L"),
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_FossilMeal_Gold_L"),
+      gummy: GG_ITEM("T_Icon_BR_FossilMeal_Candy_L"),
+      galaxy: GG_ITEM("T_Icon_BR_FossilMeal_Galaxy_L"),
+      holofoil: GG_ITEM("T_Icon_BR_FossilMeal_Holofoil_L"),
+      cube: GG_ITEM("T_Icon_BR_FossilMeal_Cube_L"),
+    },
   }),
   makeElemental({
     id: "pollo",
@@ -1004,6 +1099,7 @@ const SEASON_41_SPRITES = [
       pt: "Regenera aos poucos o escudo seu e do seu esquadrão por um tempo após uma eliminação.",
       en: "Slowly regenerates shield for you and your squad for a while after an elimination.",
     },
+    image: GG_ITEM("T_Icon_BR_CompanyStargazer_Default_L"),
   }),
   makeElemental({
     id: "vini-jr",
@@ -1014,6 +1110,7 @@ const SEASON_41_SPRITES = [
       pt: "Deixa o deslizar destrutivo por um tempo após correr, derrubando estruturas e inimigos; acertar um inimigo com o deslizar aumenta a cadência de tiro e a recarga.",
       en: "Makes sliding destructive for a while after sprinting, breaking structures and hitting enemies; slide-kicking an enemy boosts fire rate and reload speed.",
     },
+    image: GG_ITEM("T_Icon_BR_CokeParmesan_Default_L"),
   }),
   makeElemental({
     id: "ironmouse",
@@ -1024,14 +1121,14 @@ const SEASON_41_SPRITES = [
       pt: "Regenera vida aos poucos quando ela está baixa, ficando furtivo e com gravidade reduzida enquanto isso.",
       en: "Regenerates health over time when it's low, gaining Cloak and low gravity while regenerating.",
     },
+    image: GG_ITEM("T_Icon_BR_PedicureAntacid_L"),
   }),
   makeElemental({
     id: "john-wick",
     en: "John Wick",
     rarity: "Mythic",
     season: 41,
-    image:
-      "https://fortnite.gg/img/x/sprites/icons/T_Icon_Reload_FillerGrunt_icon_L.webp",
+    image: GG_ITEM("T_Icon_Reload_FillerGrunt_icon_L"),
     ability: {
       pt: "Revela inimigos próximos depois de eliminar ou nocautear alguém.",
       en: "Reveals nearby enemies after eliminating or knocking someone.",
@@ -1047,6 +1144,13 @@ const SEASON_41_SPRITES = [
       en: "Chance to get a weapon upgrade when opening ammo boxes.",
     },
     onlyVariants: ["gold", "gummy", "galaxy", "gem"],
+    image: GG_ITEM("T_Icon_BR_Creature_Sprite_Llama_ui_L"),
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_Creature_Sprite_Llama_Gold_ui_L"),
+      gummy: GG_ITEM("T_Icon_BR_Creature_Sprite_Llama_Candy_ui_L"),
+      galaxy: GG_ITEM("T_Icon_BR_Creature_Sprite_Llama_Galaxy_ui_L"),
+      gem: GG_ITEM("T_Icon_BR_Creature_Sprite_Llama_Gem_ui_L"),
+    },
   }),
 ];
 
