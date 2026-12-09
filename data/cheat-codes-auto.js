@@ -1,6 +1,8 @@
-// ARQUIVO GERADO AUTOMATICAMENTE — não edite à mão.
-// Gerado por scripts/update-sprites.mjs (workflow update-sprites.yml), que
-// lê a página de códigos do Painel de Admin no wiki do IGN todo dia.
+// CONGELADO em 09/dez/2026 — scripts/update-sprites.mjs não busca mais
+// códigos (o IGN passou a bloquear a página de códigos do Painel de Admin
+// também). Este arquivo continua sendo carregado pelo app com o que já
+// tinha; código novo a partir de agora precisa entrar direto, à mão, em
+// data/cheat-codes.js. O comentário abaixo descreve o formato antigo.
 //
 // AUTO_CHEAT_CODES: códigos que ainda não estão em data/cheat-codes.js.
 // Entram com a recompensa em inglês nos dois idiomas (untranslated: true)
