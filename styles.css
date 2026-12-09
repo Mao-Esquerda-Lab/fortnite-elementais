@@ -655,6 +655,10 @@ textarea {
   margin-bottom: 0.75rem;
 }
 
+.season-mark-all {
+  margin-left: auto;
+}
+
 /* Botão de exportar o resumo da coleção como imagem,
    logo abaixo das barras de progresso, alinhado à direita. */
 /* Exportar, Backup e Limpar tudo ficam lado a lado abaixo das barras. Em
