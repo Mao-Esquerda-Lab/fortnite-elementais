@@ -931,6 +931,10 @@ const SEASON_41_SPRITES = [
       pt: "Mais chance de encontrar loot extra ao eliminar jogadores.",
       en: "Higher chance of finding extra loot when eliminating players.",
     },
+    // URL confirmada pelo usuário em 09/dez/2026 (abriu a página no próprio
+    // celular, fora do ambiente bloqueado) — nunca teve ícone próprio antes
+    // (ver comentário em RETURNING_SPRITES/SEASON_43_SPRITES), essa é nova.
+    image: GG_ITEM("T_Icon_BR_Creature_Sprite_BurntPeanut_ui_L"),
   }),
   makeElemental({
     id: "fishy",
@@ -1368,6 +1372,19 @@ const SEASON_42_SPRITES = [
 ];
 
 // ---- Temporada 43 ("Treasure Hunters") ----
+// Imagem: restaurada do git history (commit e8f53a4, antes da Temporada 5
+// ser removida do app em 06/dez/2026) — esses 17 Sprites já tiveram a arte
+// baixada do CDN oficial do fortnite.gg e salva local no repo (não é
+// hotlink: nenhuma dependência do WAF da Fandom nem do fortnite.gg em si).
+// É literalmente o ícone que cada um já usava antes (pedido do usuário em
+// 09/dez/2026, depois de notar que a Temporada "Treasure Hunters" tinha
+// ficado sem ícone com o fallback de nome da Fandom).
+const S43_IMG = (id, variant) => `img/sprites/${id}-${variant || "base"}.png`;
+const s43Variants = (id) => ({
+  gold: S43_IMG(id, "gold"),
+  fortune: S43_IMG(id, "fortune"),
+  cursed: S43_IMG(id, "cursed"),
+});
 const SEASON_43_SPRITES = [
   makeElemental({
     id: "halfpeel-d",
@@ -1380,6 +1397,8 @@ const SEASON_43_SPRITES = [
       en: "Marks eliminations on the map, with a detection range that grows each level.",
     },
     onlyVariants: ["gold", "fortune", "cursed"],
+    image: S43_IMG("halfpeel-d"),
+    variantImages: s43Variants("halfpeel-d"),
   }),
   makeElemental({
     id: "re-pete",
@@ -1392,6 +1411,8 @@ const SEASON_43_SPRITES = [
       en: "Reloads faster, with a chance to get ammo back.",
     },
     onlyVariants: ["gold", "fortune", "cursed"],
+    image: S43_IMG("re-pete"),
+    variantImages: s43Variants("re-pete"),
   }),
   makeElemental({
     id: "barry-o-fish",
@@ -1404,6 +1425,8 @@ const SEASON_43_SPRITES = [
       en: "Uses less stamina sprinting in water; gains a Slap effect at max level.",
     },
     onlyVariants: ["gold", "fortune", "cursed"],
+    image: S43_IMG("barry-o-fish"),
+    variantImages: s43Variants("barry-o-fish"),
   }),
   makeElemental({
     id: "wayfinder",
@@ -1418,6 +1441,8 @@ const SEASON_43_SPRITES = [
       en: "Shows nearby Sprites; adds extra loot to Buried Chests.",
     },
     onlyVariants: ["gold", "fortune", "cursed"],
+    image: S43_IMG("wayfinder"),
+    variantImages: s43Variants("wayfinder"),
   }),
   makeElemental({
     id: "kelper",
@@ -1430,6 +1455,8 @@ const SEASON_43_SPRITES = [
       en: "Heals you over time in water, with bigger heals each level.",
     },
     onlyVariants: ["gold", "fortune", "cursed"],
+    image: S43_IMG("kelper"),
+    variantImages: s43Variants("kelper"),
   }),
   makeElemental({
     id: "exmarks",
@@ -1442,6 +1469,8 @@ const SEASON_43_SPRITES = [
       en: "Shows nearby Treasure Maps and Wanted Posters; spawns a Treasure Map at max level.",
     },
     onlyVariants: ["gold", "fortune", "cursed"],
+    image: S43_IMG("exmarks"),
+    variantImages: s43Variants("exmarks"),
   }),
   makeElemental({
     id: "chester",
@@ -1454,6 +1483,8 @@ const SEASON_43_SPRITES = [
       en: "Chests may spawn extra loot; cancels fall damage.",
     },
     onlyVariants: ["gold", "fortune", "cursed"],
+    image: S43_IMG("chester"),
+    variantImages: s43Variants("chester"),
   }),
   makeElemental({
     id: "lil-squibbly",
@@ -1466,6 +1497,8 @@ const SEASON_43_SPRITES = [
       en: "Jump into fishing holes for fish and bonus loot.",
     },
     onlyVariants: ["gold", "fortune", "cursed"],
+    image: S43_IMG("lil-squibbly"),
+    variantImages: s43Variants("lil-squibbly"),
   }),
   makeElemental({
     id: "lil-flacko",
@@ -1478,6 +1511,8 @@ const SEASON_43_SPRITES = [
       en: "Landing creates a small shockwave that knocks opponents back.",
     },
     onlyVariants: ["gold", "fortune", "cursed"],
+    image: S43_IMG("lil-flacko"),
+    variantImages: s43Variants("lil-flacko"),
   }),
   makeElemental({
     id: "plundarrgh",
@@ -1490,6 +1525,8 @@ const SEASON_43_SPRITES = [
       en: "Opening Chests boosts Pickaxe and movement speed.",
     },
     onlyVariants: ["gold", "fortune", "cursed"],
+    image: S43_IMG("plundarrgh"),
+    variantImages: s43Variants("plundarrgh"),
   }),
   makeElemental({
     id: "sweet-dreams",
@@ -1500,6 +1537,7 @@ const SEASON_43_SPRITES = [
       pt: "Concede um item aleatório a cada nível; saque Mítico no nível máximo.",
       en: "Grants a random item each level-up, with Mythic loot at max level.",
     },
+    image: S43_IMG("sweet-dreams"),
   }),
   makeElemental({
     id: "transponder-snail",
@@ -1511,6 +1549,7 @@ const SEASON_43_SPRITES = [
       pt: "Concede recursos extras ao coletar itens; companheiros de equipe com este Sprite equipado também recebem um pouco. O bônus aumenta a cada nível.",
       en: "Grants extra resources on pickup, with teammates who also have this Sprite equipped receiving some extra resources as well. The bonus grows each level.",
     },
+    image: S43_IMG("transponder-snail"),
   }),
   makeElemental({
     id: "lil-uzi-vert-jr",
@@ -1522,6 +1561,8 @@ const SEASON_43_SPRITES = [
       en: "Generates a Chug Splash effect when restoring shields; cooldown decreases each level.",
     },
     onlyVariants: ["gold", "fortune", "cursed"],
+    image: S43_IMG("lil-uzi-vert-jr"),
+    variantImages: s43Variants("lil-uzi-vert-jr"),
   }),
   makeElemental({
     id: "sir-oscar-the-second",
@@ -1533,6 +1574,8 @@ const SEASON_43_SPRITES = [
       en: "Ability not yet revealed.",
     },
     onlyVariants: ["gold", "fortune", "cursed"],
+    image: S43_IMG("sir-oscar-the-second"),
+    variantImages: s43Variants("sir-oscar-the-second"),
   }),
   makeElemental({
     id: "mini-miku",
@@ -1544,6 +1587,8 @@ const SEASON_43_SPRITES = [
       en: "Ability not yet revealed.",
     },
     onlyVariants: ["gold", "fortune", "cursed"],
+    image: S43_IMG("mini-miku"),
+    variantImages: s43Variants("mini-miku"),
   }),
   makeElemental({
     id: "squiplash",
@@ -1556,6 +1601,8 @@ const SEASON_43_SPRITES = [
       en: "Ability not yet revealed.",
     },
     onlyVariants: ["gold", "fortune", "cursed"],
+    image: S43_IMG("squiplash"),
+    variantImages: s43Variants("squiplash"),
   }),
   makeElemental({
     id: "zee",
@@ -1567,6 +1614,7 @@ const SEASON_43_SPRITES = [
       pt: "Habilidade ainda não revelada.",
       en: "Ability not yet revealed.",
     },
+    image: S43_IMG("zee"),
   }),
 ];
 
@@ -1580,12 +1628,11 @@ const ELEMENTALS = [
 
 // Nome de exibição de cada temporada, pro filtro de temporada do app. Número
 // confirmado pelo fortnite.gg (fortnite.gg/sprites?season=all, 09/dez/2026);
-// nome é o que a Epic/o app já usava pra ela (42 e 43 confirmados pelo
-// usuário em sua curadoria anterior — ver git history). A 41 não tem nome
-// de temporada confirmado em lugar nenhum (nem Epic, nem fã) — fica só com
-// o número mesmo, como o próprio fortnite.gg faz.
+// nome é o que a Epic/o app já usava pra ela (41 confirmado pelo usuário em
+// 09/dez/2026; 42 e 43 confirmados antes, na curadoria anterior — ver git
+// history).
 const SEASONS = {
-  41: { pt: "Temporada 41", en: "Season 41" },
+  41: { pt: "Runners", en: "Runners" },
   42: { pt: "Override", en: "Override" },
   43: { pt: "Treasure Hunters", en: "Treasure Hunters" },
   44: { pt: "Fortnite Infinite", en: "Fortnite Infinite" },
