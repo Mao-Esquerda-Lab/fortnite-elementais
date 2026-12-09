@@ -198,6 +198,16 @@ const COSTS = {
 // que o formato da página mudou e o parser quebrou — aborta sem escrever.
 const MAX_NEW_PER_RUN = 10;
 
+// Piso de sanidade pros Sprites: se a página devolver menos que isso, é
+// quase certo que é uma página de erro/bloqueio, não o catálogo de
+// verdade — aborta sem escrever. Achado em 09/dez/2026: rodando a Action
+// de verdade contra a Fandom de verdade, ela respondeu só com os 7
+// Sprites que retornam (bem documentados há anos) e ainda não tinha
+// nenhum dos 10 novos da Infinite (lançados há poucos dias, a wiki
+// comunitária ainda não tinha catalogado) — um valor baixo o bastante pra
+// não travar nesse caso real, mas que ainda pega página vazia/quebrada.
+const MIN_SPRITES_ON_PAGE = 5;
+
 // Travas da lista de códigos. Marcar como expirado é a única operação que
 // "tira" algo do app, então ela é a mais desconfiada das duas: se a página
 // vier com poucos códigos (parse quebrado, página de erro) ou se muitos
@@ -661,14 +671,25 @@ async function updateSprites(fixtureText, today) {
     console.log(`  - ${name}`);
   }
 
-  // Fail-closed: todos os Sprites já lançados precisam continuar aparecendo
-  // na página. Se algum sumiu, ou a página mudou de formato, ou recebemos
-  // uma página de erro/bloqueio — não mexe em nada.
+  // Fail-closed: página curta demais é parse quebrado ou página de
+  // erro/bloqueio — não mexe em nada. (Ver MIN_SPRITES_ON_PAGE: diferente
+  // do IGN, a Fandom pode legitimamente ainda não ter catalogado um
+  // Sprite lançado há poucos dias — isso não é "página quebrada".)
+  if (parsed.size < MIN_SPRITES_ON_PAGE) {
+    throw new Error(
+      `Parse suspeito: só ${parsed.size} Sprites na página ` +
+        `(mínimo ${MIN_SPRITES_ON_PAGE}). Nada foi alterado.`
+    );
+  }
+
+  // Sprite conhecido que sumiu da Fandom: avisa (pode ser só a wiki
+  // comunitária atrasada pra documentar algo recém-lançado), mas não
+  // trava a execução — o piso acima já cobre o caso de página quebrada.
   const missing = releasedNames.filter((n) => !parsed.has(n));
   if (missing.length > 0) {
-    throw new Error(
-      `Parse suspeito: a Fandom não lista mais ${missing.join(", ")}. ` +
-        "Nada foi alterado."
+    console.warn(
+      `A Fandom ainda não lista ${missing.join(", ")} ` +
+        "(pode ser só atraso da wiki em catalogar algo novo)."
     );
   }
 
