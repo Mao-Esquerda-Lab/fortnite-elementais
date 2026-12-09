@@ -931,6 +931,10 @@ const SEASON_41_SPRITES = [
       pt: "Mais chance de encontrar loot extra ao eliminar jogadores.",
       en: "Higher chance of finding extra loot when eliminating players.",
     },
+    // URL confirmada pelo usuário em 09/dez/2026 (abriu a página no próprio
+    // celular, fora do ambiente bloqueado) — nunca teve ícone próprio antes
+    // (ver comentário em RETURNING_SPRITES/SEASON_43_SPRITES), essa é nova.
+    image: GG_ITEM("T_Icon_BR_Creature_Sprite_BurntPeanut_ui_L"),
   }),
   makeElemental({
     id: "fishy",
