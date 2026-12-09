@@ -48,7 +48,227 @@ const WIKI_ITEM = (fileBase) =>
 // dá pra trocar `image` por um link completo.
 const IGN_ITEM = (fileBase) =>
   `https://oyster.ignimgs.com/mediawiki/apis.ign.com/fortnite/${fileBase}.png`;
-const IGN_ART = {};
+// Arte verificada da Temporada "Override" (fortnite.gg season 42) — carregada
+// de volta do histórico do git (commit anterior a 9479520), de quando esses
+// Sprites estavam no app: o Special:FilePath da Fandom não resolve pra eles,
+// então a arte vinha do CDN estático do IGN (oyster.ignimgs.com), hotlink
+// reconfirmado funcionando em 09/dez/2026. Sprite sem entrada aqui cai no
+// WIKI_ITEM (nome adivinhado).
+const IGN_ART = {
+  "8-bit": {
+    base: "0/0b/Fortnite_8bit_sprite",
+    gold: "9/9e/Fortnite_gold_8bit_sprite",
+    "cheat-master": "8/84/Fortnite_cheat_master_8bit_sprite",
+    "loot-hacker": "b/be/Fortnite_loot_hacker_8-bit_sprite",
+    "bounty-hunter": "8/8b/Fortnite_bounty_hunter_8-bit_sprite",
+    "trick-or-treat": "e/e1/Fortnite_trick_or_treat_8-bit_sprite",
+  },
+  adventure: {
+    base: "d/db/Fortnite_adventure_sprite",
+    gold: "7/71/Fortnite_gold_adventure_sprite",
+    "cheat-master": "1/19/Fortnite_cheat_master_adventure_sprite",
+    "loot-hacker": "5/55/Fortnite_loot_hacker_adventure_sprite",
+    "bounty-hunter": "0/01/Fortnite_bounty_hunter_adventure_sprite",
+    "trick-or-treat": "a/a8/Fortnite_trick_or_treat_adventure_sprite",
+    quack: "a/ad/Fortnite-sprite-quackadventure",
+  },
+  bush: {
+    base: "2/28/Fortnite_bush_sprite",
+    gold: "f/fa/Fortnite_gold_bush_sprite",
+    "cheat-master": "6/6d/Fortnite_cheat_master_bush_sprite",
+    "loot-hacker": "0/00/Fortnite_loot_hacker_bush_sprite",
+    "bounty-hunter": "3/3c/Fortnite_bounty_hunter_bush_sprite",
+    "trick-or-treat": "1/1c/Fortnite_trick_or_treat_bush_sprite",
+    quack: "b/bf/Fortnite-sprite-quackbush",
+  },
+  jonesy: {
+    base: "e/ed/Fortnite_jonesy_sprite",
+    gold: "6/68/Fortnite_gold_jonesy_sprite",
+    "cheat-master": "2/2a/Fortnite_cheat_master_jonesy_sprite",
+    "loot-hacker": "8/87/Fortnite_loot_hacker_jonesy_sprite",
+    "bounty-hunter": "8/8f/Fortnite_bounty_hunter_jonesy_sprite",
+    "trick-or-treat": "9/91/Fortnite_trick_or_treat_jonesy_sprite",
+    quack: "7/7c/Fortnite-sprite-quackjonesy",
+  },
+  sonic: {
+    base: "a/ab/Fortnite_sonic_sprite",
+    gold: "5/55/Fortnite_gold_sonic_sprite",
+    "cheat-master": "7/7b/Fortnite_cheat_master_sonic_sprite",
+    "loot-hacker": "f/ff/Fortnite_loot_hacker_sonic_sprite",
+    "bounty-hunter": "8/80/Fortnite_bounty_hunter_sonic_sprite",
+    "trick-or-treat": "a/a5/Fortnite_trick_or_treat_sonic_sprite",
+  },
+  tails: {
+    base: "8/8a/Fortnite_tails_sprite",
+    gold: "7/7c/Fortnite_gold_tails_sprite",
+    "cheat-master": "d/d8/Fortnite_cheat_master_tails_sprite",
+    "loot-hacker": "a/a4/Fortnite_loot_hacker_tails_sprite",
+    "bounty-hunter": "6/62/Fortnite_bounty_hunter_tails_sprite",
+    "trick-or-treat": "5/5c/Fortnite_trick_or_treat_tails_sprite",
+  },
+  shadow: {
+    base: "6/64/Fortnite_shadow_sprite",
+    gold: "3/3c/Fortnite_gold_shadow_sprite",
+    "cheat-master": "6/6d/Fortnite_cheat_master_shadow_sprite",
+    "loot-hacker": "c/c6/Fortnite_loot_hacker_shadow_sprite",
+    "bounty-hunter": "b/bb/Fortnite_bounty_hunter_shadow_sprite",
+    "trick-or-treat": "5/50/Fortnite_trick_or_treat_shadow_sprite",
+  },
+  killswitch: {
+    base: "a/a0/Fortnite_killswitch_sprite",
+    gold: "7/76/Fortnite_gold_killswitch_sprite",
+    "cheat-master": "1/18/Fortnite_cheat_master_killswitch_sprite",
+    "loot-hacker": "1/17/Fortnite_loot_hacker_killswitch_sprite",
+    "bounty-hunter": "4/4d/Fortnite_bounty_hunter_killswitch_sprite",
+    "trick-or-treat": "7/7d/Fortnite_trick_or_treat_killswitch_sprite",
+  },
+  jackrabbit: {
+    base: "1/18/Fortnite_jackrabbit_sprite",
+    gold: "3/3e/Fortnite_gold_jackrabbit_sprite",
+    "cheat-master": "1/1f/Fortnite_cheat_master_jackrabbit_sprite",
+    "loot-hacker": "e/e6/Fortnite_loot_hacker_jackrabbit_sprite",
+    "bounty-hunter": "7/77/Fortnite_bounty_hunter_jackrabbit_sprite",
+    "trick-or-treat": "7/7d/Fortnite_trick_or_treat_jackrabbit_sprite",
+  },
+  crown: {
+    base: "b/b2/Fortnite_crown_sprite",
+    gold: "5/59/Fortnite_gold_crown_sprite",
+    "cheat-master": "1/17/Fortnite_cheat_master_crown_sprite",
+    "loot-hacker": "8/82/Fortnite_loot_hacker_crown_sprite",
+    "bounty-hunter": "9/95/Fortnite_bounty_hunter_crown_sprite_CORRECT",
+    "trick-or-treat": "0/04/Fortnite_trick_or_treat_crown_sprite",
+  },
+  klombo: {
+    base: "8/8e/Fortnite_klombo_sprite",
+    gold: "c/ce/Fortnite_gold_klombo_sprite",
+    "cheat-master": "1/1e/Fortnite_cheat_master_klombo_sprite",
+    "loot-hacker": "1/14/Fortnite_loot_hacker_klombo_sprite",
+    "bounty-hunter": "e/e9/Fortnite_bounty_hunter_klombo_sprite",
+    "trick-or-treat": "0/09/Fortnite_trick_or_treat_klombo_sprite",
+    quack: "6/67/Fortnite-sprite-quackklombo",
+  },
+  "storm-scout": {
+    base: "a/a3/Fortnite_storm_scout_sprite",
+    gold: "6/64/Fortnite_gold_storm_scout_sprite",
+    "cheat-master": "3/31/Fortnite_cheat_master_storm_scout_sprite",
+    "loot-hacker": "d/df/Fortnite_loot_hacker_storm_scout_sprite",
+    "bounty-hunter": "b/bf/Fortnite_bounty_hunter_storm_scout_sprite",
+    "trick-or-treat": "c/c5/Fortnite_trick_or_treat_storm_scout_sprite",
+  },
+  "x-ray": {
+    base: "0/09/Fortnite_x-ray_sprite",
+    gold: "6/6d/Fortnite_gold_x-ray_sprite",
+    "cheat-master": "5/54/Fortnite_cheat_master_x-ray_sprite",
+    "loot-hacker": "a/ae/Fortnite_loot_hacker_x-ray_sprite",
+    "bounty-hunter": "9/98/Fortnite_bounty_hunter_x-ray_sprite",
+    "trick-or-treat": "b/bc/Fortnite_trick_or_treat_x-ray_sprite",
+  },
+  onigiri: {
+    base: "6/62/Fortnite_onigiri_sprite_CORRECT",
+    gold: "4/4a/Fortnite_gold_onigiri_sprite",
+    "cheat-master": "0/0d/Fortnite_cheat_master_onigiri_sprite",
+    "loot-hacker": "b/b2/Fortnite_loot_hacker_onigiri_sprite",
+    "bounty-hunter": "a/ad/Fortnite_bounty_hunter_onigiri_sprite",
+    "trick-or-treat": "c/c1/Fortnite_trick_or_treat_onigiri_sprite",
+  },
+  overshield: {
+    base: "1/10/Fortnite_overshield_sprite",
+    gold: "2/2c/Fortnite_gold_overshield_sprite",
+    "cheat-master": "b/bf/Fortnite_cheat_master_overshield_sprite",
+    "loot-hacker": "8/88/Fortnite_loot_hacker_overshield_sprite",
+    "bounty-hunter": "7/74/Fortnite_bounty_hunter_overshield_sprite",
+    "trick-or-treat": "f/f9/Fortnite_trick_or_treat_overshield_sprite",
+  },
+  blinky: {
+    base: "5/59/Fortnite_blinky_sprite_CORRECT",
+    gold: "b/bf/Fortnite_gold_blinky_sprite_CORRECT",
+    "cheat-master": "4/41/Fortnite_cheat_master_blinky_sprite_CORRECT",
+    "loot-hacker": "d/d7/Fortnite_loot_hacker_blinky_sprite_CORRECT",
+    "bounty-hunter": "6/66/Fortnite_bounty_hunter_blinky_sprite",
+    "trick-or-treat": "e/e1/Fortnite_trick_or_treat_blinky_sprite",
+  },
+  "crash-bandicoot": {
+    base: "f/f9/Fortnite_crash_bandicoot_sprite_CORRECT",
+    gold: "8/87/Fortnite_gold_crash_bandicoot_sprite_CORRECT",
+    "cheat-master": "f/ff/Fortnite_cheat_master_crash_bandicoot_sprite_CORRECT",
+    "loot-hacker": "8/84/Fortnite_loot_hacker_crash_bandicoot_sprite_CORRECT",
+    "bounty-hunter": "a/a7/Fortnite_bounty_hunter_crash_bandicoot_sprite",
+    "trick-or-treat": "c/c8/Fortnite_trick_or_treat_crash_bandicoot_sprite",
+  },
+  pond: {
+    base: "7/71/Fortnite_pond_sprite_CORRECT",
+    gold: "b/b9/Fortnite_gold_pond_sprite_CORRECT",
+    "cheat-master": "2/20/Fortnite_cheat_master_pond_sprite_CORRECT",
+    "loot-hacker": "2/20/Fortnite_loot_hacker_pond_sprite_CORRECT",
+    "bounty-hunter": "e/ee/Fortnite_bounty_hunter_pond_sprite",
+    "trick-or-treat": "e/e6/Fortnite_trick_or_treat_pond_sprite",
+  },
+  morgana: {
+    base: "d/d2/Fortnite_morgana_sprite_CORRECT",
+    gold: "c/cd/Fortnite_gold_morgana_sprite_CORRECT",
+    "cheat-master": "8/89/Fortnite_cheat_master_morgana_sprite_CORRECT",
+    "loot-hacker": "c/c5/Fortnite_loot_hacker_morgana_sprite_CORRECT",
+    "bounty-hunter": "9/99/Fortnite_bounty_hunter_morgana_sprite_CORRECT",
+    "trick-or-treat": "2/20/Fortnite_trick_or_treat_morgana_sprite",
+  },
+  birthday: {
+    base: "c/cc/Fortnite_birthday_sprite_CORRECT",
+    gold: "6/6a/Fortnite_gold_birthday_sprite_CORRECT",
+    "cheat-master": "5/5c/Fortnite_cheat_master_birthday_sprite_CORRECT",
+    "loot-hacker": "0/09/Fortnite_loot_hacker_birthday_sprite_CORRECT",
+    "bounty-hunter": "9/96/Fortnite_bounty_hunter_birthday_sprite_CORRECT",
+    "trick-or-treat": "4/48/Fortnite_trick_or_treat_birthday_sprite",
+  },
+  "dumpster-dive": {
+    base: "a/ae/Fortnite_dumpster_dive_sprite",
+    gold: "7/74/Fortnite_gold_dumpster_dive_sprite",
+    "cheat-master": "0/0f/Fortnite_cheat_master_dumpster_dive_sprite",
+    "loot-hacker": "5/53/Fortnite_loot_hacker_dumpster_dive_sprite",
+    "bounty-hunter": "b/b0/Fortnite_bounty_hunter_dumpster_dive_sprite",
+    "trick-or-treat": "d/de/Fortnite_trick_or_treat_dumpster_dive_sprite",
+  },
+  vampire: {
+    base: "5/5a/Fortnite_vampire_sprite",
+    gold: "7/7e/Fortnite_gold_vampire_sprite",
+    "cheat-master": "6/6d/Fortnite_cheat_master_vampire_sprite",
+    "loot-hacker": "2/2b/Fortnite_loot_hacker_vampire_sprite",
+    "bounty-hunter": "f/f6/Fortnite_bounty_hunter_vampire_sprite",
+    "trick-or-treat": "c/c3/Fortnite_trick_or_treat_vampire_sprite",
+  },
+  "the-deer": {
+    base: "6/6d/Fortnite_the_deer_sprite",
+    gold: "9/97/Fortnite_gold_the_deer_sprite",
+    "cheat-master": "e/ee/Fortnite_cheat_master_the_deer_sprite",
+    "loot-hacker": "a/a5/Fortnite_loot_hacker_the_deer_sprite",
+    "bounty-hunter": "6/69/Fortnite_bounty_hunter_the_deer_sprite",
+    "trick-or-treat": "c/c7/Fortnite_trick_or_treat_the_deer_sprite",
+  },
+  "spooky-dash": {
+    base: "d/d1/Fortnite_spooky_dash_sprite",
+    gold: "2/2f/Fortnite_gold_spooky_dash_sprite",
+    "cheat-master": "0/07/Fortnite_cheat_master_spooky_dash_sprite",
+    "loot-hacker": "d/dc/Fortnite_loot_hacker_spooky_dash_sprite",
+    "bounty-hunter": "5/52/Fortnite_bounty_hunter_spooky_dash_sprite",
+    "trick-or-treat": "4/4b/Fortnite_trick_or_treat_spooky_dash_sprite",
+    quack: "8/81/Fortnite-sprite-quackspookydash",
+  },
+  honey: {
+    base: "9/98/Fortnite-sprite-honey",
+    gold: "f/f1/Fortnite-sprite-goldhoney",
+    "cheat-master": "7/74/Fortnite-sprite-cheatmasterhoney",
+    "loot-hacker": "e/eb/Fortnite-sprite-loothackerhoney",
+    "bounty-hunter": "0/02/Fortnite-sprite-bountyhunterhoney",
+    "trick-or-treat": "9/9e/Fortnite-sprite-trickortreathoney",
+  },
+  "one-wish-willow": {
+    base: "b/ba/Fortnite-sprite-onewish",
+    gold: "c/ce/Fortnite-sprite-goldonewish",
+    "cheat-master": "f/f6/Fortnite-sprite-cheatmasteronewish",
+    "loot-hacker": "4/47/Fortnite-sprite-loothackeronewish",
+    "bounty-hunter": "8/87/Fortnite-sprite-bountyhunteronewish",
+    "trick-or-treat": "d/d3/Fortnite-sprite-trickortreatonewish",
+  },
+};
 
 const ignArt = (elementalId, variantId) => {
   const art = IGN_ART[elementalId];
@@ -139,6 +359,47 @@ const EXTRA_VARIANTS = {
     name: { pt: "Pato", en: "Quack" },
     effect: { pt: "Efeito ainda não revelado", en: "Effect not yet revealed" },
   },
+  // Variantes exclusivas da Temporada "Override" (fortnite.gg season 42).
+  "cheat-master": {
+    id: "cheat-master",
+    name: { pt: "Trapaceiro", en: "Cheat Master" },
+    effect: {
+      pt: "Deixa qualquer código digitado no console de Cheat Codes sempre correto, não importa o que você digite.",
+      en: "Makes any input at a Cheat Code console count as correct, no matter what you type.",
+    },
+  },
+  "loot-hacker": {
+    id: "loot-hacker",
+    name: { pt: "Hacker de Saque", en: "Loot Hacker" },
+    effect: {
+      pt: "Aumenta a chance de itens aparecerem nos seus Loot Hacks.",
+      en: "Increases chance of spawning items from your Loot Hacks.",
+    },
+  },
+  "bounty-hunter": {
+    id: "bounty-hunter",
+    name: { pt: "Caçador de Recompensas", en: "Bounty Hunter" },
+    effect: { pt: "Efeito ainda não revelado.", en: "Effect not yet revealed." },
+  },
+  "trick-or-treat": {
+    id: "trick-or-treat",
+    name: { pt: "Doce ou Travessura", en: "Trick or Treat" },
+    effect: { pt: "Efeito ainda não revelado.", en: "Effect not yet revealed." },
+  },
+  // Variantes exclusivas da Temporada "Treasure Hunters" (fortnite.gg season 43).
+  fortune: {
+    id: "fortune",
+    name: { pt: "Valioso", en: "Fortune" },
+    effect: { pt: "Revela os baús por perto.", en: "Reveals nearby Chests." },
+  },
+  cursed: {
+    id: "cursed",
+    name: { pt: "Amaldiçoado", en: "Cursed" },
+    effect: {
+      pt: "Aumenta a chance de achar variantes raras de Sprites, mas a água causa dano enquanto está equipada.",
+      en: "Improves your odds of finding rare Sprite variants, but water damages you while equipped.",
+    },
+  },
 };
 
 // Imagens das variantes CLÁSSICAS dos 7 Sprites que retornam: vêm direto do
@@ -187,10 +448,22 @@ const COSTS = {
   Mythic: { dust: 6750, variantCost: 10000 },
 };
 
+// Temporada atual (Fortnite Infinite) — único número que muda numa virada
+// de temporada. Usada tanto aqui (só ela tem arte local no repo) quanto no
+// app.js (filtro de temporada abre nela por padrão).
+const CURRENT_SEASON = 44;
+
 // `onlyVariants`: variantes já disponíveis pra invocar. `lockedVariants`:
 // anunciadas mas ainda não liberadas (cadeado no app) — pode vir sozinho,
 // sem `onlyVariants` nenhum (Sprite sem variante disponível ainda, só
 // anunciada). Sem nenhum dos dois, o Sprite não tem variante (`noVariants`).
+// `season`: número da temporada em que o Sprite estreou, confirmado pelo
+// fortnite.gg (fortnite.gg/sprites?season=all, 09/dez/2026) — usado pelo
+// filtro de temporada do app (ver SEASONS). Só a temporada atual tem arte
+// local no repo (GameRant, ver topo do arquivo); temporadas anteriores
+// caem no fallback de arte da wiki/IGN/fortnite.gg (ver ELEMENTALS.forEach
+// no fim do arquivo) — por isso `image` só entra aqui quando passado
+// explícito ou quando é a temporada atual.
 const makeElemental = ({
   id,
   en,
@@ -200,11 +473,14 @@ const makeElemental = ({
   onlyVariants,
   lockedVariants,
   variantImages,
+  season,
+  image,
 }) => ({
   id,
   name: { pt: pt || en, en },
   wikiName: `${en} Sprite`,
   rarity,
+  season,
   ...(onlyVariants !== undefined
     ? { onlyVariants }
     : lockedVariants
@@ -213,7 +489,11 @@ const makeElemental = ({
   ...(lockedVariants ? { lockedVariants } : {}),
   ability,
   ...(COSTS[rarity] || {}),
-  image: `img/sprites/${id}-base.png`,
+  ...(image
+    ? { image }
+    : season === CURRENT_SEASON
+    ? { image: `img/sprites/${id}-base.png` }
+    : {}),
   variantImages: variantImages || {},
 });
 
@@ -227,6 +507,7 @@ const NEW_SPRITES = [
     id: "fin",
     en: "Fin",
     rarity: "Mythic",
+    season: 44,
     ability: {
       pt: "Enquanto você é um Infinite no nível máximo, pode equipar dois itens de raridade Infinita. Eliminar outros Infinites leva este Sprite ao nível máximo e o extrai automaticamente.",
       en: "While you're an Infinite at max level, you can equip two Infinite-rarity items. Eliminating other Infinites levels this Sprite to max and auto-extracts it.",
@@ -240,6 +521,7 @@ const NEW_SPRITES = [
     id: "nox",
     en: "Nox",
     rarity: "Legendary",
+    season: 44,
     ability: {
       pt: "Reduz o tempo de recarga de habilidades e itens, cada vez mais a cada nível.",
       en: "All cooldown and recharge times are reduced, more with each level.",
@@ -256,6 +538,7 @@ const NEW_SPRITES = [
     id: "dirk",
     en: "Dirk",
     rarity: "Legendary",
+    season: 44,
     ability: {
       pt: "Fique agachado por alguns segundos para ficar camuflado por um tempo que aumenta a cada nível.",
       en: "Crouch for a few seconds to become cloaked for a duration that grows each level.",
@@ -269,6 +552,7 @@ const NEW_SPRITES = [
     id: "cammo",
     en: "Cammo",
     rarity: "Legendary",
+    season: 44,
     ability: {
       pt: "Ganha munição a cada nível; no nível máximo, toda eliminação rende munição.",
       en: "Gain ammo with each level up; at max level, every elimination grants ammo.",
@@ -282,6 +566,7 @@ const NEW_SPRITES = [
     id: "maddival",
     en: "Maddival",
     rarity: "Epic",
+    season: 44,
     ability: {
       pt: "Gera uma Shield Bubble Jr. quando seu Escudo quebra, com duração que aumenta a cada nível.",
       en: "Spawns a Shield Bubble Jr. when your Shield breaks, with a duration that grows each level.",
@@ -295,6 +580,7 @@ const NEW_SPRITES = [
     id: "burdie",
     en: "Burdie",
     rarity: "Epic",
+    season: 44,
     ability: {
       pt: "Companheiros de equipe por perto recebem parte de qualquer consumível de cura que você usar, cada vez mais a cada nível.",
       en: "Nearby squadmates get a portion of any healing consumable you use, growing each level.",
@@ -308,6 +594,7 @@ const NEW_SPRITES = [
     id: "durrry",
     en: "Durrry",
     rarity: "Epic",
+    season: 44,
     ability: {
       pt: "Você pode achar comida ao saquear contêineres, e a comida cura mais, com chance maior a cada nível.",
       en: "You can find food when looting containers, and food heals you more, with better odds each level.",
@@ -321,6 +608,7 @@ const NEW_SPRITES = [
     id: "stitchup",
     en: "Stitchup",
     rarity: "Rare",
+    season: 44,
     ability: {
       pt: "Itens de cura curam mais, com um bônus que aumenta a cada nível.",
       en: "All healing items heal more, with a bonus that grows each level.",
@@ -334,6 +622,7 @@ const NEW_SPRITES = [
     id: "fixem",
     en: "Fixem",
     rarity: "Rare",
+    season: 44,
     ability: {
       pt: "Veículos que você dirige ganham vida extra e gastam combustível mais devagar, cada vez mais a cada nível.",
       en: "Vehicles you ride have extra Health and use fuel more slowly, improving each level.",
@@ -347,6 +636,7 @@ const NEW_SPRITES = [
     id: "specks",
     en: "Specks",
     rarity: "Rare",
+    season: 44,
     ability: {
       pt: "Os outros Sprites no seu inventário ganham uma porcentagem do XP de Elemental que você ganha, cada vez mais a cada nível.",
       en: "Other Sprites in your inventory gain a percentage of the Sprite XP you earn, growing each level.",
@@ -385,6 +675,11 @@ const RETURNING_SPRITES = [
     id: "water",
     en: "Water",
     rarity: "Rare",
+    season: 41,
+    // Arte local (GameRant) já existe no repo pra estes 7, apesar de serem
+    // de uma temporada anterior — não dá pra deixar o `season === 44` do
+    // makeElemental escolher sozinho.
+    image: "img/sprites/water-base.png",
     ability: {
       pt: "Recarrega o Escudo enquanto está na água, para você e seu Esquadrão por perto, curando mais a cada nível.",
       en: "Replenishes Shield while in water, for you and your nearby Squad, healing more each level.",
@@ -403,6 +698,8 @@ const RETURNING_SPRITES = [
     id: "ghost",
     en: "Ghost",
     rarity: "Epic",
+    season: 41,
+    image: "img/sprites/ghost-base.png",
     ability: {
       pt: "Concede camuflagem por um tempo depois de recarregar uma arma, com duração maior a cada nível.",
       en: "Grants cloak for a duration after reloading a weapon, with duration growing each level.",
@@ -419,6 +716,8 @@ const RETURNING_SPRITES = [
     id: "peeky-peely",
     en: "Peeky Peely",
     rarity: "Legendary",
+    season: 41,
+    image: "img/sprites/peeky-peely-base.png",
     ability: {
       pt: "Marca variantes raras de Sprites por perto e quem estiver com elas — mas também revela a sua posição.",
       en: "Marks nearby rare Sprite variants and whoever's carrying them — but it reveals your location too.",
@@ -435,6 +734,8 @@ const RETURNING_SPRITES = [
     id: "air",
     en: "Air",
     rarity: "Rare",
+    season: 41,
+    image: "img/sprites/air-base.png",
     ability: {
       pt: "Corre mais rápido e pula mais alto enquanto está correndo, sem dano de queda.",
       en: "Move faster and jump higher while sprinting, with no fall damage.",
@@ -451,6 +752,8 @@ const RETURNING_SPRITES = [
     id: "seven",
     en: "Seven",
     rarity: "Legendary",
+    season: 41,
+    image: "img/sprites/seven-base.png",
     ability: {
       pt: "Mostra as pegadas dos inimigos para todo o seu Esquadrão.",
       en: "Makes enemy footsteps visible to your whole Squad.",
@@ -467,6 +770,8 @@ const RETURNING_SPRITES = [
     id: "aura",
     en: "Aura",
     rarity: "Epic",
+    season: 41,
+    image: "img/sprites/aura-base.png",
     ability: {
       pt: "Ganha uma carga de Shock Rock ao causar dano suficiente em inimigos.",
       en: "Gain a Shock Rock charge after dealing enough damage to enemies.",
@@ -483,6 +788,8 @@ const RETURNING_SPRITES = [
     id: "zero-point",
     en: "Zero Point",
     rarity: "Mythic",
+    season: 41,
+    image: "img/sprites/zero-point-base.png",
     ability: {
       pt: "Gera uma Shield Bubble Jr. quando você usa um item de cura em si mesmo.",
       en: "Spawns a Shield Bubble Jr. when you use a healing item on yourself.",
@@ -508,13 +815,866 @@ const RETURNING_SPRITES = [
   }),
 ];
 
-const ELEMENTALS = [...NEW_SPRITES, ...RETURNING_SPRITES];
+// Sprites de temporadas anteriores à Infinite, pedidos pelo usuário em
+// 09/dez/2026 pra o app acompanhar a coleção completa (não só a temporada
+// atual) e poder filtrar por temporada. Raridade, variantes catalogadas e
+// número do Sprite vêm do fortnite.gg (fortnite.gg/sprites?season=all,
+// 09/dez/2026) — cada Sprite só entra com as variantes que o fortnite.gg
+// realmente lista pra ele (nunca um conjunto "padrão" assumido: foi
+// exatamente essa suposição, aplicada aos 7 Sprites que retornam, que
+// causou o engano de 09/dez/2026 corrigido acima em RETURNING_SPRITES).
+// Nome em PT e habilidade vêm da curadoria já publicada deste app quando
+// esses Sprites estavam na temporada atual (git history, commits antes de
+// 62b1a0d e ba25bc7) — só a imagem muda (wiki/IGN em vez de arte local, que
+// não existe mais no repo pra eles).
+//
+// Imagem: confirmado em 09/dez/2026 que o Special:FilePath da Fandom
+// (WIKI_ITEM) está retornando 403 de verdade no redirect final (não só a
+// página normal da wiki, que já estava bloqueada — ver update-sprites.mjs),
+// então os 35 Sprites das Temporadas 41/43 (que não têm entrada em
+// IGN_ART) ficam sem imagem de verdade por enquanto — caem no fallback de
+// letra do app (iconFallback), não é bug. Os 27 da Temporada 42 usam
+// IGN_ART (oyster.ignimgs.com), confirmado funcionando.
 
-// Número do Sprite na tela de Sprites do jogo. Nenhuma fonte (Epic ou fã)
-// publicou números pra esta temporada ainda — fica vazio por enquanto; a
-// ordem padrão cai para a ordem desta lista (novos primeiro, na ordem da
-// revelação da Epic, depois os que retornam, na ordem das duas levas).
-const SPRITE_NUMBERS = {};
+// ---- Temporada 41 (pré-Chapter 7 "Override") ----
+const SEASON_41_SPRITES = [
+  makeElemental({
+    id: "earth",
+    en: "Earth",
+    pt: "Terra",
+    rarity: "Rare",
+    season: 41,
+    ability: {
+      pt: "Aumenta a chance de encontrar itens raros dentro de baús.",
+      en: "Increases your chance of finding rare items in chests.",
+    },
+    onlyVariants: ["gold", "gummy", "galaxy", "gem", "cube", "quack"],
+  }),
+  makeElemental({
+    id: "fire",
+    en: "Fire",
+    pt: "Fogo",
+    rarity: "Rare",
+    season: 41,
+    ability: {
+      pt: "Cria uma explosão de dano extra depois de acertar o mesmo inimigo repetidas vezes.",
+      en: "Creates a burst of extra damage after hitting the same enemy repeatedly.",
+    },
+    onlyVariants: ["gold", "gummy", "galaxy", "holofoil", "cube", "quack"],
+  }),
+  makeElemental({
+    id: "duck",
+    en: "Duck",
+    pt: "Pato",
+    rarity: "Epic",
+    season: 41,
+    ability: {
+      pt: "Emotar ou usar o Jam recupera escudo.",
+      en: "Emoting or Jamming replenishes shields.",
+    },
+    onlyVariants: ["gold", "gummy", "galaxy", "gem"],
+  }),
+  makeElemental({
+    id: "demon",
+    en: "Demon",
+    pt: "Demônio",
+    rarity: "Epic",
+    season: 41,
+    ability: {
+      pt: "Rouba um pouco de vida e escudo ao eliminar um oponente.",
+      en: "Siphons some health and shields when you eliminate an opponent.",
+    },
+    onlyVariants: ["gold", "gummy", "galaxy", "gem"],
+  }),
+  makeElemental({
+    id: "king",
+    en: "King",
+    pt: "Rei",
+    rarity: "Epic",
+    season: 41,
+    ability: {
+      pt: "Sua picareta causa mais dano.",
+      en: "Your pickaxe deals more damage.",
+    },
+    onlyVariants: ["gold", "gummy", "galaxy", "holofoil"],
+  }),
+  makeElemental({
+    id: "dream",
+    en: "Dream",
+    pt: "Sonhos",
+    rarity: "Legendary",
+    season: 41,
+    ability: {
+      pt: "Dropa loot aleatório a cada level up, culminando em itens lendários no nível máximo.",
+      en: "Drops random loot at every level up, culminating in legendary items at max level.",
+    },
+    onlyVariants: ["gold", "gummy", "galaxy", "cube"],
+  }),
+  makeElemental({
+    id: "punk",
+    en: "Punk",
+    rarity: "Legendary",
+    season: 41,
+    ability: {
+      pt: "Chance de munição infinita ou recarga automática.",
+      en: "Chance for infinite ammo or auto-reload.",
+    },
+    onlyVariants: ["gold", "gummy", "galaxy", "cube"],
+  }),
+  makeElemental({
+    id: "burnt-peanut",
+    en: "Burnt Peanut",
+    pt: "Amendoim Queimado",
+    rarity: "Mythic",
+    season: 41,
+    ability: {
+      pt: "Mais chance de encontrar loot extra ao eliminar jogadores.",
+      en: "Higher chance of finding extra loot when eliminating players.",
+    },
+  }),
+  makeElemental({
+    id: "fishy",
+    en: "Fishy",
+    pt: "Peixoto",
+    rarity: "Rare",
+    season: 41,
+    ability: {
+      pt: "Aumenta bastante a velocidade de natação e dá um boost de velocidade ao levar dano.",
+      en: "Greatly increases swim speed and grants a speed boost when you take damage.",
+    },
+    onlyVariants: ["gold", "gummy", "galaxy", "cube"],
+  }),
+  makeElemental({
+    id: "striker",
+    en: "Striker",
+    pt: "Atacante",
+    rarity: "Epic",
+    season: 41,
+    ability: {
+      pt: "Ganha Overdrive ao subir (Mantle) ou saltar obstáculos (Hurdle).",
+      en: "Gain Overdrive when you Mantle or Hurdle.",
+    },
+    onlyVariants: ["gold", "gummy", "galaxy", "holofoil"],
+  }),
+  makeElemental({
+    id: "boss",
+    en: "Boss",
+    pt: "Chefe",
+    rarity: "Legendary",
+    season: 41,
+    ability: {
+      pt: "Aumenta o HP e o Shield máximos.",
+      en: "Increases your maximum HP and Shield.",
+    },
+    onlyVariants: ["gold", "gummy", "galaxy", "cube"],
+  }),
+  makeElemental({
+    id: "grim-reaper",
+    en: "Grim",
+    pt: "Ceifador",
+    rarity: "Mythic",
+    season: 41,
+    ability: {
+      pt: "Marca no seu HUD, por um tempo, qualquer inimigo que te atacar.",
+      en: "Marks any enemy who attacks you on your HUD for a duration.",
+    },
+    onlyVariants: ["gold", "gummy", "galaxy", "gem", "holofoil", "cube"],
+  }),
+  makeElemental({
+    id: "batman",
+    en: "Batman",
+    rarity: "Mythic",
+    season: 41,
+    ability: {
+      pt: "Permite lançar-se no ar e abrir a Capa do Batman, funcionando como um planador extra durante a partida.",
+      en: "Lets you launch into the air and deploy the Bat Cape, working as an extra glider during the match.",
+    },
+    onlyVariants: ["gold", "gummy", "galaxy", "holofoil", "cube"],
+  }),
+  makeElemental({
+    id: "pollo",
+    en: "Pollo",
+    rarity: "Mythic",
+    season: 41,
+    ability: {
+      pt: "Regenera aos poucos o escudo seu e do seu esquadrão por um tempo após uma eliminação.",
+      en: "Slowly regenerates shield for you and your squad for a while after an elimination.",
+    },
+  }),
+  makeElemental({
+    id: "vini-jr",
+    en: "Vini Jr.",
+    rarity: "Mythic",
+    season: 41,
+    ability: {
+      pt: "Deixa o deslizar destrutivo por um tempo após correr, derrubando estruturas e inimigos; acertar um inimigo com o deslizar aumenta a cadência de tiro e a recarga.",
+      en: "Makes sliding destructive for a while after sprinting, breaking structures and hitting enemies; slide-kicking an enemy boosts fire rate and reload speed.",
+    },
+  }),
+  makeElemental({
+    id: "ironmouse",
+    en: "Ironmouse",
+    rarity: "Mythic",
+    season: 41,
+    ability: {
+      pt: "Regenera vida aos poucos quando ela está baixa, ficando furtivo e com gravidade reduzida enquanto isso.",
+      en: "Regenerates health over time when it's low, gaining Cloak and low gravity while regenerating.",
+    },
+  }),
+  makeElemental({
+    id: "john-wick",
+    en: "John Wick",
+    rarity: "Mythic",
+    season: 41,
+    image:
+      "https://fortnite.gg/img/x/sprites/icons/T_Icon_Reload_FillerGrunt_icon_L.webp",
+    ability: {
+      pt: "Revela inimigos próximos depois de eliminar ou nocautear alguém.",
+      en: "Reveals nearby enemies after eliminating or knocking someone.",
+    },
+  }),
+  makeElemental({
+    id: "lootin-llama",
+    en: "Lootin' Llama",
+    rarity: "Legendary",
+    season: 41,
+    ability: {
+      pt: "Chance de ganhar uma melhoria de arma ao abrir caixas de munição.",
+      en: "Chance to get a weapon upgrade when opening ammo boxes.",
+    },
+    onlyVariants: ["gold", "gummy", "galaxy", "gem"],
+  }),
+];
+
+// ---- Temporada 42 ("Override") ----
+const SEASON_42_SPRITES = [
+  makeElemental({
+    id: "8-bit",
+    en: "8-Bit",
+    rarity: "Rare",
+    season: 42,
+    ability: {
+      pt: "Garante uma Espingarda 8-Bit no primeiro baú que você abrir, com multiplicador de pontuação.",
+      en: "Find an 8-Bit Shotgun in your first Chest and gain a score multiplier for it.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "adventure",
+    en: "Adventure",
+    pt: "Aventura",
+    rarity: "Rare",
+    season: 42,
+    ability: {
+      pt: "Melhora um item aleatório do seu inventário a cada nível.",
+      en: "Upgrade a random item in your inventory at each Level.",
+    },
+    onlyVariants: ["gold", "cheat-master", "quack", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "bush",
+    en: "Bush",
+    pt: "Arbusto",
+    rarity: "Rare",
+    season: 42,
+    ability: {
+      pt: "Cria um Arbusto em você depois de um tempo. No nível máximo, ganha outro a cada eliminação.",
+      en: "Spawns a Bush on you after a duration. At max Level, gain a Bush on elimination.",
+    },
+    onlyVariants: ["gold", "cheat-master", "quack", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "jonesy",
+    en: "Jonesy",
+    rarity: "Rare",
+    season: 42,
+    ability: {
+      pt: "Recupera um pouco de vida ou escudo pouco depois de levar dano.",
+      en: "After a short duration, recover some Health or Shield after being damaged.",
+    },
+    onlyVariants: ["gold", "cheat-master", "quack", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "onigiri",
+    en: "Onigiri",
+    rarity: "Rare",
+    season: 42,
+    ability: {
+      pt: "Concede Sobrecarga depois de usar um item consumível, com duração maior a cada nível.",
+      en: "Grants Overdrive after using a Consumable item, lasting longer per level.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "storm-scout",
+    en: "Storm Scout",
+    pt: "Meteorológico",
+    rarity: "Rare",
+    season: 42,
+    ability: {
+      pt: "Concede Sobrecarga e Energia infinita depois que você toma 10 de dano da tempestade e, no nível máximo, revela onde os próximos círculos vão fechar.",
+      en: "Grants Overdrive and unlimited Energy after you take 10 Storm damage, and at max level reveals where future circles will land.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "overshield",
+    en: "Overshield",
+    pt: "Sobrescudo",
+    rarity: "Rare",
+    season: 42,
+    ability: {
+      pt: "Concede Sobrescudo, com a quantidade aumentando a cada nível.",
+      en: "Grants Overshield, with the amount increasing at higher Levels.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "mega-man",
+    en: "Mega Man",
+    rarity: "Rare",
+    season: 42,
+    image:
+      "https://oyster.ignimgs.com/mediawiki/apis.ign.com/fortnite/4/41/Fortnite_mega_man_sprite.png",
+    ability: {
+      pt: "Reduz o atrito ao deslizar, fazendo você escorregar mais longe — e ainda mais longe em níveis mais altos.",
+      en: "Reduces friction while Sliding, so you slide farther — and even farther at higher Levels.",
+    },
+  }),
+  makeElemental({
+    id: "sonic",
+    en: "Sonic",
+    rarity: "Epic",
+    season: 42,
+    ability: {
+      pt: "Aumenta a velocidade de corrida.",
+      en: "Sprint faster.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "tails",
+    en: "Tails",
+    rarity: "Epic",
+    season: 42,
+    ability: {
+      pt: "Permite pairar no ar com a ajuda da cauda, anulando todo o dano de queda.",
+      en: "Hover in mid-air with the help of Tails, and cancels all fall damage.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "shadow",
+    en: "Shadow",
+    rarity: "Epic",
+    season: 42,
+    ability: {
+      pt: "Recarrega as armas automaticamente com o tempo, mesmo as que não estão equipadas.",
+      en: "Automatically reload weapons over time, even when unequipped.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "killswitch",
+    en: "Killswitch",
+    pt: "Disruptor",
+    // Raridade corrigida pelo fortnite.gg (season=all, 09/dez/2026): a
+    // curadoria anterior deste app tinha como "Epic", mas lá consta como
+    // Lendário.
+    rarity: "Legendary",
+    season: 42,
+    ability: {
+      pt: "Ative a câmera lenta com precisão melhorada ao mirar enquanto pula.",
+      en: "Enter Hangtime with improved accuracy.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "jackrabbit",
+    en: "Jackrabbit",
+    rarity: "Legendary",
+    season: 42,
+    ability: {
+      pt: "Permite dar mais um pulo enquanto está no ar.",
+      en: "Perform another jump while mid-air.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "x-ray",
+    en: "X-Ray",
+    pt: "Raio-X",
+    rarity: "Legendary",
+    season: 42,
+    ability: {
+      pt: "Marca periodicamente os inimigos próximos. A frequência e o raio de detecção aumentam a cada nível.",
+      en: "Periodically marks nearby enemies. Frequency and radius increases with each level.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "crown",
+    en: "Crown",
+    pt: "Coroa",
+    rarity: "Mythic",
+    season: 42,
+    ability: {
+      pt: "Ganha Coroas extras (Crown Wins) depois de uma Vitória Royale.",
+      en: "Gain extra Crown Wins after getting a Victory Royale.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "klombo",
+    en: "Klombo",
+    pt: "Klimbo",
+    rarity: "Mythic",
+    season: 42,
+    ability: {
+      pt: "Concede itens aleatórios a cada nível. Só sobe de nível usando itens consumíveis que dão vida ou escudo.",
+      en: "Grants random items at each level. You can only level it up by using consumable items that give Health or Shield.",
+    },
+    onlyVariants: ["gold", "cheat-master", "quack", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "blinky",
+    en: "Blinky",
+    rarity: "Legendary",
+    season: 42,
+    ability: {
+      pt: "Concede Camuflagem ao levar dano, que aumenta a cada nível.",
+      en: "Grants you Cloak when you take damage, which increases with each level.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "crash-bandicoot",
+    en: "Crash Bandicoot",
+    rarity: "Legendary",
+    season: 42,
+    ability: {
+      pt: "Pule para ativar um ataque giratório que causa dano e arremessa os inimigos para trás. O dano aumenta a cada nível.",
+      en: "Jump to trigger a whirlwind attack, which damages and knocks back enemies. Damage increases with each level.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "pond",
+    en: "Pond",
+    pt: "Lago",
+    rarity: "Epic",
+    season: 42,
+    ability: {
+      pt: "Concede um Super Pulo depois de pular, ganhando mais cargas com o tempo. A força do Super Pulo aumenta a cada nível.",
+      en: "Grants you a Super Jump after jumping, with more charges gained over time. Super Jump strength increases with each level.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "morgana",
+    en: "Morgana",
+    rarity: "Epic",
+    season: 42,
+    ability: {
+      pt: "Aumenta a eficácia dos itens de cura, que aumenta a cada nível.",
+      en: "Increases effectiveness of healing items, which increases with each level.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "birthday",
+    en: "Birthday",
+    pt: "Aniversariante",
+    rarity: "Rare",
+    season: 42,
+    ability: {
+      pt: "Dá uma chance de receber um pedaço de bolo ao abrir baús.",
+      en: "Gives you a chance to receive a piece of cake when opening chests.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "dumpster-dive",
+    en: "Dumpster Dive",
+    pt: "Catador de Lixo",
+    rarity: "Epic",
+    season: 42,
+    ability: {
+      pt: "Aumenta a cura de alimentos e dá uma chance de encontrar comida ao pular para fora de lixeiras e banheiros químicos, ou ao abrir recipientes; a chance de comida aumenta a cada nível.",
+      en: "Buffs heals from food and gives you a chance to find food when jumping out of dumpsters and porta potties and opening containers, with better food chance with each level.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "vampire",
+    en: "Vampire",
+    pt: "Vampiro",
+    rarity: "Legendary",
+    season: 42,
+    ability: {
+      pt: "Cura você ao causar dano aos inimigos. A quantidade curada aumenta a cada nível.",
+      en: "Heals you when you damage enemies. Amount healed increases per level.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "the-deer",
+    en: "The Deer",
+    pt: "O Cervo",
+    rarity: "Legendary",
+    season: 42,
+    ability: {
+      pt: "Concede bônus de dano corpo a corpo, que aumenta a cada nível.",
+      en: "Buffs melee damage, which increases per level.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "spooky-dash",
+    en: "Spooky Dash",
+    pt: "Disparada Assustadora",
+    rarity: "Mythic",
+    season: 42,
+    ability: {
+      pt: "Concede uma investida que atravessa objetos e paredes. Cada nível reduz o tempo de recarga.",
+      en: "Grants you a dash that lets you phase through objects and walls. Each level reduces cooldown.",
+    },
+    onlyVariants: ["gold", "cheat-master", "quack", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "honey",
+    en: "Honey",
+    pt: "Mel",
+    rarity: "Epic",
+    season: 42,
+    ability: {
+      pt: "Chance de abelhas aparecerem no local do acerto ao causar dano com uma arma de longo alcance.",
+      en: "Chance to spawn bees at the hit location upon dealing damage with a ranged weapon.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+  makeElemental({
+    id: "one-wish-willow",
+    en: "One Wish Willow",
+    pt: "Salgueiro do Desejo",
+    rarity: "Mythic",
+    season: 42,
+    ability: {
+      pt: "Extrai o Sprite equipado de outros jogadores ao eliminá-los. Empurra tudo ao redor quando leva dano. Fica incomodada quando é removida e marca sua localização no mapa.",
+      en: "Extract other players equipped Sprites when eliminating them. Push everything away when damaged. Gets upset when removed and marks you on the map.",
+    },
+    onlyVariants: ["gold", "cheat-master", "loot-hacker", "bounty-hunter", "trick-or-treat"],
+  }),
+];
+
+// ---- Temporada 43 ("Treasure Hunters") ----
+const SEASON_43_SPRITES = [
+  makeElemental({
+    id: "halfpeel-d",
+    en: "Halfpeel'd",
+    pt: "Descascadinho",
+    rarity: "Rare",
+    season: 43,
+    ability: {
+      pt: "Marca eliminações no mapa; o alcance de detecção aumenta a cada nível.",
+      en: "Marks eliminations on the map, with a detection range that grows each level.",
+    },
+    onlyVariants: ["gold", "fortune", "cursed"],
+  }),
+  makeElemental({
+    id: "re-pete",
+    en: "Re-Pete",
+    pt: "Repetácio",
+    rarity: "Rare",
+    season: 43,
+    ability: {
+      pt: "Recarrega mais rápido, com chance de recuperar munição.",
+      en: "Reloads faster, with a chance to get ammo back.",
+    },
+    onlyVariants: ["gold", "fortune", "cursed"],
+  }),
+  makeElemental({
+    id: "barry-o-fish",
+    en: "Barry O'Fish",
+    pt: "Barrilson",
+    rarity: "Rare",
+    season: 43,
+    ability: {
+      pt: "Gasta menos estamina ao correr na água; ganha efeito de Tapa no nível máximo.",
+      en: "Uses less stamina sprinting in water; gains a Slap effect at max level.",
+    },
+    onlyVariants: ["gold", "fortune", "cursed"],
+  }),
+  makeElemental({
+    id: "wayfinder",
+    en: "Wayfinder",
+    pt: "Localizador",
+    // Raridade corrigida pelo fortnite.gg (season=all, 09/dez/2026): a
+    // curadoria anterior deste app tinha como "Epic", mas lá consta como Raro.
+    rarity: "Rare",
+    season: 43,
+    ability: {
+      pt: "Mostra Sprites por perto e adiciona saque extra aos Baús Enterrados.",
+      en: "Shows nearby Sprites; adds extra loot to Buried Chests.",
+    },
+    onlyVariants: ["gold", "fortune", "cursed"],
+  }),
+  makeElemental({
+    id: "kelper",
+    en: "Kelper",
+    pt: "Apatilda",
+    rarity: "Epic",
+    season: 43,
+    ability: {
+      pt: "Cura você aos poucos na água, com mais cura a cada nível.",
+      en: "Heals you over time in water, with bigger heals each level.",
+    },
+    onlyVariants: ["gold", "fortune", "cursed"],
+  }),
+  makeElemental({
+    id: "exmarks",
+    en: "Exmarks",
+    pt: "Xisconde",
+    rarity: "Epic",
+    season: 43,
+    ability: {
+      pt: "Mostra Mapas do Tesouro e Cartazes de Procurado por perto; gera um Mapa do Tesouro no nível máximo.",
+      en: "Shows nearby Treasure Maps and Wanted Posters; spawns a Treasure Map at max level.",
+    },
+    onlyVariants: ["gold", "fortune", "cursed"],
+  }),
+  makeElemental({
+    id: "chester",
+    en: "Chester",
+    pt: "Baunardo",
+    rarity: "Epic",
+    season: 43,
+    ability: {
+      pt: "Baús podem gerar saque extra; cancela o dano de queda.",
+      en: "Chests may spawn extra loot; cancels fall damage.",
+    },
+    onlyVariants: ["gold", "fortune", "cursed"],
+  }),
+  makeElemental({
+    id: "lil-squibbly",
+    en: "Lil' Squibbly",
+    pt: "Polvitozinho",
+    rarity: "Epic",
+    season: 43,
+    ability: {
+      pt: "Pule em buracos de pesca para ganhar peixes e saque bônus.",
+      en: "Jump into fishing holes for fish and bonus loot.",
+    },
+    onlyVariants: ["gold", "fortune", "cursed"],
+  }),
+  makeElemental({
+    id: "lil-flacko",
+    en: "Lil' Flacko",
+    pt: "Flacko Jr.",
+    rarity: "Legendary",
+    season: 43,
+    ability: {
+      pt: "Ao pousar, cria uma pequena onda de choque que empurra os oponentes.",
+      en: "Landing creates a small shockwave that knocks opponents back.",
+    },
+    onlyVariants: ["gold", "fortune", "cursed"],
+  }),
+  makeElemental({
+    id: "plundarrgh",
+    en: "Plundarrgh",
+    pt: "Moedonho",
+    rarity: "Mythic",
+    season: 43,
+    ability: {
+      pt: "Abrir baús aumenta a velocidade da picareta e de movimento.",
+      en: "Opening Chests boosts Pickaxe and movement speed.",
+    },
+    onlyVariants: ["gold", "fortune", "cursed"],
+  }),
+  makeElemental({
+    id: "sweet-dreams",
+    en: "Sweet Dreams",
+    rarity: "Mythic",
+    season: 43,
+    ability: {
+      pt: "Concede um item aleatório a cada nível; saque Mítico no nível máximo.",
+      en: "Grants a random item each level-up, with Mythic loot at max level.",
+    },
+  }),
+  makeElemental({
+    id: "transponder-snail",
+    en: "Transponder Snail",
+    pt: "Caracol Telepático",
+    rarity: "Legendary",
+    season: 43,
+    ability: {
+      pt: "Concede recursos extras ao coletar itens; companheiros de equipe com este Sprite equipado também recebem um pouco. O bônus aumenta a cada nível.",
+      en: "Grants extra resources on pickup, with teammates who also have this Sprite equipped receiving some extra resources as well. The bonus grows each level.",
+    },
+  }),
+  makeElemental({
+    id: "lil-uzi-vert-jr",
+    en: "Lil' Uzi Vert Jr.",
+    rarity: "Legendary",
+    season: 43,
+    ability: {
+      pt: "Gera um efeito de Chug Splash ao restaurar escudos; a recarga diminui a cada nível.",
+      en: "Generates a Chug Splash effect when restoring shields; cooldown decreases each level.",
+    },
+    onlyVariants: ["gold", "fortune", "cursed"],
+  }),
+  makeElemental({
+    id: "sir-oscar-the-second",
+    en: "Sir Oscar the Second",
+    rarity: "Legendary",
+    season: 43,
+    ability: {
+      pt: "Habilidade ainda não revelada.",
+      en: "Ability not yet revealed.",
+    },
+    onlyVariants: ["gold", "fortune", "cursed"],
+  }),
+  makeElemental({
+    id: "mini-miku",
+    en: "Mini Miku",
+    rarity: "Mythic",
+    season: 43,
+    ability: {
+      pt: "Habilidade ainda não revelada.",
+      en: "Ability not yet revealed.",
+    },
+    onlyVariants: ["gold", "fortune", "cursed"],
+  }),
+  makeElemental({
+    id: "squiplash",
+    en: "Squiplash",
+    pt: "Mô Lusco",
+    rarity: "Epic",
+    season: 43,
+    ability: {
+      pt: "Habilidade ainda não revelada.",
+      en: "Ability not yet revealed.",
+    },
+    onlyVariants: ["gold", "fortune", "cursed"],
+  }),
+  makeElemental({
+    id: "zee",
+    en: "Zee",
+    pt: "Ponto Zé",
+    rarity: "Mythic",
+    season: 43,
+    ability: {
+      pt: "Habilidade ainda não revelada.",
+      en: "Ability not yet revealed.",
+    },
+  }),
+];
+
+const ELEMENTALS = [
+  ...NEW_SPRITES,
+  ...RETURNING_SPRITES,
+  ...SEASON_41_SPRITES,
+  ...SEASON_42_SPRITES,
+  ...SEASON_43_SPRITES,
+];
+
+// Nome de exibição de cada temporada, pro filtro de temporada do app. Número
+// confirmado pelo fortnite.gg (fortnite.gg/sprites?season=all, 09/dez/2026);
+// nome é o que a Epic/o app já usava pra ela (42 e 43 confirmados pelo
+// usuário em sua curadoria anterior — ver git history). A 41 não tem nome
+// de temporada confirmado em lugar nenhum (nem Epic, nem fã) — fica só com
+// o número mesmo, como o próprio fortnite.gg faz.
+const SEASONS = {
+  41: { pt: "Temporada 41", en: "Season 41" },
+  42: { pt: "Override", en: "Override" },
+  43: { pt: "Treasure Hunters", en: "Treasure Hunters" },
+  44: { pt: "Fortnite Infinite", en: "Fortnite Infinite" },
+};
+
+// Número do Sprite na tela de Sprites do jogo, confirmado pelo fortnite.gg
+// (fortnite.gg/sprites?season=all, 09/dez/2026) pras 4 temporadas que ele
+// cobre (41 a 44) — é a mesma fonte usada pras variantes/raridades acima.
+const SPRITE_NUMBERS = {
+  water: 1,
+  earth: 5,
+  fire: 9,
+  duck: 13,
+  ghost: 17,
+  demon: 37,
+  king: 29,
+  dream: 21,
+  punk: 25,
+  "burnt-peanut": 41,
+  "zero-point": 33,
+  fishy: 58,
+  striker: 62,
+  aura: 67,
+  boss: 49,
+  "grim-reaper": 78,
+  air: 74,
+  seven: 53,
+  batman: 139,
+  pollo: 148,
+  "vini-jr": 149,
+  ironmouse: 150,
+  "john-wick": 138,
+  "peeky-peely": 156,
+  "lootin-llama": 151,
+  sonic: 185,
+  tails: 170,
+  shadow: 164,
+  "8-bit": 191,
+  jackrabbit: 161,
+  crown: 188,
+  killswitch: 173,
+  klombo: 179,
+  jonesy: 182,
+  adventure: 176,
+  bush: 167,
+  "storm-scout": 194,
+  "mega-man": 92,
+  overshield: 83,
+  "x-ray": 93,
+  onigiri: 97,
+  blinky: 120,
+  birthday: 127,
+  morgana: 213,
+  "crash-bandicoot": 135,
+  pond: 147,
+  "spooky-dash": 219,
+  "dumpster-dive": 256,
+  "the-deer": 249,
+  vampire: 226,
+  honey: 267,
+  "one-wish-willow": 273,
+  "halfpeel-d": 280,
+  "re-pete": 283,
+  "barry-o-fish": 286,
+  wayfinder: 295,
+  chester: 289,
+  kelper: 298,
+  exmarks: 292,
+  "lil-squibbly": 302,
+  "transponder-snail": 314,
+  "lil-flacko": 305,
+  "lil-uzi-vert-jr": 308,
+  plundarrgh: 311,
+  "sweet-dreams": 301,
+  squiplash: 321,
+  "sir-oscar-the-second": 326,
+  "mini-miku": 332,
+  zee: 338,
+  nox: 345,
+  specks: 348,
+  stitchup: 343,
+  fixem: 350,
+  burdie: 352,
+  maddival: 342,
+  durrry: 359,
+  cammo: 357,
+  dirk: 340,
+  fin: 354,
+};
 ELEMENTALS.forEach((e) => {
   e.image = e.image || ignArt(e.id, "base") || WIKI_ITEM(e.wikiName);
   e.variants = e.noVariants ? [] : makeVariants(e);
