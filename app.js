@@ -170,6 +170,9 @@ const TRANSLATIONS = {
     sortAlpha: "Nome (A–Z)",
     seasonLabel: "Temporada",
     seasonAll: "Todas",
+    seasonMarkAllLabel: "Marcar tudo dominado",
+    undoSeasonMastered: (total) => `${total} Sprite(s) marcado(s) como dominado`,
+    undoSeasonUnmastered: (total) => `${total} Sprite(s) desmarcado(s) como dominado`,
     progressOwned: (owned, total) => `${owned} / ${total} coletados`,
     progressMastered: (mastered, total) => `${mastered} / ${total} dominados`,
     owned: "Tenho",
@@ -365,6 +368,9 @@ const TRANSLATIONS = {
     sortAlpha: "Name (A–Z)",
     seasonLabel: "Season",
     seasonAll: "All",
+    seasonMarkAllLabel: "Mark all mastered",
+    undoSeasonMastered: (total) => `${total} Sprite(s) marked as mastered`,
+    undoSeasonUnmastered: (total) => `${total} Sprite(s) unmarked as mastered`,
     progressOwned: (owned, total) => `${owned} / ${total} collected`,
     progressMastered: (mastered, total) => `${mastered} / ${total} mastered`,
     owned: "Owned",
@@ -819,6 +825,30 @@ function matchesSeason(elemental) {
   return activeSeason === "all" || elemental.season === activeSeason;
 }
 
+// Elementais afetados pelo checkbox "Marcar tudo dominado": os da temporada
+// filtrada no momento (ou todos, com "Todas"), sem os "Em breve".
+function seasonMarkAllList() {
+  return ELEMENTALS.filter((e) => !e.upcoming && matchesSeason(e));
+}
+
+// O checkbox reflete o estado atual: marcado só quando Base + todas as
+// variantes não travadas de cada Elemental da lista já estão dominados.
+function seasonAllMastered(list) {
+  if (list.length === 0) return false;
+  return list.every((e) => {
+    const entry = getEntry(e.id);
+    if (!entry.mastered) return false;
+    return e.variants
+      .filter((v) => !v.locked)
+      .every((v) => getVariantEntry(entry, v.id).mastered);
+  });
+}
+
+function syncSeasonMarkAllCheckbox() {
+  document.getElementById("season-mark-all-checkbox").checked =
+    seasonAllMastered(seasonMarkAllList());
+}
+
 // Minúsculas e sem acento, para "agua" achar "Água".
 function normalizeSearch(text) {
   return String(text)
@@ -1012,6 +1042,7 @@ function applyLanguage() {
       opt.value === "all" ? s.seasonAll : SEASONS[opt.value][lang];
   });
   seasonSelect.value = activeSeason;
+  document.getElementById("season-mark-all-label").textContent = s.seasonMarkAllLabel;
 
   const refreshBtn = document.getElementById("refresh-btn");
   refreshBtn.title = s.refresh;
@@ -1372,6 +1403,7 @@ function render() {
   const q = searchQuery.trim();
   emptyState.textContent = q ? t().emptySearch(q) : t().empty;
   renderProgress();
+  syncSeasonMarkAllCheckbox();
 }
 
 // Marca/desmarca "tenho" ou "dominado" de um quadradinho (Base ou variante),
@@ -1426,25 +1458,71 @@ grid.addEventListener("click", (e) => {
 // Desenha tudo em canvas com formas, texto e os ícones dos Sprites (esses
 // carregados com CORS via loadCorsImage, pra não "sujar" o canvas e
 // impedir o toBlob).
-// Cores fixas do tema Pirata (One Piece), iguais às de styles.css — a imagem
-// sai sempre assim, seja qual for o tema escolhido no app.
-const EXPORT_COLORS = {
-  bg: "#161a24",
-  bg2: "#232c40",
-  surface: "#2a1e17",
-  border: "#4f3a28",
-  text: "#f8ecd2",
-  muted: "#c7ae8a",
-  accent: "#f4c542",
-  red: "#d63a2f",
-  star: "#f4c542",
-  rarity: {
-    Rare: "#5b9bd5",
-    Epic: "#b16fe0",
-    Legendary: "#f2a33d",
-    Mythic: "#ef5b7c",
+// Paletas do resumo exportado: uma por tema, com os mesmos valores de
+// :root[data-theme="..."] em styles.css — a imagem sai sempre no tema
+// escolhido no app, nunca fixa num só. "stripe2" é a cor secundária do
+// cabeçalho de cada tema (só Pirata e Infinito têm uma própria, ver essas
+// regras em styles.css; os demais repetem o accent, como no cabeçalho
+// real deles). As cores de raridade não mudam de tema (significado fixo).
+const EXPORT_RARITY_COLORS = {
+  Rare: "#5b9bd5",
+  Epic: "#b16fe0",
+  Legendary: "#f2a33d",
+  Mythic: "#ef5b7c",
+};
+const EXPORT_PALETTES = {
+  dark: {
+    bg: "#0f1115", bg2: "#22262f", surface: "#1a1d24", border: "#2b2f38",
+    text: "#f2f3f5", muted: "#9aa1ac", accent: "#7dd3fc", stripe2: "#7dd3fc",
+  },
+  light: {
+    bg: "#f4f5f7", bg2: "#eef0f3", surface: "#ffffff", border: "#e1e4e9",
+    text: "#1a1d24", muted: "#5b6270", accent: "#7dd3fc", stripe2: "#7dd3fc",
+  },
+  storm: {
+    bg: "#140f24", bg2: "#281f42", surface: "#1e1733", border: "#33294f",
+    text: "#f1edfa", muted: "#a79cc2", accent: "#c79af0", stripe2: "#c79af0",
+  },
+  legendary: {
+    bg: "#17120b", bg2: "#2d2316", surface: "#221a10", border: "#3a2e1d",
+    text: "#f8f1e6", muted: "#b5a489", accent: "#f2a33d", stripe2: "#f2a33d",
+  },
+  mythic: {
+    bg: "#1a0e13", bg2: "#321b25", surface: "#26141c", border: "#422532",
+    text: "#fbeef2", muted: "#bb9aa6", accent: "#f47a95", stripe2: "#f47a95",
+  },
+  jungle: {
+    bg: "#0d1612", bg2: "#1b2c24", surface: "#14211b", border: "#253a30",
+    text: "#eaf6ef", muted: "#93aca0", accent: "#5fd49a", stripe2: "#5fd49a",
+  },
+  pirate: {
+    bg: "#161a24", bg2: "#232c40", surface: "#2a1e17", border: "#4f3a28",
+    text: "#f8ecd2", muted: "#c7ae8a", accent: "#f4c542", stripe2: "#d63a2f",
+  },
+  infinite: {
+    bg: "#0b0620", bg2: "#1e1746", surface: "#150f33", border: "#2b2155",
+    text: "#f0ecff", muted: "#a79cd6", accent: "#4dd8f7", stripe2: "#ef4fc9",
   },
 };
+
+// "Automático" segue o claro/escuro do sistema no momento da exportação,
+// igual ao @media (prefers-color-scheme) em styles.css.
+function exportPaletteFor(themeId) {
+  const id =
+    themeId === "auto"
+      ? window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches
+        ? "light"
+        : "dark"
+      : themeId;
+  const base = EXPORT_PALETTES[id] || EXPORT_PALETTES.dark;
+  return {
+    ...base,
+    star: base.accent,
+    red: base.stripe2,
+    rarity: EXPORT_RARITY_COLORS,
+    themeId: id,
+  };
+}
 
 // Chapéu de palha do Luffy (mesmo desenho do SVG usado no cabeçalho do app,
 // em styles.css), com a coroa em 64x40 desenhada a partir de (x, y).
@@ -1496,6 +1574,26 @@ function drawJollyRoger(ctx, cx, cy, size, alpha = 1) {
   ctx.arc(cx + size * 0.1, cy + size * 0.2, size * 0.065, 0, Math.PI * 2);
   ctx.fill();
   drawStrawHat(ctx, cx - size * 0.5, cy - size * 0.66, size, -0.1);
+  ctx.restore();
+}
+
+// Laço de infinito brilhante (ciano + magenta, núcleo branco), igual ao
+// que flutua sobre o ícone do app no tema Infinito — aqui como marca
+// d'água, com `alpha` baixo.
+function drawInfinityMark(ctx, cx, cy, size, alpha = 1) {
+  ctx.save();
+  ctx.globalAlpha = alpha;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.font = `700 ${size}px -apple-system, "Segoe UI", Roboto, sans-serif`;
+  ctx.shadowColor = "#4dd8f7";
+  ctx.shadowBlur = size * 0.18;
+  ctx.fillStyle = "#ef4fc9";
+  ctx.fillText("∞", cx, cy);
+  ctx.shadowBlur = 0;
+  ctx.fillStyle = "#4dd8f7";
+  ctx.globalAlpha = alpha * 0.85;
+  ctx.fillText("∞", cx - size * 0.03, cy - size * 0.03);
   ctx.restore();
 }
 
@@ -1566,7 +1664,7 @@ async function loadCorsImage(url) {
 
 async function exportSummary() {
   const s = t();
-  const c = EXPORT_COLORS;
+  const c = exportPaletteFor(currentTheme());
   const list = ELEMENTALS.filter((e) => !e.upcoming);
 
   // Ícones oficiais dos Sprites (os que falharem viram bolinha + inicial) e
@@ -1601,11 +1699,15 @@ async function exportSummary() {
   const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
   bgGrad.addColorStop(0, c.bg2);
   bgGrad.addColorStop(0.25, c.bg);
-  bgGrad.addColorStop(1, "#1a1612");
+  bgGrad.addColorStop(1, c.surface);
   ctx.fillStyle = bgGrad;
   ctx.fillRect(0, 0, W, H);
 
-  // Ondas discretas no fundo e a bandeira do bando como marca d'água.
+  // Ondas discretas no fundo (todos os temas) e, só nos temas que têm uma
+  // marca própria no cabeçalho real do app (ver styles.css), essa marca
+  // como marca d'água — bandeira do bando no Pirata, laço no Infinito. Os
+  // demais temas não têm marca própria, então o resumo também não inventa
+  // uma.
   ctx.strokeStyle = c.accent;
   ctx.globalAlpha = 0.05;
   ctx.lineWidth = 2;
@@ -1618,7 +1720,11 @@ async function exportSummary() {
     ctx.stroke();
   }
   ctx.globalAlpha = 1;
-  drawJollyRoger(ctx, W - 96, 66, 112, 0.95);
+  if (c.themeId === "pirate") {
+    drawJollyRoger(ctx, W - 96, 66, 112, 0.95);
+  } else if (c.themeId === "infinite") {
+    drawInfinityMark(ctx, W - 96, 66, 90, 0.9);
+  }
 
   // Totais: tenho / não tenho e dominados / não dominados (de um total
   // que conta o Base e cada variante de todos os Elementais lançados).
@@ -1750,10 +1856,12 @@ async function exportSummary() {
     });
   });
 
-  // Rodapé.
+  // Rodapé: mesma marca do canto (nenhuma, nos temas sem uma própria).
+  const footerMark =
+    c.themeId === "pirate" ? "☠ " : c.themeId === "infinite" ? "∞ " : "";
   ctx.fillStyle = c.muted;
   ctx.font = `400 12px ${FONT}`;
-  ctx.fillText("☠ fortnite-elementais — GitHub Pages", 24, H - FOOTER / 2);
+  ctx.fillText(`${footerMark}fortnite-elementais — GitHub Pages`, 24, H - FOOTER / 2);
 
   // Mostra a imagem num visualizador com opção de baixar,
   // em vez de disparar o download direto.
@@ -2614,6 +2722,36 @@ document.getElementById("season-select").addEventListener("change", (e) => {
   activeSeason = e.target.value === "all" ? "all" : Number(e.target.value);
   renderNav();
   render();
+});
+
+// Marca (ou desmarca) Base + variantes não travadas como dominado para
+// todos os Elementais da temporada filtrada no momento, de uma vez.
+document.getElementById("season-mark-all-checkbox").addEventListener("change", (e) => {
+  const checked = e.target.checked;
+  const list = seasonMarkAllList();
+  if (list.length === 0) {
+    e.target.checked = false;
+    return;
+  }
+  const snapshot = snapshotCollection();
+  list.forEach((el) => {
+    const entry = getEntry(el.id);
+    const variants = { ...entry.variants };
+    el.variants
+      .filter((v) => !v.locked)
+      .forEach((v) => {
+        const vState = getVariantEntry(entry, v.id);
+        variants[v.id] = { owned: checked || vState.owned, mastered: checked };
+      });
+    collection[el.id] = { ...entry, owned: checked || entry.owned, mastered: checked, variants };
+  });
+  saveCollection(collection);
+  render();
+  renderCompareLists();
+  offerUndo(
+    snapshot,
+    checked ? t().undoSeasonMastered(list.length) : t().undoSeasonUnmastered(list.length)
+  );
 });
 
 // ---- Temas (Aparência) ----
