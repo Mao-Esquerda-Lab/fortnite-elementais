@@ -168,6 +168,8 @@ const TRANSLATIONS = {
     sortDefault: "Número",
     sortRarity: "Raridade",
     sortAlpha: "Nome (A–Z)",
+    seasonLabel: "Temporada",
+    seasonAll: "Todas",
     progressOwned: (owned, total) => `${owned} / ${total} coletados`,
     progressMastered: (mastered, total) => `${mastered} / ${total} dominados`,
     owned: "Tenho",
@@ -361,6 +363,8 @@ const TRANSLATIONS = {
     sortDefault: "Number",
     sortRarity: "Rarity",
     sortAlpha: "Name (A–Z)",
+    seasonLabel: "Season",
+    seasonAll: "All",
     progressOwned: (owned, total) => `${owned} / ${total} collected`,
     progressMastered: (mastered, total) => `${mastered} / ${total} mastered`,
     owned: "Owned",
@@ -536,6 +540,12 @@ if (JSON.stringify(customCodes) !== storage.get(CUSTOM_CODES_KEY)) {
 let activeView = "sprites";
 let lang = loadLang();
 let activeFilter = "all";
+// Filtro de temporada (independente do activeFilter de raridade/coleção —
+// os dois valem ao mesmo tempo, "E" lógico). "all" = todas as temporadas;
+// por padrão abre só na atual (CURRENT_SEASON, de data/elementals.js).
+// Não é salvo: sempre abre na atual, nunca lembra "todas" de uma visita
+// anterior.
+let activeSeason = CURRENT_SEASON;
 // Texto da busca (lupa do cabeçalho). Não é salvo: a busca é passageira.
 let searchQuery = "";
 let sortMode = ["default", "rarity", "alpha"].includes(storage.get(SORT_KEY))
@@ -620,6 +630,7 @@ const VARIANT_CODES = {
   cursed: "r",
   "cheat-master": "m",
   "loot-hacker": "l",
+  "bounty-hunter": "b",
   "trick-or-treat": "t",
   infinite: "i",
   "out-of-time": "o",
@@ -800,6 +811,12 @@ function matchesFilter(elemental) {
   }
 
   return elemental.rarity === activeFilter;
+}
+
+// Filtro de temporada: independente do matchesFilter acima (os dois se
+// combinam com "E" no render()).
+function matchesSeason(elemental) {
+  return activeSeason === "all" || elemental.season === activeSeason;
 }
 
 // Minúsculas e sem acento, para "agua" achar "Água".
@@ -988,6 +1005,14 @@ function applyLanguage() {
   });
   sortSelect.value = sortMode;
 
+  document.getElementById("season-label").textContent = s.seasonLabel;
+  const seasonSelect = document.getElementById("season-select");
+  [...seasonSelect.options].forEach((opt) => {
+    opt.textContent =
+      opt.value === "all" ? s.seasonAll : SEASONS[opt.value][lang];
+  });
+  seasonSelect.value = activeSeason;
+
   const refreshBtn = document.getElementById("refresh-btn");
   refreshBtn.title = s.refresh;
   refreshBtn.setAttribute("aria-label", s.refresh);
@@ -1142,11 +1167,13 @@ function navIconFallback(img, id) {
 window.navIconFallback = navIconFallback;
 
 // Menu de navegação rápida: um botão com o ícone de cada Elemental base.
+// Segue o filtro de temporada (ver activeSeason/matchesSeason) — refeito a
+// cada troca de temporada, não só de idioma.
 function renderNav() {
   // Mesma ordem numérica do padrão da grade: ELEMENTALS só vem ordenado por
   // número até onde data/elementals.js alcança — os Sprites anexados depois
   // por data/elementals-auto.js entram no fim da lista sem reordenar.
-  const sorted = [...ELEMENTALS].sort(
+  const sorted = ELEMENTALS.filter(matchesSeason).sort(
     (x, y) => (x.number ?? Infinity) - (y.number ?? Infinity) || 0
   );
   spriteNavIcons.innerHTML = sorted.map(
@@ -1333,7 +1360,9 @@ function createCard(elemental) {
 
 function render() {
   const visible = sortElementals(
-    ELEMENTALS.filter((e) => matchesFilter(e) && matchesSearch(e))
+    ELEMENTALS.filter(
+      (e) => matchesFilter(e) && matchesSeason(e) && matchesSearch(e)
+    )
   );
 
   grid.innerHTML = "";
@@ -2578,6 +2607,12 @@ document.getElementById("refresh-btn").addEventListener("click", () => {
 document.getElementById("sort-select").addEventListener("change", (e) => {
   sortMode = e.target.value;
   storage.set(SORT_KEY, sortMode);
+  render();
+});
+
+document.getElementById("season-select").addEventListener("change", (e) => {
+  activeSeason = e.target.value === "all" ? "all" : Number(e.target.value);
+  renderNav();
   render();
 });
 
