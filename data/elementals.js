@@ -1628,12 +1628,11 @@ const ELEMENTALS = [
 
 // Nome de exibição de cada temporada, pro filtro de temporada do app. Número
 // confirmado pelo fortnite.gg (fortnite.gg/sprites?season=all, 09/dez/2026);
-// nome é o que a Epic/o app já usava pra ela (42 e 43 confirmados pelo
-// usuário em sua curadoria anterior — ver git history). A 41 não tem nome
-// de temporada confirmado em lugar nenhum (nem Epic, nem fã) — fica só com
-// o número mesmo, como o próprio fortnite.gg faz.
+// nome é o que a Epic/o app já usava pra ela (41 confirmado pelo usuário em
+// 09/dez/2026; 42 e 43 confirmados antes, na curadoria anterior — ver git
+// history).
 const SEASONS = {
-  41: { pt: "Temporada 41", en: "Season 41" },
+  41: { pt: "Runners", en: "Runners" },
   42: { pt: "Override", en: "Override" },
   43: { pt: "Treasure Hunters", en: "Treasure Hunters" },
   44: { pt: "Fortnite Infinite", en: "Fortnite Infinite" },
