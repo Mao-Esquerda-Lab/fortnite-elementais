@@ -55,14 +55,50 @@ const ignArt = (elementalId, variantId) => {
   return art && art[variantId] ? IGN_ITEM(art[variantId]) : null;
 };
 
-// A Temporada 5 (Treasure Hunters) tinha um conjunto de variantes clássico
-// (Dourado/Gelatinoso/Galáctico/Gema/Metalizado) aplicado por padrão. A
-// Infinite não tem equivalente — tentamos reaproveitar esse conjunto pros 7
-// Sprites que retornam (ver git history: commit anterior a 62b1a0d) e o
-// usuário confirmou em 09/dez/2026, vendo o app de verdade, que eles não
-// existem mais pra esses Sprites. Fica vazio: toda entrada usa
-// `onlyVariants` explícito ou não tem variante (`noVariants`).
-const SPRITE_VARIANTS = [];
+// Variantes CLÁSSICAS (de antes do Chapter 7). Confirmadas de verdade pelo
+// fortnite.gg (fortnite.gg/sprites?season=all, 09/dez/2026) pros 7 Sprites
+// que retornam na Infinite — ver RETURNING_SPRITES pra qual sprite tem qual.
+// Nomes/efeitos vêm do commit anterior a esse conjunto ter sido removido do
+// app (ver git history, commit anterior a 62b1a0d).
+const SPRITE_VARIANTS = [
+  {
+    id: "gold",
+    name: { pt: "Dourado", en: "Gold" },
+    effect: {
+      pt: "3x XP bônus em eliminações",
+      en: "3x bonus XP on eliminations",
+    },
+  },
+  {
+    id: "gummy",
+    name: { pt: "Gelatinoso", en: "Gummy" },
+    effect: {
+      pt: "+20% de Pó de Elemental ao extrair",
+      en: "20% more Sprite Dust on extraction",
+    },
+  },
+  {
+    id: "galaxy",
+    name: { pt: "Galáctico", en: "Galaxy" },
+    effect: {
+      pt: "+30% de munição ao saquear",
+      en: "30% more ammo when looting",
+    },
+  },
+  {
+    id: "gem",
+    name: { pt: "Gema", en: "Gem" },
+    effect: { pt: "-30% de dano de queda", en: "30% less fall damage" },
+  },
+  {
+    id: "holofoil",
+    name: { pt: "Metalizado", en: "Holofoil" },
+    effect: {
+      pt: "30% de chance do esquadrão achar Sprites raros em contêineres",
+      en: "30% chance for your squad to find rare Sprites from containers",
+    },
+  },
+];
 
 // Variantes da Temporada Fortnite Infinite. Nome em PT é tradução nossa
 // provisória — corrigir ao conferir no cliente pt-BR. Fonte da descrição:
@@ -91,7 +127,26 @@ const EXTRA_VARIANTS = {
       en: "All cooldown and recharge times are reduced, and it gains Sprite Dust every few seconds while in an Infinite POI.",
     },
   },
+  // Variantes clássicas extras (fora do conjunto de 5 em SPRITE_VARIANTS)
+  // que o Zero Point e o Water também têm — confirmado pelo fortnite.gg.
+  cube: {
+    id: "cube",
+    name: { pt: "Cúbico", en: "Cube" },
+    effect: { pt: "Efeito ainda não revelado", en: "Effect not yet revealed" },
+  },
+  quack: {
+    id: "quack",
+    name: { pt: "Pato", en: "Quack" },
+    effect: { pt: "Efeito ainda não revelado", en: "Effect not yet revealed" },
+  },
 };
+
+// Imagens das variantes CLÁSSICAS dos 7 Sprites que retornam: vêm direto do
+// fortnite.gg (fortnite.gg/sprites?season=all, 09/dez/2026), não mais do
+// palpite de nome de arquivo da Fandom (WIKI_ITEM) — foi esse palpite errado
+// que causou o bug original (a maioria das variantes "restauradas" não
+// carregava e ficava escondida pelo fallback de imagem quebrada do app).
+const GG_ITEM = (fileBase) => `https://fortnite.gg/img/x/sprites/icons/${fileBase}.webp`;
 
 const variantImage = (elemental, v) =>
   (elemental.variantImages && elemental.variantImages[v.id]) ||
@@ -132,8 +187,10 @@ const COSTS = {
   Mythic: { dust: 6750, variantCost: 10000 },
 };
 
-// `onlyVariants`: só estas variantes. Sem ela, o Sprite não tem variante
-// nenhuma (`noVariants`).
+// `onlyVariants`: variantes já disponíveis pra invocar. `lockedVariants`:
+// anunciadas mas ainda não liberadas (cadeado no app) — pode vir sozinho,
+// sem `onlyVariants` nenhum (Sprite sem variante disponível ainda, só
+// anunciada). Sem nenhum dos dois, o Sprite não tem variante (`noVariants`).
 const makeElemental = ({
   id,
   en,
@@ -148,8 +205,10 @@ const makeElemental = ({
   name: { pt: pt || en, en },
   wikiName: `${en} Sprite`,
   rarity,
-  ...(onlyVariants && onlyVariants.length
+  ...(onlyVariants !== undefined
     ? { onlyVariants }
+    : lockedVariants
+    ? { onlyVariants: [] }
     : { noVariants: true }),
   ...(lockedVariants ? { lockedVariants } : {}),
   ability,
@@ -305,11 +364,22 @@ const NEW_SPRITES = [
 // duas levas confirmadas pela Epic: Water/Ghost/Peeky Peely em 05/dez (junto
 // com o lançamento da temporada) e Air/Seven/Aura/Zero Point em 12/dez.
 // Raridade é a que já tinham antes de serem removidos (ver git history,
-// commit anterior a 62b1a0d). Sem variante (`noVariants`): o conjunto
-// clássico que tinham antes não existe mais pra eles — confirmado pelo
-// usuário em 09/dez/2026, vendo o app de verdade (as imagens das variantes
-// "restauradas" falhavam, sinal de que elas não existem de verdade nesta
-// temporada).
+// commit anterior a 62b1a0d).
+//
+// Variantes: confirmadas de verdade pelo fortnite.gg
+// (fortnite.gg/sprites?season=all, 09/dez/2026), que marca cada variante
+// como "atual" (disponível pra invocar agora) ou não. Isso bate exatamente
+// com as duas levas: Water/Ghost/Peeky Peely (primeira leva, já voltaram)
+// têm variantes marcadas atuais de verdade — por isso usam `onlyVariants`.
+// Air/Seven/Aura/Zero Point (segunda leva, só voltam em 12/dez) têm
+// variantes catalogadas mas NENHUMA marcada atual ainda — por isso usam só
+// `lockedVariants` (cadeado), nada em `onlyVariants`. Isso corrige o engano
+// de 09/dez/2026: o problema não era "essas variantes não existem", era
+// confundir "imagem da Fandom não carregou" com "variante não existe" — o
+// fortnite.gg prova que a maioria delas existe de verdade, só que pros 4
+// últimos ainda não foi liberada. Usamos a imagem do próprio fortnite.gg
+// (GG_ITEM) em vez do palpite de nome de arquivo da Fandom, que foi o que
+// falhou da primeira vez.
 const RETURNING_SPRITES = [
   makeElemental({
     id: "water",
@@ -318,6 +388,15 @@ const RETURNING_SPRITES = [
     ability: {
       pt: "Recarrega o Escudo enquanto está na água, para você e seu Esquadrão por perto, curando mais a cada nível.",
       en: "Replenishes Shield while in water, for you and your nearby Squad, healing more each level.",
+    },
+    onlyVariants: ["gold", "gummy", "galaxy", "gem", "holofoil", "quack"],
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_Creature_Sprite_Water_Gold_ui_L"),
+      gummy: GG_ITEM("T_Icon_BR_Creature_Sprite_Water_Candy_ui_L"),
+      galaxy: GG_ITEM("T_Icon_BR_Creature_Sprite_Water_Galaxy_ui_L"),
+      gem: GG_ITEM("T_Icon_BR_Creature_Sprite_Water_Gem_ui_L"),
+      holofoil: GG_ITEM("T_Icon_BR_Creature_Sprite_Water_Holofoil_ui_L"),
+      quack: GG_ITEM("T_Icon_BR_Creature_Sprite_Water_Quack_ui_L"),
     },
   }),
   makeElemental({
@@ -328,6 +407,13 @@ const RETURNING_SPRITES = [
       pt: "Concede camuflagem por um tempo depois de recarregar uma arma, com duração maior a cada nível.",
       en: "Grants cloak for a duration after reloading a weapon, with duration growing each level.",
     },
+    onlyVariants: ["gold", "gummy", "galaxy", "holofoil"],
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_Creature_Sprite_Ghost_Gold_L"),
+      gummy: GG_ITEM("T_Icon_BR_Creature_Sprite_Ghost_Candy_L"),
+      galaxy: GG_ITEM("T_Icon_BR_Creature_Sprite_Ghost_Galaxy_L"),
+      holofoil: GG_ITEM("T_Icon_BR_Creature_Sprite_Ghost_Holo_L"),
+    },
   }),
   makeElemental({
     id: "peeky-peely",
@@ -336,6 +422,13 @@ const RETURNING_SPRITES = [
     ability: {
       pt: "Marca variantes raras de Sprites por perto e quem estiver com elas — mas também revela a sua posição.",
       en: "Marks nearby rare Sprite variants and whoever's carrying them — but it reveals your location too.",
+    },
+    onlyVariants: ["gold", "gummy", "galaxy", "holofoil"],
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_Creature_Sprite_Peely_Gold_ui_L"),
+      gummy: GG_ITEM("T_Icon_BR_Creature_Sprite_Peely_Candy_ui_L"),
+      galaxy: GG_ITEM("T_Icon_BR_Creature_Sprite_Peely_Galaxy_ui_L"),
+      holofoil: GG_ITEM("T_Icon_BR_Creature_Sprite_Peely_Holofoil_ui_L"),
     },
   }),
   makeElemental({
@@ -346,6 +439,13 @@ const RETURNING_SPRITES = [
       pt: "Corre mais rápido e pula mais alto enquanto está correndo, sem dano de queda.",
       en: "Move faster and jump higher while sprinting, with no fall damage.",
     },
+    lockedVariants: ["gold", "gummy", "galaxy", "holofoil"],
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_Air_Gold_L"),
+      gummy: GG_ITEM("T_Icon_BR_Air_Candy_L"),
+      galaxy: GG_ITEM("T_Icon_BR_Air_Galaxy_L"),
+      holofoil: GG_ITEM("T_Icon_BR_Air_Holo_L"),
+    },
   }),
   makeElemental({
     id: "seven",
@@ -354,6 +454,13 @@ const RETURNING_SPRITES = [
     ability: {
       pt: "Mostra as pegadas dos inimigos para todo o seu Esquadrão.",
       en: "Makes enemy footsteps visible to your whole Squad.",
+    },
+    lockedVariants: ["gold", "gummy", "galaxy", "holofoil"],
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_Creature_Sprite_Seven_Gold_ui_L"),
+      gummy: GG_ITEM("T_Icon_BR_Creature_Sprite_Seven_Candy_ui_L"),
+      galaxy: GG_ITEM("T_Icon_BR_Creature_Sprite_Seven_Galaxy_ui_L"),
+      holofoil: GG_ITEM("T_Icon_BR_Creature_Sprite_Seven_Holofoil_ui_L"),
     },
   }),
   makeElemental({
@@ -364,6 +471,13 @@ const RETURNING_SPRITES = [
       pt: "Ganha uma carga de Shock Rock ao causar dano suficiente em inimigos.",
       en: "Gain a Shock Rock charge after dealing enough damage to enemies.",
     },
+    lockedVariants: ["gold", "gummy", "galaxy", "gem"],
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_Creature_Sprite_Drifter_Gold_ui_L"),
+      gummy: GG_ITEM("T_Icon_BR_Creature_Sprite_Drifter_Candy_ui_L"),
+      galaxy: GG_ITEM("T_Icon_BR_Creature_Sprite_Drifter_Galaxy_ui_L"),
+      gem: GG_ITEM("T_Icon_BR_Creature_Sprite_Drifter_Gem_ui_L"),
+    },
   }),
   makeElemental({
     id: "zero-point",
@@ -372,6 +486,24 @@ const RETURNING_SPRITES = [
     ability: {
       pt: "Gera uma Shield Bubble Jr. quando você usa um item de cura em si mesmo.",
       en: "Spawns a Shield Bubble Jr. when you use a healing item on yourself.",
+    },
+    lockedVariants: [
+      "gold",
+      "gummy",
+      "galaxy",
+      "gem",
+      "holofoil",
+      "cube",
+      "quack",
+    ],
+    variantImages: {
+      gold: GG_ITEM("T_Icon_BR_Creature_Sprite_ZeroPoint_Gold_ui_L"),
+      gummy: GG_ITEM("T_Icon_BR_Creature_Sprite_ZeroPoint_Candy_ui_L"),
+      galaxy: GG_ITEM("T_Icon_BR_Creature_Sprite_ZeroPoint_Galaxy_ui_L"),
+      gem: GG_ITEM("T_Icon_BR_Creature_Sprite_ZeroPoint_Gem_ui_L"),
+      holofoil: GG_ITEM("T_Icon_BR_Creature_Sprite_ZeroPoint_Holofoil_ui_L"),
+      cube: GG_ITEM("T_Icon_BR_Creature_Sprite_ZeroPoint_Cube_ui_L"),
+      quack: GG_ITEM("T_Icon_BR_Creature_Sprite_ZeroPoint_Quack_ui_L"),
     },
   }),
 ];
