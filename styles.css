@@ -650,13 +650,28 @@ textarea {
 }
 
 /* Filtro de temporada: fora de .controls (afeta o menu de navegação rápida
-   também, que fica logo abaixo dele), então precisa da própria margem. */
+   também, que fica logo abaixo dele), então precisa da própria margem.
+   Nunca quebra linha (ao contrário de .sort-row): o checkbox "Todos
+   dominados" tem que ficar sempre ao lado do filtro, então é o <select>
+   que cede espaço (min-width: 0 permite encolher dentro do flex). */
 .season-row {
   margin-bottom: 0.75rem;
+  flex-wrap: nowrap;
+}
+
+.season-row .sort-label {
+  flex-shrink: 0;
+}
+
+.season-row #season-select {
+  flex: 1 1 auto;
+  min-width: 0;
 }
 
 .season-mark-all {
   margin-left: auto;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 /* Botão de exportar o resumo da coleção como imagem,
