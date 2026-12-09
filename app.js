@@ -726,11 +726,14 @@ function decodeCollectionCode(code) {
 // link) contra os Elementais conhecidos NESTA versão do app — assim os dois
 // lados de uma comparação são sempre proporcionais, mesmo que o link tenha
 // vindo de uma versão com Elementais que este app ainda não conhece.
-function computeTotals(source) {
+// `list`: quais Elementais contar (padrão: todos) — o resumo exportado passa
+// só os da temporada filtrada (ver exportSummary), o resto conta sempre
+// a coleção inteira.
+function computeTotals(source, list = ELEMENTALS) {
   let total = 0;
   let owned = 0;
   let mastered = 0;
-  ELEMENTALS.forEach((e) => {
+  list.forEach((e) => {
     if (e.upcoming) return;
     const entry = getEntry(e.id, source);
     const states = [
@@ -1665,7 +1668,9 @@ async function loadCorsImage(url) {
 async function exportSummary() {
   const s = t();
   const c = exportPaletteFor(currentTheme());
-  const list = ELEMENTALS.filter((e) => !e.upcoming);
+  // Só os da temporada filtrada no momento (ver activeSeason/matchesSeason)
+  // — o resumo exportado reflete o que está sendo visto na grade.
+  const list = ELEMENTALS.filter((e) => !e.upcoming && matchesSeason(e));
 
   // Ícones oficiais dos Sprites (os que falharem viram bolinha + inicial) e
   // de cada variante, incluindo as travadas — a arte delas já foi curada
@@ -1727,8 +1732,8 @@ async function exportSummary() {
   }
 
   // Totais: tenho / não tenho e dominados / não dominados (de um total
-  // que conta o Base e cada variante de todos os Elementais lançados).
-  const { total, owned, mastered } = computeTotals(collection);
+  // que conta o Base e cada variante, só da temporada filtrada — ver `list`).
+  const { total, owned, mastered } = computeTotals(collection, list);
 
   ctx.fillStyle = c.text;
   ctx.font = `700 24px ${FONT}`;
