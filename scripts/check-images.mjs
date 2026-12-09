@@ -72,13 +72,19 @@ async function checkUrl(url) {
   return { ok: false, error: "método não suportado" };
 }
 
-// A Fandom bloqueia com 403 qualquer cliente de IP de datacenter/CI (ver
-// comentário sobre o WAF dela em scripts/update-sprites.mjs) — inclusive
-// navegador de verdade rodando de uma nuvem, não só bot. Um 403 vindo de lá
-// não prova que a imagem sumiu pro usuário final, só que não dá pra checar
-// daqui — então entra à parte, sem contar como link quebrado de verdade.
+// A Fandom e o fortnite.gg bloqueiam com 403 qualquer cliente de IP de
+// datacenter/CI (ver comentário sobre o WAF da Fandom em
+// scripts/update-sprites.mjs; o mesmo foi confirmado pro fortnite.gg em
+// 09/dez/2026, usado pelas imagens de GG_ITEM em data/elementals.js) —
+// inclusive navegador de verdade rodando de uma nuvem, não só bot. Um 403
+// vindo de um desses dois não prova que a imagem sumiu pro usuário final,
+// só que não dá pra checar daqui — então entra à parte, sem contar como
+// link quebrado de verdade.
+const UNVERIFIABLE_HOSTS = new Set(["fortnite.fandom.com", "fortnite.gg"]);
 const isUnverifiable = (url, error) =>
-  isRemote(url) && new URL(url).hostname === "fortnite.fandom.com" && error === "HTTP 403";
+  isRemote(url) &&
+  UNVERIFIABLE_HOSTS.has(new URL(url).hostname) &&
+  error === "HTTP 403";
 
 async function checkAll(targets) {
   const broken = [];
@@ -129,7 +135,7 @@ async function main() {
 
   if (unverifiable.length) {
     console.log(
-      `\n${unverifiable.length} imagem(ns) da Fandom não verificável(is) (403 do WAF dela pra IP de nuvem — não é sinal de link quebrado):`
+      `\n${unverifiable.length} imagem(ns) da Fandom/fortnite.gg não verificável(is) (403 do WAF deles pra IP de nuvem — não é sinal de link quebrado):`
     );
     for (const u of unverifiable) {
       console.log(`  - [${u.id}] ${u.label}: ${u.url}`);

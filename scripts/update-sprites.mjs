@@ -363,6 +363,11 @@ function makeEntry(wikiName, rarity, today) {
     name: { pt: display, en: display },
     wikiName,
     rarity,
+    // Esta página só cobre a temporada atual (MIN_CHAPTER) — qualquer
+    // Sprite novo descoberto aqui estreia nela. Usado pelo filtro de
+    // temporada do app (ver SEASONS em data/elementals.js); a curadoria
+    // manual corrige se um dia isso deixar de valer.
+    season: 44,
     // Marca a origem e a data para facilitar a curadoria manual.
     autoAdded: today,
     ability: {
