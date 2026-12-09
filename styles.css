@@ -649,6 +649,12 @@ textarea {
   flex-wrap: wrap;
 }
 
+/* Filtro de temporada: fora de .controls (afeta o menu de navegação rápida
+   também, que fica logo abaixo dele), então precisa da própria margem. */
+.season-row {
+  margin-bottom: 0.75rem;
+}
+
 /* Botão de exportar o resumo da coleção como imagem,
    logo abaixo das barras de progresso, alinhado à direita. */
 /* Exportar, Backup e Limpar tudo ficam lado a lado abaixo das barras. Em

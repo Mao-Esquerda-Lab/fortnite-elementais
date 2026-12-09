@@ -448,14 +448,19 @@ const COSTS = {
   Mythic: { dust: 6750, variantCost: 10000 },
 };
 
+// Temporada atual (Fortnite Infinite) — único número que muda numa virada
+// de temporada. Usada tanto aqui (só ela tem arte local no repo) quanto no
+// app.js (filtro de temporada abre nela por padrão).
+const CURRENT_SEASON = 44;
+
 // `onlyVariants`: variantes já disponíveis pra invocar. `lockedVariants`:
 // anunciadas mas ainda não liberadas (cadeado no app) — pode vir sozinho,
 // sem `onlyVariants` nenhum (Sprite sem variante disponível ainda, só
 // anunciada). Sem nenhum dos dois, o Sprite não tem variante (`noVariants`).
 // `season`: número da temporada em que o Sprite estreou, confirmado pelo
 // fortnite.gg (fortnite.gg/sprites?season=all, 09/dez/2026) — usado pelo
-// filtro de temporada do app (ver SEASONS). Só a temporada atual (44) tem
-// arte local no repo (GameRant, ver topo do arquivo); temporadas anteriores
+// filtro de temporada do app (ver SEASONS). Só a temporada atual tem arte
+// local no repo (GameRant, ver topo do arquivo); temporadas anteriores
 // caem no fallback de arte da wiki/IGN/fortnite.gg (ver ELEMENTALS.forEach
 // no fim do arquivo) — por isso `image` só entra aqui quando passado
 // explícito ou quando é a temporada atual.
@@ -486,7 +491,7 @@ const makeElemental = ({
   ...(COSTS[rarity] || {}),
   ...(image
     ? { image }
-    : season === 44
+    : season === CURRENT_SEASON
     ? { image: `img/sprites/${id}-base.png` }
     : {}),
   variantImages: variantImages || {},

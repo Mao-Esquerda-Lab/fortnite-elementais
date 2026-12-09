@@ -541,9 +541,11 @@ let activeView = "sprites";
 let lang = loadLang();
 let activeFilter = "all";
 // Filtro de temporada (independente do activeFilter de raridade/coleção —
-// os dois valem ao mesmo tempo, "E" lógico). "all" = todas as temporadas.
-// Não é salvo: sempre abre mostrando tudo.
-let activeSeason = "all";
+// os dois valem ao mesmo tempo, "E" lógico). "all" = todas as temporadas;
+// por padrão abre só na atual (CURRENT_SEASON, de data/elementals.js).
+// Não é salvo: sempre abre na atual, nunca lembra "todas" de uma visita
+// anterior.
+let activeSeason = CURRENT_SEASON;
 // Texto da busca (lupa do cabeçalho). Não é salvo: a busca é passageira.
 let searchQuery = "";
 let sortMode = ["default", "rarity", "alpha"].includes(storage.get(SORT_KEY))
@@ -1165,11 +1167,13 @@ function navIconFallback(img, id) {
 window.navIconFallback = navIconFallback;
 
 // Menu de navegação rápida: um botão com o ícone de cada Elemental base.
+// Segue o filtro de temporada (ver activeSeason/matchesSeason) — refeito a
+// cada troca de temporada, não só de idioma.
 function renderNav() {
   // Mesma ordem numérica do padrão da grade: ELEMENTALS só vem ordenado por
   // número até onde data/elementals.js alcança — os Sprites anexados depois
   // por data/elementals-auto.js entram no fim da lista sem reordenar.
-  const sorted = [...ELEMENTALS].sort(
+  const sorted = ELEMENTALS.filter(matchesSeason).sort(
     (x, y) => (x.number ?? Infinity) - (y.number ?? Infinity) || 0
   );
   spriteNavIcons.innerHTML = sorted.map(
@@ -2608,6 +2612,7 @@ document.getElementById("sort-select").addEventListener("change", (e) => {
 
 document.getElementById("season-select").addEventListener("change", (e) => {
   activeSeason = e.target.value === "all" ? "all" : Number(e.target.value);
+  renderNav();
   render();
 });
 
