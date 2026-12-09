@@ -104,6 +104,20 @@
     </div>
 
     <div id="view-sprites">
+    <!-- Filtro de temporada: fica acima do menu de navegação rápida e da
+         grade porque afeta os dois — escolher uma temporada restringe quais
+         Elementais aparecem tanto nos ícones quanto nos cards. -->
+    <div class="sort-row season-row">
+      <label class="sort-label" id="season-label" for="season-select"></label>
+      <select class="sort-select" id="season-select">
+        <option value="all"></option>
+        <option value="41"></option>
+        <option value="42"></option>
+        <option value="43"></option>
+        <option value="44"></option>
+      </select>
+    </div>
+
     <!-- Menu de navegação rápida: um ícone por Elemental; clicar rola até o
          card. Fica grudado abaixo do cabeçalho enquanto a página rola.
          Recolhido é uma linha rolável; o botão expande em várias linhas. -->
@@ -132,17 +146,6 @@
           <option value="default"></option>
           <option value="rarity"></option>
           <option value="alpha"></option>
-        </select>
-      </div>
-
-      <div class="sort-row">
-        <label class="sort-label" id="season-label" for="season-select"></label>
-        <select class="sort-select" id="season-select">
-          <option value="all"></option>
-          <option value="41"></option>
-          <option value="42"></option>
-          <option value="43"></option>
-          <option value="44"></option>
         </select>
       </div>
     </section>
