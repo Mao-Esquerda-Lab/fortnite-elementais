@@ -341,7 +341,7 @@ const EXTRA_VARIANTS = {
   // colecionável de verdade pelo usuário em 06/dez/2026.
   "out-of-time": {
     id: "out-of-time",
-    name: { pt: "Fora do Tempo", en: "Out of Time" },
+    name: { pt: "Sem Tempo", en: "Out of Time" },
     effect: {
       pt: "Reduz o tempo de recarga de habilidades e itens e ganha Pó de Elemental a cada poucos segundos em um POI Infinito.",
       en: "All cooldown and recharge times are reduced, and it gains Sprite Dust every few seconds while in an Infinite POI.",
@@ -475,12 +475,14 @@ const makeElemental = ({
   variantImages,
   season,
   image,
+  upcoming,
 }) => ({
   id,
   name: { pt: pt || en, en },
   wikiName: `${en} Sprite`,
   rarity,
   season,
+  ...(upcoming ? { upcoming: true } : {}),
   ...(onlyVariants !== undefined
     ? { onlyVariants }
     : lockedVariants
@@ -508,6 +510,7 @@ const NEW_SPRITES = [
     en: "Fin",
     rarity: "Mythic",
     season: 44,
+    upcoming: true, // ainda não disponível no jogo
     ability: {
       pt: "Enquanto você é um Infinite no nível máximo, pode equipar dois itens de raridade Infinita. Eliminar outros Infinites leva este Sprite ao nível máximo e o extrai automaticamente.",
       en: "While you're an Infinite at max level, you can equip two Infinite-rarity items. Eliminating other Infinites levels this Sprite to max and auto-extracts it.",
@@ -537,6 +540,7 @@ const NEW_SPRITES = [
   makeElemental({
     id: "dirk",
     en: "Dirk",
+    pt: "Sombrio",
     rarity: "Legendary",
     season: 44,
     ability: {
@@ -551,6 +555,7 @@ const NEW_SPRITES = [
   makeElemental({
     id: "cammo",
     en: "Cammo",
+    pt: "Guerrilheiro",
     rarity: "Legendary",
     season: 44,
     ability: {
@@ -565,6 +570,7 @@ const NEW_SPRITES = [
   makeElemental({
     id: "maddival",
     en: "Maddival",
+    pt: "Cavaleiro",
     rarity: "Epic",
     season: 44,
     ability: {
@@ -579,6 +585,7 @@ const NEW_SPRITES = [
   makeElemental({
     id: "burdie",
     en: "Burdie",
+    pt: "Piupiu",
     rarity: "Epic",
     season: 44,
     ability: {
@@ -593,6 +600,7 @@ const NEW_SPRITES = [
   makeElemental({
     id: "durrry",
     en: "Durrry",
+    pt: "Durrr",
     rarity: "Epic",
     season: 44,
     ability: {
@@ -607,6 +615,7 @@ const NEW_SPRITES = [
   makeElemental({
     id: "stitchup",
     en: "Stitchup",
+    pt: "Médico",
     rarity: "Rare",
     season: 44,
     ability: {
@@ -621,6 +630,7 @@ const NEW_SPRITES = [
   makeElemental({
     id: "fixem",
     en: "Fixem",
+    pt: "Mecânico",
     rarity: "Rare",
     season: 44,
     ability: {
@@ -635,6 +645,7 @@ const NEW_SPRITES = [
   makeElemental({
     id: "specks",
     en: "Specks",
+    pt: "Sabichinho",
     rarity: "Rare",
     season: 44,
     ability: {
@@ -674,6 +685,7 @@ const RETURNING_SPRITES = [
   makeElemental({
     id: "water",
     en: "Water",
+    pt: "Água",
     rarity: "Rare",
     season: 41,
     // Arte local (GameRant) já existe no repo pra estes 7, apesar de serem
@@ -697,6 +709,7 @@ const RETURNING_SPRITES = [
   makeElemental({
     id: "ghost",
     en: "Ghost",
+    pt: "Fantasma",
     rarity: "Epic",
     season: 41,
     image: "img/sprites/ghost-base.png",
@@ -715,6 +728,7 @@ const RETURNING_SPRITES = [
   makeElemental({
     id: "peeky-peely",
     en: "Peeky Peely",
+    pt: "Embananado Bisbilhoteiro",
     rarity: "Legendary",
     season: 41,
     image: "img/sprites/peeky-peely-base.png",
@@ -733,6 +747,7 @@ const RETURNING_SPRITES = [
   makeElemental({
     id: "air",
     en: "Air",
+    pt: "Ar",
     rarity: "Rare",
     season: 41,
     image: "img/sprites/air-base.png",
@@ -740,7 +755,7 @@ const RETURNING_SPRITES = [
       pt: "Corre mais rápido e pula mais alto enquanto está correndo, sem dano de queda.",
       en: "Move faster and jump higher while sprinting, with no fall damage.",
     },
-    lockedVariants: ["gold", "gummy", "galaxy", "holofoil"],
+    onlyVariants: ["gold", "gummy", "galaxy", "holofoil"],
     variantImages: {
       gold: GG_ITEM("T_Icon_BR_Air_Gold_L"),
       gummy: GG_ITEM("T_Icon_BR_Air_Candy_L"),
@@ -751,6 +766,7 @@ const RETURNING_SPRITES = [
   makeElemental({
     id: "seven",
     en: "Seven",
+    pt: "Sete",
     rarity: "Legendary",
     season: 41,
     image: "img/sprites/seven-base.png",
@@ -758,7 +774,7 @@ const RETURNING_SPRITES = [
       pt: "Mostra as pegadas dos inimigos para todo o seu Esquadrão.",
       en: "Makes enemy footsteps visible to your whole Squad.",
     },
-    lockedVariants: ["gold", "gummy", "galaxy", "holofoil"],
+    onlyVariants: ["gold", "gummy", "galaxy", "holofoil"],
     variantImages: {
       gold: GG_ITEM("T_Icon_BR_Creature_Sprite_Seven_Gold_ui_L"),
       gummy: GG_ITEM("T_Icon_BR_Creature_Sprite_Seven_Candy_ui_L"),
@@ -776,7 +792,7 @@ const RETURNING_SPRITES = [
       pt: "Ganha uma carga de Shock Rock ao causar dano suficiente em inimigos.",
       en: "Gain a Shock Rock charge after dealing enough damage to enemies.",
     },
-    lockedVariants: ["gold", "gummy", "galaxy", "gem"],
+    onlyVariants: ["gold", "gummy", "galaxy", "gem"],
     variantImages: {
       gold: GG_ITEM("T_Icon_BR_Creature_Sprite_Drifter_Gold_ui_L"),
       gummy: GG_ITEM("T_Icon_BR_Creature_Sprite_Drifter_Candy_ui_L"),
@@ -787,6 +803,7 @@ const RETURNING_SPRITES = [
   makeElemental({
     id: "zero-point",
     en: "Zero Point",
+    pt: "Ponto Zero",
     rarity: "Mythic",
     season: 41,
     image: "img/sprites/zero-point-base.png",
@@ -794,7 +811,7 @@ const RETURNING_SPRITES = [
       pt: "Gera uma Shield Bubble Jr. quando você usa um item de cura em si mesmo.",
       en: "Spawns a Shield Bubble Jr. when you use a healing item on yourself.",
     },
-    lockedVariants: [
+    onlyVariants: [
       "gold",
       "gummy",
       "galaxy",
@@ -1137,6 +1154,7 @@ const SEASON_41_SPRITES = [
   makeElemental({
     id: "lootin-llama",
     en: "Lootin' Llama",
+    pt: "Llama do Saque",
     rarity: "Legendary",
     season: 41,
     ability: {
@@ -1635,6 +1653,7 @@ const SEASON_43_SPRITES = [
   makeElemental({
     id: "sweet-dreams",
     en: "Sweet Dreams",
+    pt: "Bons Sonhos",
     rarity: "Mythic",
     season: 43,
     ability: {
@@ -1671,6 +1690,7 @@ const SEASON_43_SPRITES = [
   makeElemental({
     id: "sir-oscar-the-second",
     en: "Sir Oscar the Second",
+    pt: "Oscar II",
     rarity: "Legendary",
     season: 43,
     ability: {
