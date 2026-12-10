@@ -1047,6 +1047,13 @@ function applyLanguage() {
   seasonSelect.value = activeSeason;
   document.getElementById("season-mark-all-label").textContent = s.seasonMarkAllLabel;
 
+  document.getElementById("compare-season-label").textContent = s.seasonLabel;
+  [...compareSeasonSelect.options].forEach((opt) => {
+    opt.textContent =
+      opt.value === "all" ? s.seasonAll : SEASONS[opt.value][lang];
+  });
+  compareSeasonSelect.value = activeSeason;
+
   const refreshBtn = document.getElementById("refresh-btn");
   refreshBtn.title = s.refresh;
   refreshBtn.setAttribute("aria-label", s.refresh);
@@ -2181,6 +2188,17 @@ const compareOverlay = document.getElementById("compare-overlay");
 const compareStats = document.getElementById("compare-stats");
 const compareOnlyYou = document.getElementById("compare-only-you");
 const compareOnlyThem = document.getElementById("compare-only-them");
+const compareSeasonSelect = document.getElementById("compare-season-select");
+
+// Mesmo filtro de temporada da grade principal (activeSeason é global) —
+// um dropdown independente aqui ficaria fácil de dessincronizar do outro.
+compareSeasonSelect.addEventListener("change", (e) => {
+  activeSeason = e.target.value === "all" ? "all" : Number(e.target.value);
+  document.getElementById("season-select").value = activeSeason;
+  renderNav();
+  render();
+  renderCompareLists();
+});
 
 // Chamado sempre que a aba "Comparar" fica visível (applyView()).
 function refreshShareLink() {
@@ -2258,11 +2276,17 @@ let compareRefresh = null;
 function renderCompareLists() {
   if (!compareTheirs) return;
   const s = t();
-  const rows = diffCollections(collection, compareTheirs);
+  // Mesmo filtro de temporada da grade principal (ver activeSeason/
+  // matchesSeason) — compara só os Sprites da temporada escolhida no
+  // momento, tanto nos totais quanto nas listas de exclusivos.
+  const list = ELEMENTALS.filter((e) => !e.upcoming && matchesSeason(e));
+  const rows = diffCollections(collection, compareTheirs).filter((row) =>
+    matchesSeason(row.elemental)
+  );
 
   compareStats.innerHTML =
-    statTile(s.compareYou, computeTotals(collection), "var(--accent)") +
-    statTile(s.compareThem, computeTotals(compareTheirs), "var(--epic)");
+    statTile(s.compareYou, computeTotals(collection, list), "var(--accent)") +
+    statTile(s.compareThem, computeTotals(compareTheirs, list), "var(--epic)");
 
   // Só os Sprites com algum quadradinho exclusivo de cada lado.
   const groupsWith = (status) =>
@@ -2291,6 +2315,7 @@ function openCompareModal(theirCollection, theirName, theirAvatar, onRefresh) {
   compareTheirs = theirCollection;
   compareRefresh = onRefresh || null;
   document.getElementById("compare-refresh").hidden = !compareRefresh;
+  compareSeasonSelect.value = activeSeason;
   renderCompareLists();
 
   compareOverlay.hidden = false;
@@ -2725,8 +2750,10 @@ document.getElementById("sort-select").addEventListener("change", (e) => {
 
 document.getElementById("season-select").addEventListener("change", (e) => {
   activeSeason = e.target.value === "all" ? "all" : Number(e.target.value);
+  compareSeasonSelect.value = activeSeason;
   renderNav();
   render();
+  renderCompareLists();
 });
 
 // Marca (ou desmarca) Base + variantes não travadas como dominado para
