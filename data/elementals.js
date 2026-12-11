@@ -510,7 +510,8 @@ const NEW_SPRITES = [
     en: "Fin",
     rarity: "Mythic",
     season: 44,
-    upcoming: true, // ainda não disponível no jogo
+    // Confirmado disponível de verdade pelo usuário em 11/dez/2026 — não é
+    // mais "Em breve".
     ability: {
       pt: "Enquanto você é um Infinite no nível máximo, pode equipar dois itens de raridade Infinita. Eliminar outros Infinites leva este Sprite ao nível máximo e o extrai automaticamente.",
       en: "While you're an Infinite at max level, you can equip two Infinite-rarity items. Eliminating other Infinites levels this Sprite to max and auto-extracts it.",
