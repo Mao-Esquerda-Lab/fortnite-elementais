@@ -640,6 +640,7 @@ const VARIANT_CODES = {
   "trick-or-treat": "t",
   infinite: "i",
   "out-of-time": "o",
+  frozen: "z",
 };
 const VARIANT_CODES_REV = Object.fromEntries(
   Object.entries(VARIANT_CODES).map(([id, code]) => [code, id])
