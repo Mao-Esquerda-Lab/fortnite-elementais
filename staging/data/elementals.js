@@ -688,6 +688,7 @@ const NEW_SPRITES = [
   makeElemental({
     id: "pepp",
     en: "Pepp",
+    pt: "Pimento",
     rarity: "Rare",
     season: 44,
     // Confirmado disponível de verdade pelo usuário em 17/dez/2026, apesar
@@ -705,6 +706,7 @@ const NEW_SPRITES = [
   makeElemental({
     id: "chiri",
     en: "Chiri",
+    pt: "Pompom",
     rarity: "Epic",
     season: 44,
     ability: {
@@ -720,6 +722,7 @@ const NEW_SPRITES = [
   makeElemental({
     id: "snowbud",
     en: "Snowbud",
+    pt: "Nevudo",
     rarity: "Legendary",
     season: 44,
     ability: {
@@ -735,6 +738,7 @@ const NEW_SPRITES = [
   makeElemental({
     id: "glitch",
     en: "Glitch",
+    pt: "Bugado",
     rarity: "Mythic",
     season: 44,
     upcoming: true, // "Spotted in tests!" no fortnite.gg — não confirmado no jogo
