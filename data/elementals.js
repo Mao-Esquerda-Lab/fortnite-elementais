@@ -543,11 +543,10 @@ const NEW_SPRITES = [
       en: "All cooldown and recharge times are reduced, more with each level.",
     },
     // "Out of Time" confirmada colecionável de verdade pelo usuário em
-    // 06/dez/2026 (saiu de lockedVariants) — ver EXTRA_VARIANTS.
-    onlyVariants: ["infinite", "out-of-time"],
-    // "Frozen": anunciada pelo fortnite.gg como "COMING DEC 24" (17/dez/2026)
-    // — arte publicada, ainda não colecionável (cadeado no app até lá).
-    lockedVariants: ["frozen"],
+    // 06/dez/2026 (saiu de lockedVariants) — ver EXTRA_VARIANTS. "Frozen"
+    // confirmada em 17/dez/2026, antes mesmo do "COMING DEC 24" anunciado
+    // pelo fortnite.gg (saiu de lockedVariants também).
+    onlyVariants: ["infinite", "out-of-time", "frozen"],
     variantImages: {
       infinite: "img/sprites/nox-infinite.png",
       "out-of-time": "img/sprites/nox-out-of-time.png",
