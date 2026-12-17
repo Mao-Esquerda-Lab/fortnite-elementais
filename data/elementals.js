@@ -347,6 +347,18 @@ const EXTRA_VARIANTS = {
       en: "All cooldown and recharge times are reduced, and it gains Sprite Dust every few seconds while in an Infinite POI.",
     },
   },
+  // Outra variante extra só do Nox, de evento — anunciada pela própria
+  // página do fortnite.gg (fortnite.gg/sprites/367-frozen-nox) como
+  // "COMING DEC 24" (17/dez/2026): arte já publicada, ainda não
+  // colecionável de verdade (ver lockedVariants no Nox).
+  frozen: {
+    id: "frozen",
+    name: { pt: "Congelado", en: "Frozen" },
+    effect: {
+      pt: "Reduz o tempo de recarga de habilidades e itens e tem uma pequena chance de achar um item muito raro em cada baú aberto.",
+      en: "All cooldown and recharge times are reduced, and it has a low chance of finding very rare loot in each chest opened.",
+    },
+  },
   // Variantes clássicas extras (fora do conjunto de 5 em SPRITE_VARIANTS)
   // que o Zero Point e o Water também têm — confirmado pelo fortnite.gg.
   cube: {
@@ -533,9 +545,13 @@ const NEW_SPRITES = [
     // "Out of Time" confirmada colecionável de verdade pelo usuário em
     // 06/dez/2026 (saiu de lockedVariants) — ver EXTRA_VARIANTS.
     onlyVariants: ["infinite", "out-of-time"],
+    // "Frozen": anunciada pelo fortnite.gg como "COMING DEC 24" (17/dez/2026)
+    // — arte publicada, ainda não colecionável (cadeado no app até lá).
+    lockedVariants: ["frozen"],
     variantImages: {
       infinite: "img/sprites/nox-infinite.png",
       "out-of-time": "img/sprites/nox-out-of-time.png",
+      frozen: GG_ITEM("T_Icon_BR_Creature_Sprite_Nox_Frozen_L"),
     },
   }),
   makeElemental({
