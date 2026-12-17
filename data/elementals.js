@@ -679,16 +679,19 @@ const NEW_SPRITES = [
   // scripts/update-sprites.mjs). Ícone (base + variante Infinite) hotlink
   // do fortnite.gg (GG_ITEM, mesmo esquema do Amendoim Queimado e dos
   // Sprites da Temporada 41): sem arte local do GameRant pra estes ainda.
-  // Pepp e Glitch mostram "Spotted in tests!" como local na própria página
-  // do fortnite.gg — sinal de que podem não estar liberados de verdade no
-  // jogo ainda (mesmo caso do Fin antes de confirmado); marcados `upcoming`
-  // até confirmação. Chiri e Snowbud não têm esse aviso.
+  // Pepp e Glitch mostravam "Spotted in tests!" como local na própria
+  // página do fortnite.gg — sinal de que podiam não estar liberados de
+  // verdade no jogo ainda (mesmo caso do Fin antes de confirmado). Pepp já
+  // confirmado disponível pelo usuário (ver comentário na própria entrada);
+  // Glitch segue `upcoming` até confirmação. Chiri e Snowbud nunca tiveram
+  // esse aviso.
   makeElemental({
     id: "pepp",
     en: "Pepp",
     rarity: "Rare",
     season: 44,
-    upcoming: true, // "Spotted in tests!" no fortnite.gg — não confirmado no jogo
+    // Confirmado disponível de verdade pelo usuário em 17/dez/2026, apesar
+    // do "Spotted in tests!" que o fortnite.gg mostrava.
     ability: {
       pt: "Ao correr, fica Picante por alguns segundos. O tempo de recarga diminui a cada subida de nível!",
       en: "When you sprint, gain Spicy for a few seconds. Decreased cooldown with each Level Up!",
