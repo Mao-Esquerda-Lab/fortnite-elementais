@@ -93,6 +93,8 @@ const TRANSLATIONS = {
         ? `Isso vai apagar ${total} marcação(ões) deste aparelho. Dá para desfazer logo em seguida, mas se quiser guardar uma cópia, use o Backup antes.`
         : "Este aparelho não tem nenhuma marcação para apagar.",
     clearConfirmYes: "Sim, limpar tudo",
+    epicNameLabel: "Seu nome no Fortnite (aparece no resumo exportado)",
+    epicNamePlaceholder: "ex.: FulanoFN",
     themeTitle: "Aparência",
     themeNames: {
       auto: "Automático",
@@ -292,6 +294,8 @@ const TRANSLATIONS = {
         ? `This will erase ${total} mark(s) on this device. You can undo right after, but use Backup first if you want to keep a copy.`
         : "This device has no marks to clear.",
     clearConfirmYes: "Yes, clear everything",
+    epicNameLabel: "Your Fortnite name (shown in the exported summary)",
+    epicNamePlaceholder: "e.g. FulanoFN",
     themeTitle: "Appearance",
     themeNames: {
       auto: "Automatic",
@@ -993,6 +997,9 @@ function applyLanguage() {
   clearBtn.title = s.clearTitle;
   document.getElementById("clear-label").textContent = s.clearLabel;
   document.getElementById("clear-confirm-btn").textContent = s.clearConfirmYes;
+  const epicNameInput = document.getElementById("epic-name-input");
+  document.getElementById("epic-name-label").textContent = s.epicNameLabel;
+  epicNameInput.placeholder = s.epicNamePlaceholder;
   document.getElementById("theme-title").textContent = s.themeTitle;
   renderThemePicker();
   document.getElementById("clear-cancel-btn").textContent = s.backupCancel;
@@ -1743,15 +1750,22 @@ async function exportSummary() {
   // que conta o Base e cada variante, só da temporada filtrada — ver `list`).
   const { total, owned, mastered } = computeTotals(collection, list);
 
+  // Nome no Fortnite (ver EPIC_NAME_KEY, mais abaixo): quando preenchido,
+  // personaliza o resumo com ele em destaque, e o nome do app vira
+  // subtítulo — do contrário, o nome do app segue sendo o destaque.
+  const epicName = (storage.get(EPIC_NAME_KEY) || "").trim();
   ctx.fillStyle = c.text;
   ctx.font = `700 24px ${FONT}`;
   ctx.textBaseline = "middle";
-  ctx.fillText(s.title, 24, 34);
+  ctx.fillText(epicName || s.title, 24, 34);
 
   const date = new Date().toLocaleDateString(lang === "pt" ? "pt-BR" : "en-US");
   ctx.font = `400 14px ${FONT}`;
   ctx.fillStyle = c.muted;
-  ctx.fillText(`${date} — ${s.exportTotal(total)}`, 24, 62);
+  const subtitle = epicName
+    ? `${s.title} — ${date} — ${s.exportTotal(total)}`
+    : `${date} — ${s.exportTotal(total)}`;
+  ctx.fillText(subtitle, 24, 62);
 
   // Números grandes, um bloco por total.
   const stats = [
@@ -2785,6 +2799,15 @@ document.getElementById("season-mark-all-checkbox").addEventListener("change", (
     snapshot,
     checked ? t().undoSeasonMastered(list.length) : t().undoSeasonUnmastered(list.length)
   );
+});
+
+// ---- Nome no Fortnite (personaliza o resumo exportado) ----
+// Deste aparelho, não da conta — igual ao tema, não precisa de login.
+const EPIC_NAME_KEY = "fortnite-sprites-epic-name";
+const epicNameInput = document.getElementById("epic-name-input");
+epicNameInput.value = storage.get(EPIC_NAME_KEY) || "";
+epicNameInput.addEventListener("input", (e) => {
+  storage.set(EPIC_NAME_KEY, e.target.value);
 });
 
 // ---- Temas (Aparência) ----
