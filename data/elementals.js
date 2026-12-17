@@ -658,6 +658,78 @@ const NEW_SPRITES = [
       infinite: "img/sprites/specks-infinite.png",
     },
   }),
+  // Pepp, Chiri, Snowbud e Glitch: confirmados pelo usuário em 17/dez/2026,
+  // achados na listagem completa do fortnite.gg (fortnite.gg/sprites?season=all)
+  // — ainda não listados na Fandom (por isso não saem sozinhos via
+  // scripts/update-sprites.mjs). Ícone (base + variante Infinite) hotlink
+  // do fortnite.gg (GG_ITEM, mesmo esquema do Amendoim Queimado e dos
+  // Sprites da Temporada 41): sem arte local do GameRant pra estes ainda.
+  // Pepp e Glitch mostram "Spotted in tests!" como local na própria página
+  // do fortnite.gg — sinal de que podem não estar liberados de verdade no
+  // jogo ainda (mesmo caso do Fin antes de confirmado); marcados `upcoming`
+  // até confirmação. Chiri e Snowbud não têm esse aviso.
+  makeElemental({
+    id: "pepp",
+    en: "Pepp",
+    rarity: "Rare",
+    season: 44,
+    upcoming: true, // "Spotted in tests!" no fortnite.gg — não confirmado no jogo
+    ability: {
+      pt: "Ao correr, fica Picante por alguns segundos. O tempo de recarga diminui a cada subida de nível!",
+      en: "When you sprint, gain Spicy for a few seconds. Decreased cooldown with each Level Up!",
+    },
+    onlyVariants: ["infinite"],
+    image: GG_ITEM("T_Icon_BR_Creature_Sprite_Habanero_L"),
+    variantImages: {
+      infinite: GG_ITEM("T_Icon_BR_Creature_Sprite_Habanero_Infinite_L"),
+    },
+  }),
+  makeElemental({
+    id: "chiri",
+    en: "Chiri",
+    rarity: "Epic",
+    season: 44,
+    ability: {
+      pt: "Você é reanimado e reanima seus aliados mais rápido. A velocidade de reanimação aumenta a cada subida de nível!",
+      en: "You get revived and revive your allies faster. Revive speed increases with each Level Up!",
+    },
+    onlyVariants: ["infinite"],
+    image: GG_ITEM("T_Icon_BR_Creature_Sprite_Cheer_L"),
+    variantImages: {
+      infinite: GG_ITEM("T_Icon_BR_Creature_Sprite_Cheer_Infinite_L"),
+    },
+  }),
+  makeElemental({
+    id: "snowbud",
+    en: "Snowbud",
+    rarity: "Legendary",
+    season: 44,
+    ability: {
+      pt: "Potencializa seu deslizar com gelo, deslizando mais rápido. A velocidade aumenta a cada subida de nível!",
+      en: "Power up your sliding with ice, allowing you to slide faster. Speed increases with each Level Up!",
+    },
+    onlyVariants: ["infinite"],
+    image: GG_ITEM("T_Icon_BR_Creature_Sprite_Snowman_L"),
+    variantImages: {
+      infinite: GG_ITEM("T_Icon_BR_Creature_Sprite_Snowman_Infinite_L"),
+    },
+  }),
+  makeElemental({
+    id: "glitch",
+    en: "Glitch",
+    rarity: "Mythic",
+    season: 44,
+    upcoming: true, // "Spotted in tests!" no fortnite.gg — não confirmado no jogo
+    ability: {
+      pt: "Melhora um item aleatório do inventário do jogador a cada subida de nível!",
+      en: "Upgrades a random item in the player's inventory with each Level Up!",
+    },
+    onlyVariants: ["infinite"],
+    image: GG_ITEM("T_Icon_BR_Creature_Sprite_Glitch_L"),
+    variantImages: {
+      infinite: GG_ITEM("T_Icon_BR_Creature_Sprite_Glitch_Infinite_L"),
+    },
+  }),
 ];
 
 // Os 7 Sprites que retornam de temporadas bem anteriores ao Chapter 7 (por
