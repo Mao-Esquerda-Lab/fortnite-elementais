@@ -681,10 +681,9 @@ const NEW_SPRITES = [
   // Sprites da Temporada 41): sem arte local do GameRant pra estes ainda.
   // Pepp e Glitch mostravam "Spotted in tests!" como local na própria
   // página do fortnite.gg — sinal de que podiam não estar liberados de
-  // verdade no jogo ainda (mesmo caso do Fin antes de confirmado). Pepp já
-  // confirmado disponível pelo usuário (ver comentário na própria entrada);
-  // Glitch segue `upcoming` até confirmação. Chiri e Snowbud nunca tiveram
-  // esse aviso.
+  // verdade no jogo ainda (mesmo caso do Fin antes de confirmado). Os dois
+  // já confirmados disponíveis pelo usuário (ver comentário em cada
+  // entrada). Chiri e Snowbud nunca tiveram esse aviso.
   makeElemental({
     id: "pepp",
     en: "Pepp",
@@ -741,7 +740,9 @@ const NEW_SPRITES = [
     pt: "Bugado",
     rarity: "Mythic",
     season: 44,
-    upcoming: true, // "Spotted in tests!" no fortnite.gg — não confirmado no jogo
+    // Confirmado disponível de verdade pelo usuário em 18/dez/2026, apesar
+    // do "Spotted in tests!" que o fortnite.gg mostrava (mesmo caso do
+    // Pepp antes). Era o último dos 4 Sprites novos ainda marcado assim.
     ability: {
       pt: "Melhora um item aleatório do inventário do jogador a cada subida de nível!",
       en: "Upgrades a random item in the player's inventory with each Level Up!",
