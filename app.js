@@ -1170,7 +1170,9 @@ function renderProgress() {
   };
 
   ELEMENTALS.forEach((e) => {
-    if (e.upcoming) return; // não lançados não contam no progresso
+    // Não lançados não contam no progresso; fora da temporada filtrada no
+    // momento também não (ver activeSeason/matchesSeason).
+    if (e.upcoming || !matchesSeason(e)) return;
     const entry = getEntry(e.id);
     const countable = e.variants.filter((v) => !v.locked);
     total += 1 + countable.length;
