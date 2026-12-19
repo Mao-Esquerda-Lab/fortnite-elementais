@@ -31,6 +31,7 @@ const TRANSLATIONS = {
     exportCopied: "Copiado! ✓",
     exportShare: "Compartilhar",
     exportTotal: (total) => `${total} itens (Base + variantes)`,
+    exportFilterNote: (label) => `Filtro: ${label}`,
     compareLinkToggle: "Comparar por link (sem conta)",
     compareLinkToggleTitle:
       "Gera um link, ou cole o de um amigo, para comparar sem precisar de conta",
@@ -232,6 +233,7 @@ const TRANSLATIONS = {
     exportCopied: "Copied! ✓",
     exportShare: "Share",
     exportTotal: (total) => `${total} items (Base + variants)`,
+    exportFilterNote: (label) => `Filter: ${label}`,
     compareLinkToggle: "Compare via link (no account)",
     compareLinkToggleTitle:
       "Generate a link, or paste a friend's, to compare without an account",
@@ -827,6 +829,18 @@ function matchesFilter(elemental) {
   return elemental.rarity === activeFilter;
 }
 
+// Texto de cada aba de filtro (usado nela mesma e no resumo exportado,
+// quando o filtro ativo não é "all" — ver exportSummary).
+function filterLabel(s, key) {
+  if (key === "all") return s.tabAll;
+  if (key === "owned") return s.tabOwned;
+  if (key === "not-owned") return s.tabNotOwned;
+  if (key === "mastered") return s.tabMastered;
+  if (key === "not-mastered") return s.tabNotMastered;
+  if (key === "favorites") return s.tabFavorites;
+  return s.rarities[key];
+}
+
 // Filtro de temporada: independente do matchesFilter acima (os dois se
 // combinam com "E" no render()).
 function matchesSeason(elemental) {
@@ -925,14 +939,7 @@ function applyLanguage() {
   backToTop.setAttribute("aria-label", s.backToTop);
 
   [...filterTabs.children].forEach((tab) => {
-    const key = tab.dataset.rarity;
-    if (key === "all") tab.textContent = s.tabAll;
-    else if (key === "owned") tab.textContent = s.tabOwned;
-    else if (key === "not-owned") tab.textContent = s.tabNotOwned;
-    else if (key === "mastered") tab.textContent = s.tabMastered;
-    else if (key === "not-mastered") tab.textContent = s.tabNotMastered;
-    else if (key === "favorites") tab.textContent = s.tabFavorites;
-    else tab.textContent = s.rarities[key];
+    tab.textContent = filterLabel(s, tab.dataset.rarity);
   });
 
   const exportBtn = document.getElementById("export-btn");
@@ -1689,21 +1696,29 @@ async function exportSummary() {
   // — o resumo exportado reflete o que está sendo visto na grade.
   const list = ELEMENTALS.filter((e) => !e.upcoming && matchesSeason(e));
 
+  // Além da temporada, também só os Sprites que passam na aba de coleção
+  // ativa no momento (Tenho/Não tenho/Dominados/.../raridade — ver
+  // activeFilter/matchesFilter), pra poder exportar por exemplo só os que
+  // faltam. Os totais do topo continuam cobrindo a temporada inteira (ver
+  // `list` logo abaixo, em computeTotals) — igual à barra de progresso do
+  // topo da página, que também não respeita essa aba.
+  const rows = list.filter(matchesFilter);
+
   // Ícones oficiais dos Sprites (os que falharem viram bolinha + inicial) e
   // de cada variante, incluindo as travadas — a arte delas já foi curada
   // mesmo sem serem colecionáveis ainda (ver lockedVariants/makeVariants em
   // data/elementals.js), e o resumo deve mostrar o quadradinho junto com os
   // outros, só marcado com 🔒 em vez de ficar de fora.
   const [icons, variantIcons] = await Promise.all([
-    Promise.all(list.map((e) => loadCorsImage(e.image))),
-    Promise.all(list.map((e) => Promise.all(e.variants.map((v) => loadCorsImage(v.image))))),
+    Promise.all(rows.map((e) => loadCorsImage(e.image))),
+    Promise.all(rows.map((e) => Promise.all(e.variants.map((v) => loadCorsImage(v.image))))),
   ]);
 
   const W = 840;
   const HEADER = 196;
   const ROW = 92;
   const FOOTER = 44;
-  const H = HEADER + list.length * ROW + FOOTER;
+  const H = HEADER + rows.length * ROW + FOOTER;
 
   const canvas = document.createElement("canvas");
   // Nitidez em telas retina e no zoom. 3x (não 2x) porque apps como o
@@ -1764,9 +1779,13 @@ async function exportSummary() {
   const date = new Date().toLocaleDateString(lang === "pt" ? "pt-BR" : "en-US");
   ctx.font = `400 14px ${FONT}`;
   ctx.fillStyle = c.muted;
+  // Quando uma aba de coleção (Tenho/Não tenho/...) está filtrando quais
+  // linhas aparecem (ver `rows`, acima), isso entra no subtítulo pra ficar
+  // claro que o resumo não é da coleção inteira.
+  const filterNote = activeFilter !== "all" ? ` — ${s.exportFilterNote(filterLabel(s, activeFilter))}` : "";
   const subtitle = epicName
-    ? `${s.title} — ${date} — ${s.exportTotal(total)}`
-    : `${date} — ${s.exportTotal(total)}`;
+    ? `${s.title} — ${date} — ${s.exportTotal(total)}${filterNote}`
+    : `${date} — ${s.exportTotal(total)}${filterNote}`;
   ctx.fillText(subtitle, 24, 62);
 
   // Números grandes, um bloco por total.
@@ -1808,7 +1827,7 @@ async function exportSummary() {
   const CHIP_H = CHIP_W;
   const CHIP_GAP = 8;
 
-  list.forEach((e, i) => {
+  rows.forEach((e, i) => {
     const y = HEADER + i * ROW + ROW / 2;
     const entry = getEntry(e.id);
     const color = c.rarity[e.rarity];
@@ -1840,7 +1859,16 @@ async function exportSummary() {
       })),
     ];
 
-    items.forEach((item, j) => {
+    // Mesmo filtro por quadradinho da grade principal (ver tileFilter em
+    // collectionTiles), sem deixar buraco no lugar dos que saem — mas as
+    // travadas sempre aparecem, filtro nenhum esconde elas (mesma regra dos
+    // ícones curados acima).
+    const byTile = tileFilter();
+    const filteredItems = items.filter(
+      (item) => item.locked || !byTile || byTile(item.state)
+    );
+
+    filteredItems.forEach((item, j) => {
       const x = CHIPS_X + j * (CHIP_W + CHIP_GAP);
       roundedRect(ctx, x, y - CHIP_H / 2, CHIP_W, CHIP_H, 7);
       if (item.state.owned) {
