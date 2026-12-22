@@ -822,7 +822,10 @@ function matchesFilter(elemental) {
     const entry = getEntry(elemental.id);
     return (
       byTile(entry) ||
-      elemental.variants.some((v) => byTile(getVariantEntry(entry, v.id)))
+      // Travada não conta: ainda não dá pra ter, então não "falta".
+      elemental.variants.some(
+        (v) => !v.locked && byTile(getVariantEntry(entry, v.id))
+      )
     );
   }
 
@@ -1329,7 +1332,7 @@ function spriteTile(elemental, s, { variantId, name, image, title, state, locked
          title="${locked ? `${title} — ${s.lockedVariant}` : title}">
       <img class="tile-img" src="${image}" alt="" width="36" height="36"
            loading="lazy" onerror="variantImgFallback(this)" />
-      <span class="tile-name">${name}${locked ? ` <span class="locked-badge">🔒</span>` : ""}</span>
+      <span class="tile-name">${locked ? `<span class="locked-badge">🔒</span> ` : ""}${name}</span>
       <div class="tile-checks">
         ${checkbox("own", state.owned, s.owned)}
         ${checkbox("master", state.mastered, s.mastered)}
