@@ -347,16 +347,16 @@ const EXTRA_VARIANTS = {
       en: "All cooldown and recharge times are reduced, and it gains Sprite Dust every few seconds while in an Infinite POI.",
     },
   },
-  // Outra variante extra só do Nox, de evento — anunciada pela própria
-  // página do fortnite.gg (fortnite.gg/sprites/367-frozen-nox) como
-  // "COMING DEC 24" (17/dez/2026): arte já publicada, ainda não
-  // colecionável de verdade (ver lockedVariants no Nox).
+  // Variante de evento da temporada atual. O Nox foi o primeiro (liberado em
+  // 17/dez/2026); os outros 13 aparecem no fortnite.gg como "Coming Dec 24"
+  // e, a pedido do usuário, entraram antes sem cadeado. O efeito se soma à habilidade do
+  // Sprite, por isso o texto aqui só descreve o bônus.
   frozen: {
     id: "frozen",
     name: { pt: "Congelado", en: "Frozen" },
     effect: {
-      pt: "Reduz o tempo de recarga de habilidades e itens e tem uma pequena chance de achar um item muito raro em cada baú aberto.",
-      en: "All cooldown and recharge times are reduced, and it has a low chance of finding very rare loot in each chest opened.",
+      pt: "Além da habilidade do Sprite, tem uma pequena chance de achar um item muito raro em cada baú aberto.",
+      en: "On top of the Sprite's ability, it has a low chance of finding very rare loot in each chest opened.",
     },
   },
   // Variantes clássicas extras (fora do conjunto de 5 em SPRITE_VARIANTS)
@@ -528,8 +528,9 @@ const NEW_SPRITES = [
       pt: "Enquanto você é um Infinite no nível máximo, pode equipar dois itens de raridade Infinita. Eliminar outros Infinites leva este Sprite ao nível máximo e o extrai automaticamente.",
       en: "While you're an Infinite at max level, you can equip two Infinite-rarity items. Eliminating other Infinites levels this Sprite to max and auto-extracts it.",
     },
-    onlyVariants: ["infinite"],
+    onlyVariants: ["infinite", "frozen"],
     variantImages: {
+      frozen: GG_ITEM("T_Icon_BR_Creature_Sprite_Infinity_Frozen_L"),
       infinite: "img/sprites/fin-infinite.png",
     },
   }),
@@ -563,8 +564,9 @@ const NEW_SPRITES = [
       pt: "Fique agachado por alguns segundos para ficar camuflado por um tempo que aumenta a cada nível.",
       en: "Crouch for a few seconds to become cloaked for a duration that grows each level.",
     },
-    onlyVariants: ["infinite"],
+    onlyVariants: ["infinite", "frozen"],
     variantImages: {
+      frozen: GG_ITEM("T_Icon_BR_Creature_Sprite_Assassin_Frozen_L"),
       infinite: "img/sprites/dirk-infinite.png",
     },
   }),
@@ -578,8 +580,9 @@ const NEW_SPRITES = [
       pt: "Ganha munição a cada nível; no nível máximo, toda eliminação rende munição.",
       en: "Gain ammo with each level up; at max level, every elimination grants ammo.",
     },
-    onlyVariants: ["infinite"],
+    onlyVariants: ["infinite", "frozen"],
     variantImages: {
+      frozen: GG_ITEM("T_Icon_BR_Creature_Sprite_Commando_Frozen_L"),
       infinite: "img/sprites/cammo-infinite.png",
     },
   }),
@@ -593,8 +596,9 @@ const NEW_SPRITES = [
       pt: "Gera uma Shield Bubble Jr. quando seu Escudo quebra, com duração que aumenta a cada nível.",
       en: "Spawns a Shield Bubble Jr. when your Shield breaks, with a duration that grows each level.",
     },
-    onlyVariants: ["infinite"],
+    onlyVariants: ["infinite", "frozen"],
     variantImages: {
+      frozen: GG_ITEM("T_Icon_BR_Creature_Sprite_Knight_Frozen_L"),
       infinite: "img/sprites/maddival-infinite.png",
     },
   }),
@@ -608,8 +612,9 @@ const NEW_SPRITES = [
       pt: "Companheiros de equipe por perto recebem parte de qualquer consumível de cura que você usar, cada vez mais a cada nível.",
       en: "Nearby squadmates get a portion of any healing consumable you use, growing each level.",
     },
-    onlyVariants: ["infinite"],
+    onlyVariants: ["infinite", "frozen"],
     variantImages: {
+      frozen: GG_ITEM("T_Icon_BR_Creature_Sprite_Burdee_Frozen_L"),
       infinite: "img/sprites/burdie-infinite.png",
     },
   }),
@@ -623,8 +628,9 @@ const NEW_SPRITES = [
       pt: "Você pode achar comida ao saquear contêineres, e a comida cura mais, com chance maior a cada nível.",
       en: "You can find food when looting containers, and food heals you more, with better odds each level.",
     },
-    onlyVariants: ["infinite"],
+    onlyVariants: ["infinite", "frozen"],
     variantImages: {
+      frozen: GG_ITEM("T_Icon_BR_Creature_Sprite_Durr_Frozen_L"),
       infinite: "img/sprites/durrry-infinite.png",
     },
   }),
@@ -638,8 +644,9 @@ const NEW_SPRITES = [
       pt: "Itens de cura curam mais, com um bônus que aumenta a cada nível.",
       en: "All healing items heal more, with a bonus that grows each level.",
     },
-    onlyVariants: ["infinite"],
+    onlyVariants: ["infinite", "frozen"],
     variantImages: {
+      frozen: GG_ITEM("T_Icon_BR_Creature_Sprite_Dr_Frozen_L"),
       infinite: "img/sprites/stitchup-infinite.png",
     },
   }),
@@ -653,8 +660,9 @@ const NEW_SPRITES = [
       pt: "Veículos que você dirige ganham vida extra e gastam combustível mais devagar, cada vez mais a cada nível.",
       en: "Vehicles you ride have extra Health and use fuel more slowly, improving each level.",
     },
-    onlyVariants: ["infinite"],
+    onlyVariants: ["infinite", "frozen"],
     variantImages: {
+      frozen: GG_ITEM("T_Icon_BR_Creature_Sprite_Motorhead_Frozen_L"),
       infinite: "img/sprites/fixem-infinite.png",
     },
   }),
@@ -668,8 +676,9 @@ const NEW_SPRITES = [
       pt: "Os outros Sprites no seu inventário ganham uma porcentagem do XP de Elemental que você ganha, cada vez mais a cada nível.",
       en: "Other Sprites in your inventory gain a percentage of the Sprite XP you earn, growing each level.",
     },
-    onlyVariants: ["infinite"],
+    onlyVariants: ["infinite", "frozen"],
     variantImages: {
+      frozen: GG_ITEM("T_Icon_BR_Creature_Sprite_Owl_Frozen_L"),
       infinite: "img/sprites/specks-infinite.png",
     },
   }),
@@ -696,9 +705,10 @@ const NEW_SPRITES = [
       pt: "Ao correr, fica Picante por alguns segundos. O tempo de recarga diminui a cada subida de nível!",
       en: "When you sprint, gain Spicy for a few seconds. Decreased cooldown with each Level Up!",
     },
-    onlyVariants: ["infinite"],
+    onlyVariants: ["infinite", "frozen"],
     image: GG_ITEM("T_Icon_BR_Creature_Sprite_Habanero_L"),
     variantImages: {
+      frozen: GG_ITEM("T_Icon_BR_Creature_Sprite_Habanero_Frozen_L"),
       infinite: GG_ITEM("T_Icon_BR_Creature_Sprite_Habanero_Infinite_L"),
     },
   }),
@@ -712,9 +722,10 @@ const NEW_SPRITES = [
       pt: "Você é reanimado e reanima seus aliados mais rápido. A velocidade de reanimação aumenta a cada subida de nível!",
       en: "You get revived and revive your allies faster. Revive speed increases with each Level Up!",
     },
-    onlyVariants: ["infinite"],
+    onlyVariants: ["infinite", "frozen"],
     image: GG_ITEM("T_Icon_BR_Creature_Sprite_Cheer_L"),
     variantImages: {
+      frozen: GG_ITEM("T_Icon_BR_Creature_Sprite_Cheer_Frozen_L"),
       infinite: GG_ITEM("T_Icon_BR_Creature_Sprite_Cheer_Infinite_L"),
     },
   }),
@@ -728,9 +739,10 @@ const NEW_SPRITES = [
       pt: "Potencializa seu deslizar com gelo, deslizando mais rápido. A velocidade aumenta a cada subida de nível!",
       en: "Power up your sliding with ice, allowing you to slide faster. Speed increases with each Level Up!",
     },
-    onlyVariants: ["infinite"],
+    onlyVariants: ["infinite", "frozen"],
     image: GG_ITEM("T_Icon_BR_Creature_Sprite_Snowman_L"),
     variantImages: {
+      frozen: GG_ITEM("T_Icon_BR_Creature_Sprite_Snowman_Frozen_L"),
       infinite: GG_ITEM("T_Icon_BR_Creature_Sprite_Snowman_Infinite_L"),
     },
   }),
@@ -747,9 +759,10 @@ const NEW_SPRITES = [
       pt: "Melhora um item aleatório do inventário do jogador a cada subida de nível!",
       en: "Upgrades a random item in the player's inventory with each Level Up!",
     },
-    onlyVariants: ["infinite"],
+    onlyVariants: ["infinite", "frozen"],
     image: GG_ITEM("T_Icon_BR_Creature_Sprite_Glitch_L"),
     variantImages: {
+      frozen: GG_ITEM("T_Icon_BR_Creature_Sprite_Glitch_Frozen_L"),
       infinite: GG_ITEM("T_Icon_BR_Creature_Sprite_Glitch_Infinite_L"),
     },
   }),
