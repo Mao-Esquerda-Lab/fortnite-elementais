@@ -732,7 +732,7 @@ const NEW_SPRITES = [
   makeElemental({
     id: "snowbud",
     en: "Snowbud",
-    pt: "Nevudo",
+    pt: "Nevuxo",
     rarity: "Legendary",
     season: 44,
     ability: {
